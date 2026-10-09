@@ -26,6 +26,9 @@ import com.google.gson.annotations.SerializedName
  *  - "sequence"      — последовательность шагов steps с паузой delay_ms после каждого
  *  - "say"           — ничего не выполняет, только произносит phrases.success
  *
+ * query source: vehicle_state, ac, ambient_temperature, time, date,
+ *               odometer (поле Odometer, например mCanTravelMileage), tpms (поля TPMSInfo)
+ *
  * Общие поля для любого типа:
  *  - "zones"         — переопределение действия по зоне говорящего
  *                      (front_left, front_right, second_left, second_right).
@@ -35,9 +38,13 @@ import com.google.gson.annotations.SerializedName
 data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("state") val state: String? = null,
                         @SerializedName("value") val value: Int? = null,
+                        // значение из параметра фразы, например "level" ("подогрев на минимум" -> 1)
+                        @SerializedName("value_param") val valueParam: String? = null,
                         // ac_toggle / ac_adjust
                         @SerializedName("status") val status: String? = null,
                         @SerializedName("target") val target: Int? = null,
+                        // ac_toggle для выключения: нажать, только если текущее значение == release_if
+                        @SerializedName("release_if") val releaseIf: Int? = null,
                         @SerializedName("delta") val delta: Int? = null,
                         @SerializedName("min") val min: Int? = null,
                         @SerializedName("max") val max: Int? = null,
@@ -52,6 +59,9 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // query
                         @SerializedName("source") val source: String? = null,
                         @SerializedName("param") val param: String? = null,
+                        // query odometer / tpms: поле объекта -> параметр ответа
+                        @SerializedName("field") val field: String? = null,
+                        @SerializedName("fields") val fields: Map<String, String>? = null,
                         @SerializedName("scale") val scale: Double? = null,
                         // sequence
                         @SerializedName("steps") val steps: List<ActionConfig>? = null,

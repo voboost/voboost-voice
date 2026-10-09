@@ -4488,5 +4488,593 @@
    "help"
   ],
   "category": "config"
+ },
+ {
+  "text": "включи автоматические фары",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "фары в авто",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "фары на авто",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "автоматический свет фар",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи автосвет",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь фары в автоматический режим",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи ближний",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи ближний свет",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи фары",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "зажги фары",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи свет фар",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи габариты",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи габаритные огни",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "зажги габариты",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "оставь только габариты",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи фары",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи свет фар",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи ближний",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи габариты",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "погаси фары",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи автодальний",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи автоматический дальний свет",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи умный дальний",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи адаптивный дальний свет",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи автодальний",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи автоматический дальний свет",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи умный дальний",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи адаптивный дальний свет",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи задний противотуманный",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи противотуманку",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи задний противотуманный фонарь",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи задний противотуманный",
+  "expected": [
+   "rear_fog_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи противотуманку",
+  "expected": [
+   "rear_fog_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи задний противотуманный фонарь",
+  "expected": [
+   "rear_fog_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой заднее левое окно",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой левое заднее окно",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти стекло сзади слева",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой заднее левое окно",
+  "expected": [
+   "window_rear_left_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой левое заднее окно",
+  "expected": [
+   "window_rear_left_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними стекло сзади слева",
+  "expected": [
+   "window_rear_left_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой заднее правое окно",
+  "expected": [
+   "window_rear_right_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой правое заднее окно",
+  "expected": [
+   "window_rear_right_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти стекло сзади справа",
+  "expected": [
+   "window_rear_right_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой заднее правое окно",
+  "expected": [
+   "window_rear_right_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой правое заднее окно",
+  "expected": [
+   "window_rear_right_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними стекло сзади справа",
+  "expected": [
+   "window_rear_right_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи массаж",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи массаж сиденья",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай массаж",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "помассируй спину",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "массаж спины",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи массаж",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи массаж сиденья",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хватит массажа",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "останови массаж",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи ароматизатор",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи аромат",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи освежитель воздуха",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай приятный запах",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи ароматизатор",
+  "expected": [
+   "fragrance_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи аромат",
+  "expected": [
+   "fragrance_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи освежитель воздуха",
+  "expected": [
+   "fragrance_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи авто климат",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "климат в авто",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи автоматический климат",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи автоматический режим климата",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "кондиционер в автоматический режим",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи авто климат",
+  "expected": [
+   "ac_auto_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи автоматический режим климата",
+  "expected": [
+   "ac_auto_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи автоматический климат",
+  "expected": [
+   "ac_auto_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "синхронизируй климат",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи синхронизацию",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "синхронизируй температуру",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "одинаковая температура везде",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи синхронизацию",
+  "expected": [
+   "ac_sync_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отключи синхронизацию климата",
+  "expected": [
+   "ac_sync_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "раздельный климат",
+  "expected": [
+   "ac_sync_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какой запас хода",
+  "expected": [
+   "range_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько осталось километров",
+  "expected": [
+   "range_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "на сколько хватит",
+  "expected": [
+   "range_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запас хода",
+  "expected": [
+   "range_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какое давление в шинах",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "давление в шинах",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "проверь давление в шинах",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "config"
  }
 ]

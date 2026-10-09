@@ -36,7 +36,7 @@ class ConfigActionHandler(private val context: Context,
         val zone = commandData.zone ?: MultiChannelAudioSource.ZONE_FRONT_LEFT
         val params = mutableMapOf("_zone" to zone)
         val result = try {
-            executeAction(action, zone, params)
+            executeAction(action, zone, params, commandData.params)
         }
         catch (e: Exception) {
             Log.e(TAG, "Action failed for '${commandData.data.id}'", e)
@@ -45,7 +45,8 @@ class ConfigActionHandler(private val context: Context,
         return CommandResult(result, params)
     }
 
-    private fun executeAction(action: ActionConfig, zone: String, params: MutableMap<String, String>): Boolean {
+    private fun executeAction(action: ActionConfig, zone: String, params: MutableMap<String, String>,
+                              phraseParams: Map<String, String> = emptyMap()): Boolean {
         if (action.allowedZones != null && zone !in action.allowedZones) {
             Log.w(TAG, "Zone '$zone' is not allowed (allowed=${action.allowedZones})")
             params[PARAM_REASON] = REASON_ZONE_DENIED
@@ -57,14 +58,14 @@ class ConfigActionHandler(private val context: Context,
 
         Log.d(TAG, "Execute type=${resolved.type}, state=${resolved.state}, value=${resolved.value}, zone=$zone")
         return when (resolved.type) {
-            "vehicle_state" -> setVehicleState(resolved)
-            "ac_state" -> setAcState(resolved)
+            "vehicle_state" -> setVehicleState(resolved, phraseParams)
+            "ac_state" -> setAcState(resolved, phraseParams)
             "ac_toggle" -> acToggle(resolved)
             "ac_adjust" -> acAdjust(resolved)
             "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
             "intent" -> sendIntent(resolved)
             "query" -> query(resolved, params)
-            "sequence" -> runSequence(resolved, zone, params)
+            "sequence" -> runSequence(resolved, zone, params, phraseParams)
             "say" -> true // только ответ из phrases.success (например, "что ты умеешь")
             else -> {
                 Log.e(TAG, "Unknown action type: ${resolved.type}")
@@ -96,15 +97,19 @@ class ConfigActionHandler(private val context: Context,
         name?.let { runCatching { AirConditionState.valueOf(it) }.getOrNull() }
             .also { if (it == null) Log.e(TAG, "Unknown AirConditionState: $name") }
 
-    private fun setVehicleState(action: ActionConfig): Boolean {
+    /** Значение действия: из параметра фразы (value_param, например "level") или фиксированное */
+    private fun value(action: ActionConfig, phraseParams: Map<String, String>): Int? =
+        action.valueParam?.let { phraseParams[it]?.toIntOrNull() } ?: action.value
+
+    private fun setVehicleState(action: ActionConfig, phraseParams: Map<String, String>): Boolean {
         val state = vehicleState(action.state) ?: return false
-        val value = action.value ?: return false
+        val value = value(action, phraseParams) ?: return false
         return canBusManager.setVehicleState(state, value)
     }
 
-    private fun setAcState(action: ActionConfig): Boolean {
+    private fun setAcState(action: ActionConfig, phraseParams: Map<String, String>): Boolean {
         val state = acState(action.state) ?: return false
-        val value = action.value ?: return false
+        val value = value(action, phraseParams) ?: return false
         return canBusManager.setAirConditionState(state, value)
     }
 
@@ -114,8 +119,16 @@ class ConfigActionHandler(private val context: Context,
      */
     private fun acToggle(action: ActionConfig): Boolean {
         val state = acState(action.state) ?: return false
-        val target = action.target ?: return false
         val current = readAcStatus(action.status) ?: return false
+        // выключение: нажимаем, только если сейчас включено (current == release_if)
+        action.releaseIf?.let { active ->
+            if (current != active) {
+                Log.d(TAG, "${action.state} already off ($current)")
+                return true
+            }
+            return canBusManager.setAirConditionState(state, 1)
+        }
+        val target = action.target ?: return false
         if (current == target) {
             Log.d(TAG, "${action.state} already $target")
             return true
@@ -196,6 +209,18 @@ class ConfigActionHandler(private val context: Context,
             }
             "ac" -> readAcStatus(action.status)?.toDouble() ?: return false
             "ambient_temperature" -> canBusManager.getAmbientTemperature()?.toDouble() ?: return false
+            "odometer", "tpms" -> {
+                val source = (if (action.source == "odometer") canBusManager.getOdometer()
+                              else canBusManager.getTPMSInfo()) ?: return false
+                val fields = action.fields ?: mapOf(param to (action.field ?: return false))
+                for ((name, field) in fields) {
+                    val raw = readField(source, field) ?: return false
+                    val value = raw * (action.scale ?: 1.0)
+                    Log.d(TAG, "Query ${action.source}.$field = $raw")
+                    params[name] = formatNumber(value)
+                }
+                return true
+            }
             "time" -> {
                 val now = Calendar.getInstance()
                 params["hours"] = now.get(Calendar.HOUR_OF_DAY).toString()
@@ -215,16 +240,30 @@ class ConfigActionHandler(private val context: Context,
         }
         val value = raw * (action.scale ?: 1.0)
         Log.d(TAG, "Query ${action.source}/${action.state ?: action.status}: raw=$raw -> $value")
-        params[param] = if (value % 1.0 == 0.0) value.toLong().toString() else "%.1f".format(value)
+        params[param] = formatNumber(value)
         return true
+    }
+
+    private fun formatNumber(value: Double): String =
+        if (value % 1.0 == 0.0) value.toLong().toString() else "%.1f".format(value)
+
+    /** Числовое поле объекта CanBus (Odometer, TPMSInfo) по имени */
+    private fun readField(source: Any, field: String): Double? = try {
+        val f = source.javaClass.getDeclaredField(field).apply { isAccessible = true }
+        (f.get(source) as? Number)?.toDouble()
+    }
+    catch (e: Exception) {
+        Log.e(TAG, "Failed to read ${source.javaClass.simpleName}.$field", e)
+        null
     }
 
     // === Sequence ===
 
-    private fun runSequence(action: ActionConfig, zone: String, params: MutableMap<String, String>): Boolean {
+    private fun runSequence(action: ActionConfig, zone: String, params: MutableMap<String, String>,
+                            phraseParams: Map<String, String>): Boolean {
         var allOk = true
         for (step in action.steps ?: emptyList()) {
-            allOk = executeAction(step, zone, params) && allOk
+            allOk = executeAction(step, zone, params, phraseParams) && allOk
             step.delayMs?.let { Thread.sleep(it) }
         }
         return allOk

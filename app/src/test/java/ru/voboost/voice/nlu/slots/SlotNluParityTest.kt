@@ -51,10 +51,16 @@ class SlotNluParityTest {
                 SlotParser.Status.UNSUPPORTED -> "unsupported"
             }
             val temp = result.commands.firstNotNullOfOrNull { it.temp }
+            val expectedParams = case.getAsJsonArray("params").map { p ->
+                p.asJsonObject.entrySet().associate { (k, v) -> k to v.asString }
+            }
+            val params = if (result.status == SlotParser.Status.CLARIFY) listOf(emptyMap())
+                         else result.commands.map { it.params }
 
-            if (commands != expectedCommands || status != expectedStatus || temp != expectedTemp) {
-                mismatches += "'$text': python=$expectedCommands/$expectedStatus/$expectedTemp " +
-                              "kotlin=$commands/$status/$temp | ${result.trace}"
+            if (commands != expectedCommands || status != expectedStatus || temp != expectedTemp ||
+                params != expectedParams) {
+                mismatches += "'$text': python=$expectedCommands/$expectedStatus/$expectedTemp/$expectedParams " +
+                              "kotlin=$commands/$status/$temp/$params | ${result.trace}"
             }
         }
         mismatches.take(30).forEach { println(it) }

@@ -103,7 +103,12 @@ class NLUSlotEngine(configManager: ConfigManager) : BaseNluEngine(configManager)
             return null
         }
         if (!config.enabled) return null
-        return CommandData(data = config, phrase = command.segment.ifEmpty { fullText }, batchId = batchId)
+        // Место из фразы ("подогрей пассажиру") важнее зоны говорящего
+        return CommandData(data = config,
+                           phrase = command.segment.ifEmpty { fullText },
+                           zone = command.params["zone"],
+                           batchId = batchId,
+                           params = command.params)
     }
 
     override fun release() {

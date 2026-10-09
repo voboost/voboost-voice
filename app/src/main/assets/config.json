@@ -249,14 +249,12 @@
         "required": false
       },
       "phrases": {
-        "success": "Включаю мойку",
+        "success": "Режим мойки включается в настройках автомобиля",
         "failure": "Не получилось включить режим мойки",
         "ambiguous": "Режим мойки"
       },
       "action": {
-        "type": "vehicle_state",
-        "state": "CAR_CLEANING_MODE_SWITCH",
-        "value": 1
+        "type": "say"
       }
     },
     {
@@ -1708,7 +1706,8 @@
           "second_right": {
             "state": "REAR_SEAT_HEATING_COMMAND_RIGHT"
           }
-        }
+        },
+        "value_param": "level"
       },
       "phrases": {
         "success": "Включаю подогрев сиденья",
@@ -1775,7 +1774,8 @@
           "second_right": {
             "state": "REAR_SEAT_VENTILATION_COMMAND_RIGHT"
           }
-        }
+        },
+        "value_param": "level"
       },
       "phrases": {
         "success": "Включаю вентиляцию сиденья",
@@ -2025,12 +2025,10 @@
         "мойка закончена"
       ],
       "action": {
-        "type": "vehicle_state",
-        "state": "CAR_CLEANING_MODE_SWITCH",
-        "value": 0
+        "type": "say"
       },
       "phrases": {
-        "success": "Выключаю режим мойки",
+        "success": "Режим мойки выключается в настройках автомобиля",
         "failure": "Не получилось выполнить"
       }
     },
@@ -2288,6 +2286,491 @@
       "phrases": {
         "success": "Я управляю окнами, люком, климатом, подогревом сидений и руля, подсветкой, багажником и режимами движения. Могу сказать заряд батареи, время и температуру. А ещё скажите: давай покурим.",
         "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "headlights_auto",
+      "enabled": true,
+      "patterns": [
+        "включи автоматические фары",
+        "фары в авто",
+        "фары на авто",
+        "автоматический свет фар",
+        "включи автосвет",
+        "поставь фары в автоматический режим"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "AUTO_LAMP_SWITCH",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Фары в автоматическом режиме",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "headlights_low_beam",
+      "enabled": true,
+      "patterns": [
+        "включи ближний",
+        "включи ближний свет",
+        "включи фары",
+        "зажги фары",
+        "включи свет фар"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "LOW_BEAM",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Включаю ближний свет",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "headlights_position",
+      "enabled": true,
+      "patterns": [
+        "включи габариты",
+        "включи габаритные огни",
+        "зажги габариты",
+        "оставь только габариты"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "POSITION_LAMP_SWITCH",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Включаю габариты",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "headlights_off",
+      "enabled": true,
+      "patterns": [
+        "выключи фары",
+        "выключи свет фар",
+        "выключи ближний",
+        "выключи габариты",
+        "погаси фары"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "OUT_LAMP_OFF",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Выключаю фары",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "auto_high_beam_on",
+      "enabled": true,
+      "patterns": [
+        "включи автодальний",
+        "включи автоматический дальний свет",
+        "включи умный дальний",
+        "включи адаптивный дальний свет"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "IHBCFunction",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Включаю автоматический дальний свет",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "auto_high_beam_off",
+      "enabled": true,
+      "patterns": [
+        "выключи автодальний",
+        "выключи автоматический дальний свет",
+        "выключи умный дальний",
+        "выключи адаптивный дальний свет"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "IHBCFunction",
+        "value": 2,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Выключаю автоматический дальний свет",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "rear_fog_on",
+      "enabled": true,
+      "patterns": [
+        "включи задний противотуманный",
+        "включи противотуманку",
+        "включи задний противотуманный фонарь"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "REAR_FOG_LIGHT",
+        "value": 2,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Включаю задний противотуманный фонарь",
+        "failure": "Не получилось. Задний противотуманный работает при включённых фарах",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "rear_fog_off",
+      "enabled": true,
+      "patterns": [
+        "выключи задний противотуманный",
+        "выключи противотуманку",
+        "выключи задний противотуманный фонарь"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "REAR_FOG_LIGHT",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Выключаю задний противотуманный фонарь",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Управлять фарами может только водитель"
+      }
+    },
+    {
+      "id": "window_rear_left_open",
+      "enabled": true,
+      "patterns": [
+        "открой заднее левое окно",
+        "открой левое заднее окно",
+        "опусти стекло сзади слева"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "LEFT_BACK_WINDOW_CONTROL",
+        "value": 3
+      },
+      "phrases": {
+        "success": "Открываю заднее левое окно",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_rear_left_close",
+      "enabled": true,
+      "patterns": [
+        "закрой заднее левое окно",
+        "закрой левое заднее окно",
+        "подними стекло сзади слева"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "LEFT_BACK_WINDOW_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Закрываю заднее левое окно",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_rear_right_open",
+      "enabled": true,
+      "patterns": [
+        "открой заднее правое окно",
+        "открой правое заднее окно",
+        "опусти стекло сзади справа"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "RIGHT_BACK_WINDOW_CONTROL",
+        "value": 3
+      },
+      "phrases": {
+        "success": "Открываю заднее правое окно",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_rear_right_close",
+      "enabled": true,
+      "patterns": [
+        "закрой заднее правое окно",
+        "закрой правое заднее окно",
+        "подними стекло сзади справа"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "RIGHT_BACK_WINDOW_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Закрываю заднее правое окно",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "seat_massage_on",
+      "enabled": true,
+      "patterns": [
+        "включи массаж",
+        "включи массаж сиденья",
+        "сделай массаж",
+        "помассируй спину",
+        "массаж спины"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 3,
+        "state": "FRONT_SEAT_MASS_INTEN_LEFT",
+        "zones": {
+          "front_left": {
+            "state": "FRONT_SEAT_MASS_INTEN_LEFT"
+          },
+          "front_right": {
+            "state": "FRONT_SEAT_MASS_INTEN_RIGHT"
+          },
+          "second_left": {
+            "state": "REAR_SEAT_MASS_INTEN_LEFT"
+          },
+          "second_right": {
+            "state": "REAR_SEAT_MASS_INTEN_RIGHT"
+          }
+        },
+        "value_param": "level"
+      },
+      "phrases": {
+        "success": "Включаю массаж",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "seat_massage_off",
+      "enabled": true,
+      "patterns": [
+        "выключи массаж",
+        "выключи массаж сиденья",
+        "хватит массажа",
+        "останови массаж"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 1,
+        "state": "FRONT_SEAT_MASS_SWITCH_LEFT",
+        "zones": {
+          "front_left": {
+            "state": "FRONT_SEAT_MASS_SWITCH_LEFT"
+          },
+          "front_right": {
+            "state": "FRONT_SEAT_MASS_SWITCH_RIGHT"
+          },
+          "second_left": {
+            "state": "REAR_SEAT_MASS_SWITCH_LEFT"
+          },
+          "second_right": {
+            "state": "REAR_SEAT_MASS_SWITCH_RIGHT"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Выключаю массаж",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "fragrance_on",
+      "enabled": true,
+      "patterns": [
+        "включи ароматизатор",
+        "включи аромат",
+        "включи освежитель воздуха",
+        "сделай приятный запах"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "FCM_SW_REQ",
+        "value": 2
+      },
+      "phrases": {
+        "success": "Включаю ароматизатор",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "fragrance_off",
+      "enabled": true,
+      "patterns": [
+        "выключи ароматизатор",
+        "выключи аромат",
+        "выключи освежитель воздуха"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "FCM_SW_REQ",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Выключаю ароматизатор",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_auto_on",
+      "enabled": true,
+      "patterns": [
+        "включи авто климат",
+        "климат в авто",
+        "включи автоматический климат",
+        "включи автоматический режим климата",
+        "кондиционер в автоматический режим"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_AUTO",
+        "status": "getAirMode",
+        "target": 1
+      },
+      "phrases": {
+        "success": "Климат в автоматическом режиме",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_auto_off",
+      "enabled": true,
+      "patterns": [
+        "выключи авто климат",
+        "выключи автоматический режим климата",
+        "выключи автоматический климат"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_AUTO",
+        "status": "getAirMode",
+        "release_if": 1
+      },
+      "phrases": {
+        "success": "Выключаю автоматический режим",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_sync_on",
+      "enabled": true,
+      "patterns": [
+        "синхронизируй климат",
+        "включи синхронизацию",
+        "синхронизируй температуру",
+        "одинаковая температура везде"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_DUAL",
+        "status": "getAirDUALStatus",
+        "target": 1
+      },
+      "phrases": {
+        "success": "Синхронизирую климат",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_sync_off",
+      "enabled": true,
+      "patterns": [
+        "выключи синхронизацию",
+        "отключи синхронизацию климата",
+        "раздельный климат"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_DUAL",
+        "status": "getAirDUALStatus",
+        "release_if": 1
+      },
+      "phrases": {
+        "success": "Выключаю синхронизацию",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "range_query",
+      "enabled": true,
+      "patterns": [
+        "какой запас хода",
+        "сколько осталось километров",
+        "на сколько хватит",
+        "запас хода"
+      ],
+      "action": {
+        "type": "query",
+        "source": "odometer",
+        "field": "mCanTravelMileage",
+        "param": "km"
+      },
+      "phrases": {
+        "success": "Запас хода {km} {km:километр,километра,километров}",
+        "failure": "Не удалось узнать запас хода"
+      }
+    },
+    {
+      "id": "tire_pressure_query",
+      "enabled": true,
+      "patterns": [
+        "какое давление в шинах",
+        "давление в шинах",
+        "проверь давление в шинах"
+      ],
+      "action": {
+        "type": "query",
+        "source": "tpms",
+        "fields": {
+          "fl": "mLeftFrontTirePressureValue",
+          "fr": "mRightFrontTirePressureValue",
+          "rl": "mLeftRearTirePressureValue",
+          "rr": "mRightRearTirePressureValue"
+        }
+      },
+      "phrases": {
+        "success": "Давление в шинах: передние {fl} и {fr}, задние {rl} и {rr}",
+        "failure": "Не удалось узнать давление в шинах"
       }
     }
   ]

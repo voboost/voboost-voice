@@ -31,7 +31,7 @@ MODELS = {
     "e5-small": ("intfloat/multilingual-e5-small", "query: "),
     "onnx": (str(HERE.parent.parent / "app" / "src" / "main" / "assets" / "nlu"), None),  # модель из APK
 }
-NEGATIVE = {"ood", "negation"}
+NEGATIVE = {"ood", "negation", "ood_new"}
 TARGET_ACCURACY = 0.95
 TARGET_FALSE_ACCEPT = 0.03
 
@@ -40,7 +40,14 @@ def is_correct(case, res) -> bool:
     expected = case["expected"]
     if Counter(res.commands) != Counter(expected):
         return False
-    exp_temp = (case.get("params") or {}).get("temp")
+    exp_params = case.get("params")
+    if isinstance(exp_params, list):  # параметры по командам: {"zone": ..., "level": ...}
+        got = res.command_params or [{}] * len(res.commands)
+        for exp, actual in zip(exp_params, got):
+            if any(str(actual.get(k)) != str(v) for k, v in (exp or {}).items()):
+                return False
+        return True
+    exp_temp = (exp_params or {}).get("temp")
     if exp_temp is not None and "ac_set_temp" in expected:
         return abs(res.params.get("temp", -1) - float(exp_temp)) < 0.01
     return True

@@ -33,7 +33,11 @@ class SlotLexicon(json: String) {
                      val defaultAction: String?,
                      val unsupported: Boolean,
                      /** место меняет предмет: обдув лобового + "заднего" -> обогрев заднего стекла */
-                     val positionRedirect: Map<String, String>)
+                     val positionRedirect: Map<String, String>,
+                     /** место из фразы задаёт зону команды ("подогрей пассажиру") */
+                     val positionZone: Boolean,
+                     /** уровень 1..3 из фразы ("на минимум", "на два") */
+                     val levels: Boolean)
 
     /** Контекст между фразами (секция "dialog") */
     data class Dialog(val undoTriggers: Set<String>,
@@ -172,7 +176,9 @@ class SlotLexicon(json: String) {
                      commands = commands,
                      defaultAction = obj.get("default")?.asString,
                      unsupported = obj.get("unsupported")?.asBoolean ?: false,
-                     positionRedirect = obj.getAsJsonObject("position_redirect")?.stringMap() ?: emptyMap())
+                     positionRedirect = obj.getAsJsonObject("position_redirect")?.stringMap() ?: emptyMap(),
+                     positionZone = obj.get("position_zone")?.asBoolean ?: false,
+                     levels = obj.get("levels")?.asBoolean ?: false)
     }
 
     private fun JsonObject.strings(key: String): List<String> = stringsOrNull(key) ?: emptyList()

@@ -238,6 +238,28 @@ class CanBusServiceManager(private val context: Context) {
         }
     }
 
+    /** Пробег и запас хода (Odometer.mCanTravelMileage — запас хода в км) */
+    fun getOdometer(): com.qinggan.canbus.Odometer? {
+        if (!ensureConnected()) return null
+        return try {
+            canBusService?.getOdometer()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get odometer", e)
+            null
+        }
+    }
+
+    /** Давление в шинах */
+    fun getTPMSInfo(): com.qinggan.canbus.TPMSInfo? {
+        if (!ensureConnected()) return null
+        return try {
+            canBusService?.getTPMSInfo()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get TPMS info", e)
+            null
+        }
+    }
+
     /**
      * Температура за бортом (сырое значение CanBusService)
      */

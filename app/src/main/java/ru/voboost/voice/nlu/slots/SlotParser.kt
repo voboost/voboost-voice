@@ -15,7 +15,11 @@ class SlotParser(private val lex: SlotLexicon) {
     enum class Status { OK, CLARIFY, NONE, NEGATION, UNSUPPORTED }
 
     /** Распознанная команда; segment — часть фразы, к которой она относится (для handler'ов) */
-    data class SlotCommand(val id: String, val temp: Double?, val segment: String)
+    /** params: "zone" — место из фразы ("front_right"), "level" — уровень "1".."3" */
+    data class SlotCommand(val id: String,
+                           val temp: Double?,
+                           val segment: String,
+                           val params: Map<String, String> = emptyMap())
 
     /** Контекст разбора: последний предмет, действие, признаки и место (для следующей фразы) */
     data class State(val objectName: String?,
@@ -46,7 +50,8 @@ class SlotParser(private val lex: SlotLexicon) {
     }
 
     private sealed class Outcome {
-        data class Command(val id: String, val temp: Double?) : Outcome()
+        data class Command(val id: String, val temp: Double?,
+                           val params: Map<String, String> = emptyMap()) : Outcome()
         object Clarify : Outcome()
         object Unsupported : Outcome()
         object Nothing : Outcome()
@@ -57,6 +62,11 @@ class SlotParser(private val lex: SlotLexicon) {
         private val GENITIVE_PREPOSITIONS = setOf("из", "у", "от", "для", "со", "без", "возле", "около")
         private val MODIFIER_PRIORITY = listOf("max", "up", "down", "warmer", "colder")
         private const val NEGATION_SCOPE = 2
+        private val BEHIND_POSITIONS = mapOf("driver" to listOf("rear", "left"), "passenger" to listOf("rear", "right"))
+        private val POSITION_FALLBACK = mapOf("rear_left" to listOf("rear_left", "rear"),
+                                              "rear_right" to listOf("rear_right", "rear"))
+        private val POSITION_ZONE = mapOf("driver" to "front_left", "passenger" to "front_right",
+                                          "rear_left" to "second_left", "rear_right" to "second_right")
     }
 
     /** @param seed контекст прошлой фразы ("и руля", "а теперь закрой") */
@@ -97,7 +107,7 @@ class SlotParser(private val lex: SlotLexicon) {
                 is Outcome.Clarify -> clarify = true
                 is Outcome.Unsupported -> unsupported = true
                 is Outcome.Command -> if (commands.lastOrNull()?.id != outcome.id) {
-                    commands += SlotCommand(outcome.id, outcome.temp, segText)
+                    commands += SlotCommand(outcome.id, outcome.temp, segText, outcome.params)
                 }
                 is Outcome.Nothing -> {}
             }
@@ -223,7 +233,11 @@ class SlotParser(private val lex: SlotLexicon) {
                     seg.verbs += entry.name
                     entry.implies?.let { seg.concepts += it }
                 }
-                SlotLexicon.Kind.POSITION -> seg.positions += entry.name
+                SlotLexicon.Kind.POSITION -> {
+                    // "окно за водителем" — заднее левое, "за пассажиром" — заднее правое
+                    val behind = BEHIND_POSITIONS[entry.name]
+                    if (prevToken == "за" && behind != null) seg.positions += behind else seg.positions += entry.name
+                }
                 SlotLexicon.Kind.IMPLICIT -> {
                     seg.implicit += entry.name
                     seg.concepts += "implicit_${entry.name}"
@@ -296,12 +310,18 @@ class SlotParser(private val lex: SlotLexicon) {
             // "окно" — уточнить; "я вчера окна дома мыл" — разговор, не команда
             ?: return (if (seg.unknown <= 1) Outcome.Clarify else Outcome.Unsupported) to obj
         val commands = frame.commands[action] ?: return Outcome.Clarify to obj
+        val pos = position(seg)
         val command = when (commands) {
-            is Map<*, *> -> (commands[position(seg)] ?: commands["_"]) as String?
+            is Map<*, *> -> ((POSITION_FALLBACK[pos] ?: listOf(pos)) + "_")
+                .firstNotNullOfOrNull { commands[it] as String? }
             else -> commands as String
         } ?: return Outcome.Nothing to obj
         val temp = if (command == "ac_set_temp") seg.numbers.firstOrNull() else null
-        return Outcome.Command(command, temp) to obj
+        // место из фразы -> зона ("подогрей пассажиру"), уровень 1..3 ("на максимум")
+        val params = LinkedHashMap<String, String>()
+        if (frame.positionZone) POSITION_ZONE[pos]?.let { params["zone"] = it }
+        if (frame.levels) level(seg)?.let { params["level"] = it }
+        return Outcome.Command(command, temp, params) to obj
     }
 
     private fun action(seg: Segment, frame: SlotLexicon.Frame): String? {
@@ -320,6 +340,8 @@ class SlotParser(private val lex: SlotLexicon) {
         for (v in verbs) {
             frame.actions[v]?.let { return it }
         }
+        // уровень без глагола: "подогрев сиденья на два" -> включить
+        if (seg.verbs.isEmpty() && frame.levels && level(seg) != null) frame.actions["on"]?.let { return it }
         if ("want" in seg.verbs) {
             for (fallback in listOf("on", "open")) {
                 frame.actions[fallback]?.let { return it }
@@ -333,6 +355,16 @@ class SlotParser(private val lex: SlotLexicon) {
         return null
     }
 
+    private fun level(seg: Segment): String? {
+        seg.numbers.firstOrNull { it == 1.0 || it == 2.0 || it == 3.0 }?.let { return it.toInt().toString() }
+        return when {
+            "max" in seg.verbs || "max_word" in seg.concepts -> "3"
+            "mid_word" in seg.concepts -> "2"
+            "min_word" in seg.concepts -> "1"
+            else -> null
+        }
+    }
+
     private fun position(seg: Segment): String {
         val p = seg.positions
         return when {
@@ -341,6 +373,8 @@ class SlotParser(private val lex: SlotLexicon) {
             "front" in p && "right" in p -> "passenger"
             "front" in p && "left" in p -> "driver"
             "front" in p -> "front"
+            "rear" in p && "left" in p -> "rear_left"
+            "rear" in p && "right" in p -> "rear_right"
             "rear" in p -> "rear"
             "all" in p -> "all"
             "right" in p -> "passenger"

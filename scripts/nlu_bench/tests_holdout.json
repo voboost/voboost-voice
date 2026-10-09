@@ -1607,8 +1607,11 @@
  },
  {
   "text": "включи фары",
-  "expected": [],
-  "category": "ood"
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "direct",
+  "note": "relabeled: headlights became supported"
  },
  {
   "text": "сложи зеркала",

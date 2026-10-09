@@ -44,6 +44,7 @@ class Result:
     trace: str = ""
     status: str = "ok"  # ok | clarify | none | neg | unsupported
     state: Optional[ParseState] = None
+    command_params: List[Dict[str, str]] = field(default_factory=list)  # по одному на команду
 
 
 # ============================================================ Normalizer
@@ -175,6 +176,10 @@ class Lexicon:
 
 PLURAL_WINDOW = {"окна", "окон", "окнами", "стекла", "стекол", "окошки", "окошек", "стеклами"}
 GENITIVE_PREPOSITIONS = {"из", "у", "от", "для", "со", "без", "возле", "около"}
+BEHIND_POSITIONS = {"driver": ("rear", "left"), "passenger": ("rear", "right")}
+POSITION_FALLBACK = {"rear_left": ["rear_left", "rear"], "rear_right": ["rear_right", "rear"]}
+POSITION_ZONE = {"driver": "front_left", "passenger": "front_right",
+                 "rear_left": "second_left", "rear_right": "second_right"}
 MODIFIER_PRIORITY = ["max", "up", "down", "warmer", "colder"]
 
 
@@ -211,6 +216,7 @@ class SlotParser:
         segments = [part for seg in self._split(tokens) for part in self._split_by_verbs(seg)]
         commands: List[str] = []
         params: Dict[str, float] = {}
+        command_params: List[Dict[str, str]] = []
         trace = []
         prev_object, prev_verbs, prev_concepts, prev_positions = None, [], set(), set()
         if seed is not None:  # контекст прошлой фразы ("и руля", "а теперь закрой")
@@ -241,7 +247,8 @@ class SlotParser:
             elif cmd:
                 if not commands or commands[-1] != cmd:
                     commands.append(cmd)
-                params.update(p)
+                    command_params.append({k: v for k, v in p.items() if k != "temp"})
+                params.update({k: v for k, v in p.items() if k == "temp"})
             if obj:
                 prev_object, prev_concepts, prev_positions = obj, seg.concepts, seg.positions
             if seg.verbs:
@@ -258,6 +265,7 @@ class SlotParser:
             else:
                 status = "none"
         result = Result(commands, params, " | ".join(trace), status)
+        result.command_params = command_params if commands != [CLARIFY] else []
         result.state = ParseState(prev_object, list(prev_verbs), set(prev_concepts), set(prev_positions))
         return result
 
@@ -348,7 +356,11 @@ class SlotParser:
                 if implies:
                     seg.concepts.add(implies)
             elif kind == "position":
-                seg.positions.add(name)
+                # "окно за водителем" — заднее левое, "за пассажиром" — заднее правое
+                if prev_token == "за" and name in BEHIND_POSITIONS:
+                    seg.positions.update(BEHIND_POSITIONS[name])
+                else:
+                    seg.positions.add(name)
             elif kind == "implicit":
                 seg.implicit.append(name)
                 seg.concepts.add("implicit_" + name)
@@ -436,14 +448,38 @@ class SlotParser:
         commands = frame["commands"].get(action)
         if commands is None:
             return CLARIFY, obj, params
+        pos = self._position(seg)
         if isinstance(commands, dict):
-            pos = self._position(seg)
-            cmd = commands.get(pos) or commands.get("_")
+            cmd = None
+            for candidate in POSITION_FALLBACK.get(pos, [pos]) + ["_"]:
+                cmd = commands.get(candidate)
+                if cmd:
+                    break
         else:
             cmd = commands
         if cmd == "ac_set_temp" and seg.numbers:
             params["temp"] = seg.numbers[0]
+        # место из фразы -> зона ("подогрей пассажиру"), уровень 1..3 ("на максимум")
+        if frame.get("position_zone") and pos in POSITION_ZONE:
+            params["zone"] = POSITION_ZONE[pos]
+        if frame.get("levels"):
+            level = self._level(seg)
+            if level:
+                params["level"] = level
         return cmd, obj, params
+
+    @staticmethod
+    def _level(seg: Segment) -> Optional[str]:
+        for n in seg.numbers:
+            if n in (1, 2, 3):
+                return str(int(n))
+        if "max" in seg.verbs or "max_word" in seg.concepts:
+            return "3"
+        if "mid_word" in seg.concepts:
+            return "2"
+        if "min_word" in seg.concepts:
+            return "1"
+        return None
 
     def _action(self, seg: Segment, frame: Dict) -> Optional[str]:
         action = self._base_action(seg, frame)
@@ -461,6 +497,9 @@ class SlotParser:
         for v in verbs:
             if v in actions:
                 return actions[v]
+        # уровень без глагола: "подогрев сиденья на два" -> включить
+        if not seg.verbs and frame.get("levels") and self._level(seg) and "on" in actions:
+            return actions["on"]
         if "want" in seg.verbs:
             for fallback in ("on", "open"):
                 if fallback in actions:
@@ -484,6 +523,10 @@ class SlotParser:
             return "driver"
         if "front" in p:
             return "front"
+        if "rear" in p and "left" in p:
+            return "rear_left"
+        if "rear" in p and "right" in p:
+            return "rear_right"
         if "rear" in p:
             return "rear"
         if "all" in p:

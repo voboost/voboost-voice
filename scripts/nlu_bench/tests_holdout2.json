@@ -1200,8 +1200,11 @@
  },
  {
   "text": "включи ближний свет фар",
-  "expected": [],
-  "category": "ood"
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "direct",
+  "note": "relabeled: headlights became supported"
  },
  {
   "text": "подвинь сиденье вперед",

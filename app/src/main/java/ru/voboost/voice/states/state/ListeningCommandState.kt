@@ -50,7 +50,8 @@ class ListeningCommandState(private val context: StateContext,
                     // Зона: приоритет у зоны ключевой фразы (длиннее и громче), иначе — зона команды
                     val commandZone = context.zone ?: zone
                     val nlu = nluEngine.parseCommands(commandText, contextCmd)
-                    val commands = nlu.commands.map { it.copy(zone = commandZone) }
+                    // Зона из фразы ("пассажиру") важнее зоны говорящего
+                    val commands = nlu.commands.map { it.copy(zone = it.zone ?: commandZone) }
                     Log.i(TAG, "NLU: ${nlu.status} ${commands.map { it.data.id }}")
 
                     when (nlu.status) {

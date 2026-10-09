@@ -11,7 +11,7 @@ from nlu import DialogEngine, HybridEngine, Lexicon, SlotParser, load_config
 
 HERE = Path(__file__).parent
 CONFIG = HERE.parent.parent / "app" / "src" / "main" / "assets" / "config.json"
-TEST_FILES = ["tests_config.json", "tests_holdout.json", "tests_holdout2.json"]
+TEST_FILES = ["tests_config.json", "tests_holdout.json", "tests_holdout2.json", "tests_new_commands.json"]
 
 
 def main():
@@ -23,8 +23,11 @@ def main():
                 continue
             seen.add(case["text"])
             res = engine.parse(case["text"])
+            params = list(res.command_params) + [{}] * (len(res.commands) - len(res.command_params))
+            if res.commands == ["?"]:
+                params = [{}]
             golden.append({"text": case["text"], "commands": res.commands, "status": res.status,
-                           "temp": res.params.get("temp")})
+                           "temp": res.params.get("temp"), "params": params})
     (HERE / "golden_slots.json").write_text(json.dumps(golden, ensure_ascii=False, indent=1) + "\n",
                                             encoding="utf-8")
     print(f"golden_slots.json: {len(golden)} phrases")

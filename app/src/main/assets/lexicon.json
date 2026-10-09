@@ -9,7 +9,9 @@
   "concept_actions — концепт задаёт действие (приоритет над глаголом); want ('хочу') -> on/open/default кадра",
   "action_modifiers — концепт меняет действие ('открой окно немного' -> vent); generic_verbs — общие глаголы, дают действие кадра по умолчанию",
   "polite_phrases — удаляются целиком до разбора; foreign — чужие темы, команда не выполняется; inheritable_concepts — что вторая часть фразы наследует от первой ('подогрев руля и сиденья')",
-  "position_redirect — место меняет предмет: обдув лобового + 'заднего' -> обогрев заднего стекла"
+  "position_redirect — место меняет предмет: обдув лобового + 'заднего' -> обогрев заднего стекла",
+  "position_zone — место из фразы задаёт зону команды ('подогрей пассажиру'); levels — уровень 1..3 из числа или слов (минимум/средне/максимум)",
+  "frames с levels: уровень без глагола ('подогрев на два') -> действие 'on'"
  ],
  "fillers": [
   "пожалуйста",
@@ -60,7 +62,6 @@
   "затем",
   "также",
   "плюс",
-  "еще",
   "а",
   "заодно",
   "сразу"
@@ -84,7 +85,8 @@
   "=ли",
   "=что",
   "=почем",
-  "=уровень"
+  "=уровень",
+  "=покажи"
  ],
  "concepts": {
   "window": [
@@ -328,8 +330,7 @@
    "=eco"
   ],
   "mode_comfort": [
-   "комфорт",
-   "удобн"
+   "комфорт"
   ],
   "mode_sport": [
    "спорт",
@@ -444,11 +445,6 @@
    "катушк"
   ],
   "foreign": [
-   "фар",
-   "=фары",
-   "ближн",
-   "дальн",
-   "габарит",
    "аварийк",
    "дворник",
    "музык",
@@ -465,6 +461,83 @@
    "громкост",
    "круиз",
    "зеркало заднего"
+  ],
+  "headlight": [
+   "фар",
+   "=фары",
+   "=фарами",
+   "=фарах"
+  ],
+  "low_beam": [
+   "ближн"
+  ],
+  "position_light": [
+   "габарит"
+  ],
+  "high_beam": [
+   "дальн"
+  ],
+  "auto_high_beam": [
+   "автодальн"
+  ],
+  "auto": [
+   "автомат",
+   "=авто",
+   "=auto",
+   "умн",
+   "адаптив",
+   "интеллект",
+   "авторежим"
+  ],
+  "fog": [
+   "противотуман",
+   "=птф"
+  ],
+  "massage": [
+   "массаж"
+  ],
+  "fragrance": [
+   "ароматиз",
+   "освежител",
+   "=аромат",
+   "=ароматы",
+   "парфюм",
+   "ароматерап"
+  ],
+  "sync": [
+   "синхрон",
+   "одинаков"
+  ],
+  "min_word": [
+   "миним",
+   "=слабо",
+   "=слабый",
+   "=слабую",
+   "=несильно"
+  ],
+  "mid_word": [
+   "средн"
+  ],
+  "range_word": [
+   "=запас",
+   "километр",
+   "=км",
+   "пробег",
+   "=проедем",
+   "=проеду",
+   "проехать",
+   "=проедет"
+  ],
+  "tire": [
+   "=шин",
+   "=шины",
+   "шинах",
+   "=колес",
+   "колесах",
+   "покрышк"
+  ],
+  "pressure": [
+   "давлен"
   ]
  },
  "verbs": {
@@ -731,8 +804,7 @@
   ],
   "ac_recirc_on": [
    "воня",
-   "=запах",
-   "пахнет"
+   "=запах"
   ],
   "help": [
    "что ты можешь",
@@ -743,9 +815,31 @@
    "сильно дует",
    "слишком дует",
    "слишком сильно"
+  ],
+  "range_query": [
+   "запас хода",
+   "на сколько хватит"
+  ],
+  "tire_pressure_query": [
+   "давление в шинах",
+   "давление шин",
+   "давление в колесах"
   ]
  },
  "queries": [
+  {
+   "command": "tire_pressure_query",
+   "any": [
+    "pressure",
+    "tire"
+   ]
+  },
+  {
+   "command": "range_query",
+   "any": [
+    "range_word"
+   ]
+  },
   {
    "command": "battery_level_query",
    "any": [
@@ -817,6 +911,81 @@
    "any": [
     "smoke",
     "smoke_done"
+   ]
+  },
+  {
+   "object": "rear_fog",
+   "any": [
+    "fog"
+   ]
+  },
+  {
+   "object": "auto_high_beam",
+   "any": [
+    "auto_high_beam"
+   ]
+  },
+  {
+   "object": "auto_high_beam",
+   "all": [
+    "high_beam",
+    "auto"
+   ]
+  },
+  {
+   "object": "_manual_high_beam",
+   "any": [
+    "high_beam"
+   ]
+  },
+  {
+   "object": "headlights_auto",
+   "all": [
+    "headlight",
+    "auto"
+   ]
+  },
+  {
+   "object": "headlights_position",
+   "any": [
+    "position_light"
+   ]
+  },
+  {
+   "object": "headlights",
+   "any": [
+    "headlight",
+    "low_beam"
+   ]
+  },
+  {
+   "object": "seat_massage",
+   "any": [
+    "massage"
+   ]
+  },
+  {
+   "object": "fragrance",
+   "any": [
+    "fragrance"
+   ]
+  },
+  {
+   "object": "ac_auto",
+   "all": [
+    "auto"
+   ],
+   "any": [
+    "ac",
+    "blower",
+    "temp",
+    "heat_general"
+   ]
+  },
+  {
+   "object": "ac_sync",
+   "any": [
+    "sync"
    ]
   },
   {
@@ -1261,7 +1430,9 @@
      "passenger": "window_passenger_open",
      "front": "window_front_open",
      "rear": "window_rear_open",
-     "all": "window_all_open"
+     "all": "window_all_open",
+     "rear_left": "window_rear_left_open",
+     "rear_right": "window_rear_right_open"
     },
     "close": {
      "_": "window_close",
@@ -1269,7 +1440,9 @@
      "passenger": "window_passenger_close",
      "front": "window_front_close",
      "rear": "window_rear_close",
-     "all": "window_all_close"
+     "all": "window_all_close",
+     "rear_left": "window_rear_left_close",
+     "rear_right": "window_rear_right_close"
     },
     "vent": {
      "_": "window_vent",
@@ -1457,7 +1630,8 @@
    "actions": {
     "on": "on",
     "off": "off",
-    "remove": "off"
+    "remove": "off",
+    "max": "on"
    },
    "commands": {
     "on": "seat_heat_on",
@@ -1465,14 +1639,17 @@
    },
    "concept_actions": {
     "implicit_ac_temp_up": "on"
-   }
+   },
+   "position_zone": true,
+   "levels": true
   },
   "seat_vent": {
    "actions": {
     "on": "on",
     "off": "off",
     "air_out": "on",
-    "remove": "off"
+    "remove": "off",
+    "max": "on"
    },
    "commands": {
     "on": "seat_vent_on",
@@ -1481,7 +1658,9 @@
    "concept_actions": {
     "implicit_ac_temp_down": "on",
     "defrost": "on"
-   }
+   },
+   "position_zone": true,
+   "levels": true
   },
   "steering_heat": {
    "actions": {
@@ -1581,7 +1760,8 @@
    "commands": {
     "on": "reading_lamp_on",
     "off": "reading_lamp_off"
-   }
+   },
+   "position_zone": true
   },
   "smoking": {
    "default": "on",
@@ -1743,6 +1923,114 @@
   "mode_generic": {
    "actions": {},
    "commands": {}
+  },
+  "_manual_high_beam": {
+   "actions": {},
+   "commands": {},
+   "unsupported": true
+  },
+  "rear_fog": {
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "rear_fog_on",
+    "off": "rear_fog_off"
+   }
+  },
+  "auto_high_beam": {
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "auto_high_beam_on",
+    "off": "auto_high_beam_off"
+   }
+  },
+  "headlights_auto": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "set": "on",
+    "switch": "on"
+   },
+   "commands": {
+    "on": "headlights_auto",
+    "off": "headlights_off"
+   },
+   "default": "on"
+  },
+  "headlights_position": {
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "headlights_position",
+    "off": "headlights_off"
+   }
+  },
+  "headlights": {
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "headlights_low_beam",
+    "off": "headlights_off"
+   }
+  },
+  "seat_massage": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "max": "on",
+    "up": "on"
+   },
+   "position_zone": true,
+   "levels": true,
+   "commands": {
+    "on": "seat_massage_on",
+    "off": "seat_massage_off"
+   },
+   "default": "on"
+  },
+  "fragrance": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "fragrance_on",
+    "off": "fragrance_off"
+   }
+  },
+  "ac_auto": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "set": "on",
+    "switch": "on"
+   },
+   "commands": {
+    "on": "ac_auto_on",
+    "off": "ac_auto_off"
+   }
+  },
+  "ac_sync": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "ac_sync_on",
+    "off": "ac_sync_off"
+   }
   }
  },
  "generic_verbs": [
@@ -1953,6 +2241,8 @@
    "неа"
   ],
   "inverse": {
+   "ac_auto_off": "ac_auto_on",
+   "ac_auto_on": "ac_auto_off",
    "ac_close": "ac_open",
    "ac_defrost_off": "ac_defrost_on",
    "ac_defrost_on": "ac_defrost_off",
@@ -1961,18 +2251,32 @@
    "ac_open": "ac_close",
    "ac_recirc_off": "ac_recirc_on",
    "ac_recirc_on": "ac_recirc_off",
+   "ac_sync_off": "ac_sync_on",
+   "ac_sync_on": "ac_sync_off",
    "ambient_light_off": "ambient_light_on",
    "ambient_light_on": "ambient_light_off",
+   "auto_high_beam_off": "auto_high_beam_on",
+   "auto_high_beam_on": "auto_high_beam_off",
    "child_lock_off": "child_lock_on",
    "child_lock_on": "child_lock_off",
    "doors_lock": "doors_unlock",
    "doors_unlock": "doors_lock",
+   "fragrance_off": "fragrance_on",
+   "fragrance_on": "fragrance_off",
+   "headlights_auto": "headlights_off",
+   "headlights_low_beam": "headlights_off",
+   "headlights_off": "headlights_auto",
+   "headlights_position": "headlights_off",
    "reading_lamp_off": "reading_lamp_on",
    "reading_lamp_on": "reading_lamp_off",
    "rear_defrost_off": "rear_defrost_on",
    "rear_defrost_on": "rear_defrost_off",
+   "rear_fog_off": "rear_fog_on",
+   "rear_fog_on": "rear_fog_off",
    "seat_heat_off": "seat_heat_on",
    "seat_heat_on": "seat_heat_off",
+   "seat_massage_off": "seat_massage_on",
+   "seat_massage_on": "seat_massage_off",
    "seat_vent_off": "seat_vent_on",
    "seat_vent_on": "seat_vent_off",
    "smoking_mode_off": "smoking_mode_on",
@@ -2000,7 +2304,11 @@
    "window_passenger_close": "window_passenger_open",
    "window_passenger_open": "window_passenger_close",
    "window_rear_close": "window_rear_open",
+   "window_rear_left_close": "window_rear_left_open",
+   "window_rear_left_open": "window_rear_left_close",
    "window_rear_open": "window_rear_close",
+   "window_rear_right_close": "window_rear_right_open",
+   "window_rear_right_open": "window_rear_right_close",
    "window_vent": "window_close",
    "wireless_charging_off": "wireless_charging_on",
    "wireless_charging_on": "wireless_charging_off"
