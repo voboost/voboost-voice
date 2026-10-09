@@ -24,7 +24,7 @@ import java.util.concurrent.Executors
  * Самописец CAN-событий для исследования: какие сигналы и значения приходят в поездке
  * (знаки ограничения скорости, светофоры, ACC/ICA, DMS, ремни, двери, шины).
  *
- * Пишет в /storage/emulated/0/voboost/canlog/can_<время>.log строки:
+ * Пишет в /storage/emulated/0/Android/data/ru.voboost.voice/files/canlog/can_<время>.log строки:
  *   время  STATE  ИМЯ  значение  speed=N
  *   время  RAW    538  0a 1b ...       — сырой кадр камеры MPC_state (0x21A) и 766, только при изменении
  *   время  DOOR / LIGHT / TPMS / BELT / REALITY  поля объекта

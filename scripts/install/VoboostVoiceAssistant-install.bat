@@ -77,7 +77,6 @@ REM Создаём директории
 adb shell "mkdir -p %EXTERNAL_DIR%/models/vosk" >nul 2>&1
 adb shell "mkdir -p %EXTERNAL_DIR%/models/sherpa/asr-ru-model" >nul 2>&1
 adb shell "mkdir -p %EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
-adb shell "mkdir -p %EXTERNAL_DIR%/models/nlu" >nul 2>&1
 
 REM Копируем Vosk модель
 if exist "models\vosk\vosk-model-small-ru-0.22" (
@@ -106,32 +105,18 @@ if exist "models\sherpa\tts-ru-model-temp\tts-ru-model" (
     echo   [WARN] Sherpa TTS модель не найдена: models\sherpa\tts-ru-model-temp\tts-ru-model
 )
 
-REM Копируем NLU модель и токенайзер
-if exist "models\nlu\model.onnx" (
-    adb push "models\nlu\model.onnx" "%EXTERNAL_DIR%/models/nlu/model.onnx" >nul 2>&1
-    echo   [OK] NLU модель скопирована
-) else (
-    echo   [WARN] NLU модель не найдена: models\nlu\model.onnx
-)
-
-if exist "models\nlu\tokenizer.json" (
-    adb push "models\nlu\tokenizer.json" "%EXTERNAL_DIR%/models/nlu/tokenizer.json" >nul 2>&1
-    echo   [OK] Токенайзер скопирован
-) else (
-    echo   [WARN] Токенайзер не найден: models\nlu\tokenizer.json
-)
+REM NLU-модель (rubert-tiny2) теперь в APK — удаляем старую MiniLM (~470 МБ)
+adb shell "rm -rf %EXTERNAL_DIR%/models/nlu" >nul 2>&1
+echo   [OK] Старая NLU модель удалена (новая в APK)
 
 REM Исправление разрешений для всех моделей (критично для работы TTS!)
 adb shell "chmod -R 755 %EXTERNAL_DIR%/models/sherpa/tts-ru-model/" >nul 2>&1
 echo   [OK] Rights fixed for TTS model (755)
 
-REM Копируем config.json
-if exist "%CONFIG_PATH%" (
-    adb push "%CONFIG_PATH%" "%EXTERNAL_DIR%/config.json" >nul 2>&1
-    echo   [OK] config.json скопирован
-) else (
-    echo   [WARN] config.json не найден: %CONFIG_PATH%
-)
+REM config.json и lexicon.json теперь в APK. Файлы на устройстве перекрывают встроенные,
+REM поэтому старый config.json удаляем (для экспериментов можно положить свой вручную)
+adb shell "rm -f %EXTERNAL_DIR%/config.json" >nul 2>&1
+echo   [OK] Старый config.json удалён (конфиг в APK)
 echo   [OK] Модели и конфиг скопированы на внешнее хранилище
 
 REM Устанавливаем права на все модели (chmod, chown не нужен для external storage)

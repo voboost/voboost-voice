@@ -8,7 +8,7 @@ import ru.voboost.voice.config.ExternalStoragePaths
  * Реализует универсальный интерфейс IModelLoader
  *
  * Модель загружается из внешнего хранилища:
- * /storage/emulated/0/voboost/models/sherpa/asr-ru-model/
+ * /storage/emulated/0/Android/data/ru.voboost.voice/files/models/sherpa/asr-ru-model/
  */
 class SherpaModelLoader {
 

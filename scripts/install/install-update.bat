@@ -8,6 +8,7 @@ REM ========================================
 set "ADB=d:\Projects\Android\MM\6.11.1\export\adb\adb.exe"
 set APK_PATH=d:\Projects\Android\MM\6.11.1\export\VoboostVoiceAssistant\app\build\outputs\apk\debug\app-debug.apk
 set PKG=ru.voboost.voice
+set "EXTERNAL_DIR=/storage/emulated/0/Android/data/%PKG%/files"
 
 echo ========================================
 echo  VoboostVoiceAssistant - Быстрое обновление
@@ -39,6 +40,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Старая NLU-модель (MiniLM ~470 МБ) больше не нужна — новая в APK
+%ADB% shell "rm -rf %EXTERNAL_DIR%/models/nlu" >nul 2>&1
+
+REM config.json на устройстве перекрывает конфиг из APK — не удаляем, но предупреждаем
+%ADB% shell "ls %EXTERNAL_DIR%/config.json" >nul 2>&1
+if not errorlevel 1 (
+    echo   [WARN] На устройстве есть config.json — он перекрывает конфиг из APK.
+    echo          Если он не нужен: %ADB% shell rm %EXTERNAL_DIR%/config.json
+)
+
 echo [4/4] Перезапуск...
 %ADB% shell "am force-stop %PKG%" >nul 2>&1
 timeout /t 2 /nobreak >nul
@@ -53,7 +64,7 @@ echo.
 echo Полная установка с моделями:
 echo   VoboostVoiceAssistant-install.bat
 echo.
-echo Модели и конфиг хранятся на внешнем хранилище:
+echo Модели Vosk/TTS хранятся на внешнем хранилище, config.json, lexicon.json и NLU-модель — в APK:
 echo   /storage/emulated/0/Android/data/ru.voboost.voice/files/
 echo.
 pause

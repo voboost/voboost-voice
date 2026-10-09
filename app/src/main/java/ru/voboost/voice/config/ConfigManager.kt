@@ -8,7 +8,7 @@ import com.google.gson.Gson
 /**
  * Менеджер конфигурации
  * Загружает и кэширует конфигурацию из:
- * /storage/emulated/0/voboost/config.json (внешнее хранилище)
+ * /storage/emulated/0/Android/data/ru.voboost.voice/files/config.json (внешнее хранилище)
  * Если не найден — создаёт конфигурацию по умолчанию.
  *
  * Данные на внешнем хранилище не удаляются при перезагрузке или очистке данных приложения.
@@ -36,7 +36,7 @@ class ConfigManager private constructor(private val context: Context) {
 
     /**
      * Загрузить конфигурацию.
-     * Порядок: /storage/emulated/0/voboost/config.json (переопределение для экспериментов)
+     * Порядок: /storage/emulated/0/Android/data/ru.voboost.voice/files/config.json (переопределение для экспериментов)
      *          -> config.json из APK (assets) -> конфигурация по умолчанию.
      */
     fun loadConfig(): AppConfig {
@@ -63,7 +63,7 @@ class ConfigManager private constructor(private val context: Context) {
 
     /**
      * Текстовый ресурс: файл на карте (переопределение) или из APK.
-     * Например lexicon.json: /storage/emulated/0/voboost/lexicon.json -> assets/lexicon.json
+     * Например lexicon.json: /storage/emulated/0/Android/data/ru.voboost.voice/files/lexicon.json -> assets/lexicon.json
      */
     fun readResource(name: String): String {
         val external = java.io.File(ExternalStoragePaths.baseDir, name)

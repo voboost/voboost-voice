@@ -1,7 +1,7 @@
 """
-Разбор записи самописца CAN (can_*.log из /storage/emulated/0/voboost/canlog/).
+Разбор записи самописца CAN (can_*.log из /storage/emulated/0/Android/data/ru.voboost.voice/files/canlog/).
 
-    adb pull /storage/emulated/0/voboost/canlog .
+    adb pull /storage/emulated/0/Android/data/ru.voboost.voice/files/canlog .
     python scripts/tools/analyze_canlog.py canlog/can_20261009_190000.log [--raw 538] [--state ISA_ISLC_STATUS]
 
 Показывает:

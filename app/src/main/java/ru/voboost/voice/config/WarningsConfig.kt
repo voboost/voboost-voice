@@ -47,7 +47,7 @@ data class WarningRule(@SerializedName("id") val id: String = "",
 
 /**
  * Самописец CAN-событий для исследования (знаки, светофоры, смысл значений).
- * Пишет в /storage/emulated/0/voboost/canlog/. Включается здесь или командой:
+ * Пишет в /storage/emulated/0/Android/data/ru.voboost.voice/files/canlog/. Включается здесь или командой:
  *   adb shell am broadcast -a ru.voboost.voice.CAN_RECORD --ez on true
  */
 data class RecorderConfig(@SerializedName("enabled") val enabled: Boolean = false)
