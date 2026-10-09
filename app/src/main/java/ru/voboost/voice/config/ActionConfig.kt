@@ -15,6 +15,12 @@ import com.google.gson.annotations.SerializedName
  *                      текущее значение геттера AirCondition (status) != target.
  *                      Через 300 мс перепроверяет и повторяет один раз (как штатный VehicleAir)
  *        {"type":"ac_toggle","state":"AC_RECIRC_AIR","status":"getAirCirculationMode","target":1}
+ *  - "vehicle_toggle" — кнопочный сигнал кузова/света: отправляет value (по умолчанию 1), только если
+ *                      текущее состояние != target (или == release_if для выключения).
+ *                      Состояние: status_source "vehicle_state" (status = имя VehicleState)
+ *                      или "light_status" (status = геттер LightStatus, например getFogRear)
+ *        {"type":"vehicle_toggle","state":"AUTO_LAMP_SWITCH","status_source":"vehicle_state",
+ *         "status":"LAMP_SWITCH_POSITION_FB","target":0}
  *  - "ac_adjust"     — относительное изменение: текущее (status) + delta, в пределах [min, max]
  *        {"type":"ac_adjust","state":"AC_BLOWER","status":"getAirWindSpeed","delta":2,"min":1,"max":8}
  *  - "bundle"        — setVehicleAndAirConditionBundleState(air, vehicle), ключи — имена enum
@@ -42,6 +48,7 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("value_param") val valueParam: String? = null,
                         // ac_toggle / ac_adjust
                         @SerializedName("status") val status: String? = null,
+                        @SerializedName("status_source") val statusSource: String? = null,
                         @SerializedName("target") val target: Int? = null,
                         // ac_toggle для выключения: нажать, только если текущее значение == release_if
                         @SerializedName("release_if") val releaseIf: Int? = null,

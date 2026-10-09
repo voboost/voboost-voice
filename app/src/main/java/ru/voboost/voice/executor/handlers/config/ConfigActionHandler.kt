@@ -61,6 +61,7 @@ class ConfigActionHandler(private val context: Context,
             "vehicle_state" -> setVehicleState(resolved, phraseParams)
             "ac_state" -> setAcState(resolved, phraseParams)
             "ac_toggle" -> acToggle(resolved)
+            "vehicle_toggle" -> vehicleToggle(resolved)
             "ac_adjust" -> acAdjust(resolved)
             "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
             "intent" -> sendIntent(resolved)
@@ -141,6 +142,34 @@ class ConfigActionHandler(private val context: Context,
             canBusManager.setAirConditionState(state, 1)
         }
         return true
+    }
+
+    /**
+     * Кнопочный сигнал кузова/света (штатный VehicleAir для H97: прочитать состояние, нажать 1, если нужно).
+     * Режимы фар: LAMP_SWITCH_POSITION_FB 0 авто, 1 ближний, 2 габариты, 3 выкл.
+     */
+    private fun vehicleToggle(action: ActionConfig): Boolean {
+        val state = vehicleState(action.state) ?: return false
+        val press = action.value ?: 1
+        val current = when (action.statusSource) {
+            "light_status" -> canBusManager.getLightStatus()?.let { light ->
+                try {
+                    (light.javaClass.getMethod(action.status ?: return false).invoke(light) as? Number)?.toInt()
+                }
+                catch (e: Exception) {
+                    Log.e(TAG, "Failed to read LightStatus.${action.status}", e)
+                    null
+                }
+            }
+            else -> vehicleState(action.status)?.let { canBusManager.getVehicleState(it) }?.takeIf { it >= 0 }
+        }
+        Log.d(TAG, "vehicle_toggle ${action.state}: current=$current target=${action.target} releaseIf=${action.releaseIf}")
+        action.releaseIf?.let { active ->
+            if (current != null && current != active) return true // уже выключено
+            return canBusManager.setVehicleState(state, press)
+        }
+        if (current != null && current == action.target) return true // уже в нужном режиме
+        return canBusManager.setVehicleState(state, press)
     }
 
     private fun acAdjust(action: ActionConfig): Boolean {

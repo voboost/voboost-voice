@@ -249,12 +249,14 @@
         "required": false
       },
       "phrases": {
-        "success": "Режим мойки включается в настройках автомобиля",
+        "success": "Включаю режим мойки",
         "failure": "Не получилось включить режим мойки",
         "ambiguous": "Режим мойки"
       },
       "action": {
-        "type": "say"
+        "type": "vehicle_state",
+        "state": "CAR_CLEANING_MODE_SWITCH",
+        "value": 1
       }
     },
     {
@@ -2025,10 +2027,12 @@
         "мойка закончена"
       ],
       "action": {
-        "type": "say"
+        "type": "vehicle_state",
+        "state": "CAR_CLEANING_MODE_SWITCH",
+        "value": 0
       },
       "phrases": {
-        "success": "Режим мойки выключается в настройках автомобиля",
+        "success": "Выключаю режим мойки",
         "failure": "Не получилось выполнить"
       }
     },
@@ -2300,9 +2304,11 @@
         "поставь фары в автоматический режим"
       ],
       "action": {
-        "type": "vehicle_state",
+        "type": "vehicle_toggle",
         "state": "AUTO_LAMP_SWITCH",
-        "value": 1,
+        "status_source": "vehicle_state",
+        "status": "LAMP_SWITCH_POSITION_FB",
+        "target": 0,
         "allowed_zones": [
           "front_left"
         ]
@@ -2324,9 +2330,11 @@
         "включи свет фар"
       ],
       "action": {
-        "type": "vehicle_state",
+        "type": "vehicle_toggle",
         "state": "LOW_BEAM",
-        "value": 1,
+        "status_source": "vehicle_state",
+        "status": "LAMP_SWITCH_POSITION_FB",
+        "target": 1,
         "allowed_zones": [
           "front_left"
         ]
@@ -2347,9 +2355,11 @@
         "оставь только габариты"
       ],
       "action": {
-        "type": "vehicle_state",
+        "type": "vehicle_toggle",
         "state": "POSITION_LAMP_SWITCH",
-        "value": 1,
+        "status_source": "vehicle_state",
+        "status": "LAMP_SWITCH_POSITION_FB",
+        "target": 2,
         "allowed_zones": [
           "front_left"
         ]
@@ -2371,9 +2381,11 @@
         "погаси фары"
       ],
       "action": {
-        "type": "vehicle_state",
+        "type": "vehicle_toggle",
         "state": "OUT_LAMP_OFF",
-        "value": 1,
+        "status_source": "vehicle_state",
+        "status": "LAMP_SWITCH_POSITION_FB",
+        "target": 3,
         "allowed_zones": [
           "front_left"
         ]
@@ -2439,9 +2451,11 @@
         "включи задний противотуманный фонарь"
       ],
       "action": {
-        "type": "vehicle_state",
+        "type": "vehicle_toggle",
         "state": "REAR_FOG_LIGHT",
-        "value": 2,
+        "status_source": "light_status",
+        "status": "getFogRear",
+        "target": 1,
         "allowed_zones": [
           "front_left"
         ]
@@ -2461,9 +2475,11 @@
         "выключи задний противотуманный фонарь"
       ],
       "action": {
-        "type": "vehicle_state",
+        "type": "vehicle_toggle",
         "state": "REAR_FOG_LIGHT",
-        "value": 1,
+        "status_source": "light_status",
+        "status": "getFogRear",
+        "release_if": 1,
         "allowed_zones": [
           "front_left"
         ]

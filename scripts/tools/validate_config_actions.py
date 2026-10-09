@@ -23,6 +23,7 @@ def main():
     vehicle_states = enum_names('VehicleState.java')
     ac_states = enum_names('AirConditionState.java')
     getters = set(re.findall(r'public \w+ (get\w+)\(\)', open(SRC + 'AirCondition.java', encoding='utf-8').read()))
+    light_getters = set(re.findall(r'public \w+ (get\w+)\(\)', open(SRC + 'LightStatus.java', encoding='utf-8').read()))
     config = json.load(open(config_path, encoding='utf-8'))
     errors = []
 
@@ -33,7 +34,13 @@ def main():
             if state not in known:
                 errors.append(f'{where}: unknown state {state}')
         status = action.get('status')
-        if status and status not in getters:
+        if status and action.get('type') == 'vehicle_toggle':
+            if action.get('status_source') == 'light_status':
+                if status not in light_getters:
+                    errors.append(f'{where}: unknown LightStatus getter {status}')
+            elif status not in vehicle_states:
+                errors.append(f'{where}: unknown VehicleState {status}')
+        elif status and status not in getters:
             errors.append(f'{where}: unknown AirCondition getter {status}')
         errors.extend(f'{where}: unknown VehicleState {k}' for k in action.get('vehicle') or {} if k not in vehicle_states)
         errors.extend(f'{where}: unknown AirConditionState {k}' for k in action.get('air') or {} if k not in ac_states)

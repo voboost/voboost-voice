@@ -238,6 +238,17 @@ class CanBusServiceManager(private val context: Context) {
         }
     }
 
+    /** Состояние внешнего света (противотуманные, габариты, ближний) */
+    fun getLightStatus(): com.qinggan.canbus.LightStatus? {
+        if (!ensureConnected()) return null
+        return try {
+            canBusService?.getLightStatus()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get light status", e)
+            null
+        }
+    }
+
     /** Пробег и запас хода (Odometer.mCanTravelMileage — запас хода в км) */
     fun getOdometer(): com.qinggan.canbus.Odometer? {
         if (!ensureConnected()) return null
