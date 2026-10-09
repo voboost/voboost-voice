@@ -1,5 +1,6 @@
 package ru.voboost.voice.states
 
+import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.executor.CommandData
 
 /**
@@ -19,7 +20,11 @@ import ru.voboost.voice.executor.CommandData
 data class StateContext(var commandData: CommandData? = null,
                         var attemptsCount: Int = 0,
                         // Зона говорящего, определённая при активации (по ключевой фразе)
-                        var zone: String? = null)
+                        var zone: String? = null,
+                        // Следующие команды из той же фразы ("закрой окно и включи обдув")
+                        val pendingCommands: ArrayDeque<CommandData> = ArrayDeque(),
+                        // Фраза для повтора (null — "Не понял, повторите")
+                        var retryPhrase: ConfigManager.PhraseType? = null)
 
 
 

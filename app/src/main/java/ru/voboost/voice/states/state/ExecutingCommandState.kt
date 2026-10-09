@@ -78,8 +78,15 @@ class ExecutingCommandState(private val context: StateContext,
                 speechService.enqueueAsync(failurePhrase)
             }
         }
-        Log.i(TAG, "Command executed successfully: ${commandData.data.id}")
+        Log.i(TAG, "Command finished: ${commandData.data.id}")
 
+        // Следующая команда из той же фразы
+        val next = context.pendingCommands.removeFirstOrNull()
+        if (next != null) {
+            context.commandData = next
+            onComplite(StateResult(StateType.EXECUTING_COMMAND))
+            return
+        }
         onComplite(StateResult(StateType.IDLE))
     }
 

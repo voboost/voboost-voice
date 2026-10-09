@@ -22,6 +22,8 @@ from typing import Dict, List, Optional, Set, Tuple
 import numpy as np
 
 HERE = Path(__file__).parent
+# Единственная копия лексикона — в APK (её же читает Kotlin NLUSlotEngine)
+LEXICON = HERE.parent.parent / "app" / "src" / "main" / "assets" / "lexicon.json"
 CLARIFY = "?"
 UNSUPPORTED = "!unsupported"
 
@@ -85,7 +87,7 @@ class Normalizer:
 # ============================================================ Lexicon
 
 class Lexicon:
-    def __init__(self, path: Path = HERE / "lexicon.json"):
+    def __init__(self, path: Path = LEXICON):
         data = json.loads(path.read_text(encoding="utf-8"))
         self.data = data
         self.fillers = set(data["fillers"])
@@ -613,3 +615,34 @@ class HybridEngine:
         if bs >= self.threshold and bs - ss >= self.margin and (has_domain_words or bs >= self.threshold + 0.08):
             return Result([b], {}, res.trace + f" | emb {b}={bs:.2f}")
         return Result(res.commands, res.params, res.trace + f" | emb rejected {b}={bs:.2f} 2nd={ss:.2f}")
+
+
+class OnnxEmbeddingMatcher(EmbeddingMatcher):
+    """То же, что EmbeddingMatcher, но на экспортированной ONNX-модели (как на Android):
+    tokenizer.json + encoder.onnx с выходом нормализованного вектора [1, dim]."""
+
+    def __init__(self, model_dir: Path, commands: List[Dict]):
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+        self.model_name = f"onnx:{model_dir.name}"
+        self.tokenizer = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
+        self.session = ort.InferenceSession(str(model_dir / "encoder.onnx"))
+        self.prefix = ""
+        self.ids, texts = [], []
+        for c in commands:
+            for p in c["patterns"]:
+                self.ids.append(c["id"])
+                texts.append(pattern_text(p))
+        self.texts = texts
+        self.emb = self._encode(texts)
+        self.id_array = np.array(self.ids)
+
+    def _encode(self, texts: List[str]) -> np.ndarray:
+        out = []
+        for t in texts:
+            enc = self.tokenizer.encode(t)
+            feed = {"input_ids": np.array([enc.ids], dtype=np.int64),
+                    "attention_mask": np.array([enc.attention_mask], dtype=np.int64),
+                    "token_type_ids": np.array([enc.type_ids], dtype=np.int64)}
+            out.append(self.session.run(None, feed)[0][0])
+        return np.array(out)

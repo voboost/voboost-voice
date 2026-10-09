@@ -39,7 +39,9 @@
     }
   },
   "nlu": {
-    "engine": "onnx",
+    "engine": "slots",
+    "embedding_threshold": 0.85,
+    "embedding_margin": 0.03,
     "antonyms": [
       {
         "word": "открой",
@@ -85,38 +87,38 @@
     "require_confirmation": false
   },
   "phrases": {
-    "default": {
-      "success": "Выполнено",
-      "failure": "Не получилось выполнить",
-      "not_understood": "Я вас не понял",
-      "not_understood_retry": "Не понял, повторите",
-      "confirm_question": "Подтверждаете?",
-      "yes_patterns": [
-        "да",
-        "ага",
-        "угу",
-        "подтверждаю",
-        "ок",
-        "открывай",
-        "давай",
-        "конечно",
-        "yes",
-        "yeah"
-      ],
-      "no_patterns": [
-        "нет",
-        "не надо",
-        "отмена",
-        "отмени",
-        "не",
-        "отбой",
-        "стоп",
-        "no",
-        "nah"
-      ],
-      "listening": "Слушаю",
-      "cancel": "Отмена"
-    }
+    "success": "Выполнено",
+    "failure": "Не получилось выполнить",
+    "not_understood": "Я вас не понял",
+    "not_understood_retry": "Не понял, повторите",
+    "confirm_question": "Подтверждаете?",
+    "yes_patterns": [
+      "да",
+      "ага",
+      "угу",
+      "подтверждаю",
+      "ок",
+      "открывай",
+      "давай",
+      "конечно",
+      "yes",
+      "yeah"
+    ],
+    "no_patterns": [
+      "нет",
+      "не надо",
+      "отмена",
+      "отмени",
+      "не",
+      "отбой",
+      "стоп",
+      "no",
+      "nah"
+    ],
+    "listening": "Слушаю",
+    "cancel": "Отмена",
+    "clarify": "Уточните, что сделать?",
+    "unsupported": "Этого я пока не умею"
   },
   "commands": [
     {

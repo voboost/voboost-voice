@@ -18,8 +18,8 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from nlu import (CLARIFY, BaselineEngine, EmbeddingMatcher, HybridEngine, Lexicon, SlotParser,
-                 load_config)
+from nlu import (CLARIFY, BaselineEngine, EmbeddingMatcher, HybridEngine, Lexicon, OnnxEmbeddingMatcher,
+                 SlotParser, load_config)
 
 HERE = Path(__file__).parent
 CONFIG = HERE.parent.parent / "app" / "src" / "main" / "assets" / "config.json"
@@ -29,6 +29,7 @@ MODELS = {
     "rubert-tiny2": ("cointegrated/rubert-tiny2", ""),
     "rubert-tiny-turbo": ("sergeyzh/rubert-tiny-turbo", ""),
     "e5-small": ("intfloat/multilingual-e5-small", "query: "),
+    "onnx": (str(HERE.parent.parent / "app" / "src" / "main" / "assets" / "nlu"), None),  # модель из APK
 }
 NEGATIVE = {"ood", "negation"}
 TARGET_ACCURACY = 0.95
@@ -108,7 +109,8 @@ def main():
 
     for key in args.models:
         model_name, prefix = MODELS[key]
-        matcher = EmbeddingMatcher(model_name, commands, prefix)
+        matcher = (OnnxEmbeddingMatcher(Path(model_name), commands) if prefix is None
+                   else EmbeddingMatcher(model_name, commands, prefix))
         if args.engine in ("all", "baseline"):
             evaluate(f"baseline (Kotlin) {key}", BaselineEngine(matcher, CONFIG), cases, args.show_errors)
         if args.engine in ("all", "hybrid"):

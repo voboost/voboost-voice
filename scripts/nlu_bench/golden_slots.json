@@ -1,0 +1,8145 @@
+[
+ {
+  "text": "зарядка",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой лючок зарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой порт зарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой разъем для зарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой зарядку",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "раскрой крышку зарядного порта",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дай доступ к зарядке",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу подзарядить машину",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой гнездо для кабеля",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой лючок электрозарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "разблокируй зарядный порт",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой отсек зарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "покажи где зарядка",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "где порт зарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой порт для подключения",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу зарядится",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "нужно зарядится",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "бензобак",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой бензобак",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой крышку бензобака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой лючок бензобака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой горловину бака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дай доступ к топливу",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу заправиться",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "нужно заправится",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой бак",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "разблокируй крышку бака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой отсек для бензина",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой отсек для топлива",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "покажи где заправка",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "где лючок бензобака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой лючок для топлива",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой крышку бака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мойка",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй режим мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти настройку для автомойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подготовь машину к мойке",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй защиту от воды",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи защиту от воды",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи опцию мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для посещения мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи мойку",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переведи в режим мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "на мойке",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй мойку",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим бесконтактной мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "быстро мойка",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отдых",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим отдыха",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй режим отдыха",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй расслабление",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим отдых",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи отдых",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти режим релакса",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим для отдыха",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подготовь салон для расслабления",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй комфортный отдых",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для релаксации",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим релакса",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи спокойную атмосферу",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу отдохнуть в машине",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу отдохнуть",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой для отдыха",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для сна в машине",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ребенок",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи детский режим",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим ребенок",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "детский режим",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим ребенок",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти настройку для детей",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим для малышей",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подготовь машину для ребенка",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи безопасный детский профиль",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй детский режим",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй детский профиль",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для перевозки детей",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "безопасность для детей",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для малыша",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подготовь для перевозки детей",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим ребенок в машине",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ребенок в машине",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дети в машине",
+  "commands": [
+   "child_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "романтика",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи романтический режим",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим романтика",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "романтический режим",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти романтическую атмосферу",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим для свидания",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй настройку для двоих",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "создай романтическую обстановку",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "создай романтическую атмосферу",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для пары",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи мягкий свет и уют",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй романтику",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой салон для вечера",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи атмосферу для двоих",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи атмосферу для пары",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для свидания",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой для двоих",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи кондиционер",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи печку",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи климат",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обогрев",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти климат-контроль",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи охлаждение салона",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи охлаждение",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй вентиляцию",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй систему вентиляции",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дай прохладу",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти обдув",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи кондиционирование",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой комфортную температуру",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи систему климата",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой климат",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу кондиционер",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи кондиционер",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи печку",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи климат",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи обогрев",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "останови климат-контроль",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи охлаждение",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "деактивируй вентиляцию",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "прекрати обдув",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи кондиционирование",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи печку и климат",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи систему климата",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи обогрев салона",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи климат",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи систему климата",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хватит дуть",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи печку",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "установи температуру двадцать два градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "поставь двадцать два градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "температура двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "включи двадцать два градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "сделай двадцать два градусов в салоне",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "настрой климат на двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "выставь двадцать два градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "хочу двадцать два в машине",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "установи комфортные двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "задай температуру двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "поставь термостат на двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "сделай в салоне двадцать два градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "выставь двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "сделай в машине двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "комфортная температура двадцать два",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "мне холодно",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мне прохладно",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними температуру",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай потеплее",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "добавь жару",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "увеличь нагрев",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мне зябко",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подкрути обогрев",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "стало прохладно",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай теплее",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "повысь градус",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу потеплее",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "повысить температуру",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мне жарко",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мне душно",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти температуру",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай попрохладнее",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убавь жару",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "уменьши нагрев",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мне слишком тепло",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "стало жарко",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай холоднее",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "понизь градус",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу попрохладнее",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "охлади салон",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "понизить температуру",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "позвони иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вызови иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "набери иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "звонок иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "соедини с иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "набери номер иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "позвони иван по телефону",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вызови иван сейчас",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой звонок с иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай вызов иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "связаться с иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дозвонись до иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "набери иван пожалуйста",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу поговорить с иван",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открыть окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти стекло",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "раскрой боковое стекло",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти окно вниз",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой одно окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой стекло",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу проветрить",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "давай свежего воздуха",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дай свежего воздуха",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой мое окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти мое окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай окно открытым",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрыть окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними стекло",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой боковое стекло",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними окно вверх",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой одно окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай окно закрытым",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "прикрой окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой стекло",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дует в окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "холодно из окна",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дует из окна",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приподними окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой мое окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними мое окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой все окна",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открыть все окна",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти все стекла",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой все боковые окна",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "раскрой все стекла",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окна по кругу",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти все окна вниз",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай все окна открытыми",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой все четыре окна",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "распахни все стекла",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай сквозняк",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "устрой сквозняк",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой все окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрыть все окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними все стекла",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой все боковые окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними все окна вверх",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окна по кругу",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай все окна закрытыми",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запечатай салон",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой все четыре окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "прикрой все стекла",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой полностью все окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними все окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убери сквозняк",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу тишины в салоне",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "эко",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "эко режим",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим эко",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи эко",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим эко",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на эко",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй экономный режим",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим экономии",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи экологичный драйв",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на экономию топлива",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти эко-драйв",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на экономную езду",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "экономный режим",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим экономии",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи экономию топлива",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй eco",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для экономии",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "комфорт режим",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй комфортную езду",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим комфорта",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи мягкую подвеску",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти комфорт-драйв",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй комфорт-драйв",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на удобную езду",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хорошая дорога",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "комфортная дорога",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "комфортная езда",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для комфорта",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу комфортной езды",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "спорт режим",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй спортивный режим",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим драйва",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи агрессивную езду",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти спорт-драйв",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на динамичную езду",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погоняем",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "давай порвем",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отвяжи коней",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "спортивный режим",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим драйва",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй спорт-драйв",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу погонять",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "бездорожье",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "бездорожье режим",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим бездорожье",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для бездорожья",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи бездорожье",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим бездорожье",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на бездорожье",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй режим для грунтовки",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в внедорожный режим",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи езду по пересеченной местности",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на оффроуд",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти режим для грязи",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на внедорожье",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "плохая дорога",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "внедорожный режим",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для грунтовки",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на грязь",
+  "commands": [
+   "off_road_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "индивидуальный",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "личный",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "свой",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "индивидуальный режим",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим индивидуальный",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи индивидуальный",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим индивидуальный",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на индивидуальный",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй пользовательский режим",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в настраиваемый режим",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи мой личный профиль",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой машину под себя",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пользовательский режим",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мой профиль",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "настрой под себя",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй личный режим",
+  "commands": [
+   "individual_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "снег",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "снег режим",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим снег",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи снег",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим снег",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на снег",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй зимний режим",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим для гололеда",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи езду по снегу",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на зимнюю дорогу",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти снежный режим",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на скользкую дорогу",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "скользко",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "скользкая дорога",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "снежная дорога",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "гололед",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "зимний режим",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для гололеда",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй зимнюю дорогу",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для зимы",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "электро",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "электра",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "электро режим",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "электра режим",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим электро",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим электра",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи электро",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи электра",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим электро",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим электра",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на электро",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на электра",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй режим только на электричестве",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в электро-драйв",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи езду на аккумуляторе",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на электротягу",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на электродвигатель",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим работы от батареи",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим электрокара",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "только электромотор",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим на батарее",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи электротягу",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй ev-режим",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "гибрид",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "гибрид режим",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим гибрид",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи гибрид",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим гибрид",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на гибрид",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй комбинированный режим",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в гибридный драйв",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи работу двигателя и батареи",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на гибрид",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти смешанный режим",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на совместную работу моторов",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "комбинированный режим",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим гибридного привода",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй гибридный драйв",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на смешанный режим",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для гибрида",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сохранение",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сохранения",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сохранение режим",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сохранения режим",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим сохранение",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим сохранения",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи сохранение",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи сохранения",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим сохранение",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим сохранения",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на сохранение",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на сохранения",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй режим сохранения заряда",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в режим удержания батареи",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи экономию электричества",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на сохранение энергии",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключи на поддержание заряда",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим для сохранения аккумулятора",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "не расходуй заряд сейчас",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим резерва",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сохрани заряд",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим удержания батареи",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "не расходуй электричество",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "активируй резерв заряда",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приоткрой окно",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приоткрой стекло",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно немного",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно чуть-чуть",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "окно на проветривание",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай щель в окне",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "оставь щелку в окне",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приспусти окно",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приоткрой все окна",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "проветри салон",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "проветри",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "проветри весь салон",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "давай проветрим машину",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "все окна на проветривание",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно водителя",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой водительское окно",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно со стороны водителя",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно водителя",
+  "commands": [
+   "window_driver_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой водительское окно",
+  "commands": [
+   "window_driver_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно со стороны водителя",
+  "commands": [
+   "window_driver_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно пассажира",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой пассажирское окно",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой переднее правое окно",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти стекло пассажира",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно пассажира",
+  "commands": [
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой пассажирское окно",
+  "commands": [
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой переднее правое окно",
+  "commands": [
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними стекло пассажира",
+  "commands": [
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой передние окна",
+  "commands": [
+   "window_front_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти передние стекла",
+  "commands": [
+   "window_front_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окна спереди",
+  "commands": [
+   "window_front_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой передние окна",
+  "commands": [
+   "window_front_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними передние стекла",
+  "commands": [
+   "window_front_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окна спереди",
+  "commands": [
+   "window_front_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой задние окна",
+  "commands": [
+   "window_rear_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти задние стекла",
+  "commands": [
+   "window_rear_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окна сзади",
+  "commands": [
+   "window_rear_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой задние окна",
+  "commands": [
+   "window_rear_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними задние стекла",
+  "commands": [
+   "window_rear_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окна сзади",
+  "commands": [
+   "window_rear_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой люк",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой крышу",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой панорамную крышу",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой люк",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой крышу",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой панорамную крышу",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приоткрой люк",
+  "commands": [
+   "sunroof_tilt"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "люк на проветривание",
+  "commands": [
+   "sunroof_tilt"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "приподними люк",
+  "commands": [
+   "sunroof_tilt"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой шторку",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой шторку люка",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой шторку крыши",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убери шторку",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой шторку",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой шторку люка",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой шторку крыши",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "задвинь шторку",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи рециркуляцию",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "рециркуляция",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "внутренняя циркуляция",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "замкнутый цикл",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой забор воздуха",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "воняет с улицы",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "не бери воздух с улицы",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи рециркуляцию",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "внешняя циркуляция",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "забор воздуха с улицы",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "свежий воздух с улицы",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "бери воздух с улицы",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй сильнее",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сильнее обдув",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "увеличь обдув",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "прибавь вентилятор",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обдув посильнее",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "увеличь скорость вентилятора",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй слабее",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слабее обдув",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "уменьши обдув",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убавь вентилятор",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "уменьши скорость вентилятора",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "тише вентилятор",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдув на максимум",
+  "commands": [
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вентилятор на максимум",
+  "commands": [
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "максимальный обдув",
+  "commands": [
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдув в лицо",
+  "commands": [
+   "ac_flow_face"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй в лицо",
+  "commands": [
+   "ac_flow_face"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "направь воздух в лицо",
+  "commands": [
+   "ac_flow_face"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдув в ноги",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй в ноги",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "направь воздух в ноги",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "грей ноги",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдув на лобовое",
+  "commands": [
+   "ac_flow_windshield"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй на стекло",
+  "commands": [
+   "ac_flow_windshield"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "направь воздух на лобовое стекло",
+  "commands": [
+   "ac_flow_windshield"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обдув лобового стекла",
+  "commands": [
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запотело стекло",
+  "commands": [
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдуй лобовое",
+  "commands": [
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи антизапотевание",
+  "commands": [
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "стекло потеет",
+  "commands": [
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи обдув лобового стекла",
+  "commands": [
+   "ac_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи антизапотевание",
+  "commands": [
+   "ac_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хватит обдувать стекло",
+  "commands": [
+   "ac_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обогрев заднего стекла",
+  "commands": [
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обогрей заднее стекло",
+  "commands": [
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обогрев зеркал",
+  "commands": [
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи обогрев заднего стекла",
+  "commands": [
+   "rear_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи обогрев зеркал",
+  "commands": [
+   "rear_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи ионизатор",
+  "commands": [
+   "ac_ionizer_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи очистку воздуха",
+  "commands": [
+   "ac_ionizer_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "очисти воздух",
+  "commands": [
+   "ac_ionizer_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи ионизатор",
+  "commands": [
+   "ac_ionizer_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи очистку воздуха",
+  "commands": [
+   "ac_ionizer_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подогрев сиденья",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подогрев",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погрей сиденье",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подогрей сиденье",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "холодное сиденье",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обогрев сиденья",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подогрев сиденья",
+  "commands": [
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подогрев",
+  "commands": [
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи обогрев сиденья",
+  "commands": [
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хватит греть сиденье",
+  "commands": [
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи вентиляцию сиденья",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи вентиляцию",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "проветри сиденье",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "охлади сиденье",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "спина потеет",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи вентиляцию сиденья",
+  "commands": [
+   "seat_vent_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи вентиляцию",
+  "commands": [
+   "seat_vent_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подогрев руля",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погрей руль",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "холодный руль",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обогрев руля",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подогрев руля",
+  "commands": [
+   "steering_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи обогрев руля",
+  "commands": [
+   "steering_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой багажник",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой пятую дверь",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой крышку багажника",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой багажник",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой пятую дверь",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой крышку багажника",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "заблокируй двери",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой двери на замок",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой замки",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запри машину",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "разблокируй двери",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой замки",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой двери",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи детский замок",
+  "commands": [
+   "child_lock_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "заблокируй задние двери",
+  "commands": [
+   "child_lock_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи защиту от детей",
+  "commands": [
+   "child_lock_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи детский замок",
+  "commands": [
+   "child_lock_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "разблокируй задние двери",
+  "commands": [
+   "child_lock_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи защиту от детей",
+  "commands": [
+   "child_lock_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи беспроводную зарядку",
+  "commands": [
+   "wireless_charging_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи зарядку телефона",
+  "commands": [
+   "wireless_charging_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи беспроводную зарядку",
+  "commands": [
+   "wireless_charging_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи зарядку телефона",
+  "commands": [
+   "wireless_charging_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи режим мойки",
+  "commands": [
+   "wash_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выйди из режима мойки",
+  "commands": [
+   "wash_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мойка закончена",
+  "commands": [
+   "wash_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подсветку",
+  "commands": [
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подсветку салона",
+  "commands": [
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи контурную подсветку",
+  "commands": [
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи атмосферную подсветку",
+  "commands": [
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подсветку",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подсветку салона",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи контурную подсветку",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи свет",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи лампу",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи лампу для чтения",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи свет в салоне",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "темно",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "посвети",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи свет",
+  "commands": [
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи лампу",
+  "commands": [
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи лампу для чтения",
+  "commands": [
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи свет в салоне",
+  "commands": [
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "давай покурим",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "покурим",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу покурить",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перекур",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим курения",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим курения",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "можно покурить",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "я закурю",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пора покурить",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "покурить бы",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "покурили",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "я покурил",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закончил курить",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи режим курения",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перекур окончен",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "все покурил",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "накурились",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какой заряд",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько заряда",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какой заряд батареи",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько процентов батареи",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "уровень заряда",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько осталось заряда",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая температура на улице",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько градусов на улице",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая температура за бортом",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "холодно ли на улице",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько за бортом",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая температура в салоне",
+  "commands": [
+   "inside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько градусов в салоне",
+  "commands": [
+   "inside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько градусов в машине",
+  "commands": [
+   "inside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько времени",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "который час",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько сейчас времени",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подскажи время",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какое сегодня число",
+  "commands": [
+   "date_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая сегодня дата",
+  "commands": [
+   "date_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какое число",
+  "commands": [
+   "date_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "что ты умеешь",
+  "commands": [
+   "help"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "помощь",
+  "commands": [
+   "help"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какие команды ты знаешь",
+  "commands": [
+   "help"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "что ты можешь",
+  "commands": [
+   "help"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "позвони маме",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "окно открой",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "окно закрой",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пассажиру окно открой",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "водителю окно закрой",
+  "commands": [
+   "window_driver_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "окна все открой",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "все окна закрой",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "задние окна открой",
+  "commands": [
+   "window_rear_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "передние стекла подними",
+  "commands": [
+   "window_front_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "люк открой",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "люк закрой",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "багажник открой",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "кондиционер включи",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "климат выключи",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "руля подогрев включи",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подогрев сиденья выключи",
+  "commands": [
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "рециркуляцию выключи",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "спорт режим включи",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "режим комфорт включи",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подсветку выключи",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "двери заблокируй",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "шторку открой",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вентиляцию сиденья включи",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "зарядку беспроводную выключи",
+  "commands": [
+   "wireless_charging_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "замок детский выключи",
+  "commands": [
+   "child_lock_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "в лицо обдув",
+  "commands": [
+   "ac_flow_face"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "стекло со стороны пассажира опусти",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой пожалуйста окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ну закрой окно",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай открой багажник",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой ка люк",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "будь добр включи кондиционер",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "можешь открыть окно водителя",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пожалуйста включи подогрев руля",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи ка подогрев сиденья",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай а включи режим эко",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "давай ка закроем все окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "можешь включить рециркуляцию пожалуйста",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ну выключи уже кондиционер",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "будь любезна открой шторку",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "эээ закрой багажник пожалуйста",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай а можешь открыть задние окна",
+  "commands": [
+   "window_rear_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пожалуйста заблокируй двери",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так включи режим спорт",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "а выключи подсветку",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай пожалуйста обдув посильнее",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ну включи свет",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой ка лючок бензобака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай выключи подогрев руля",
+  "commands": [
+   "steering_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "если не сложно закрой окно пассажира",
+  "commands": [
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "можешь включить беспроводную зарядку",
+  "commands": [
+   "wireless_charging_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пожалуйста приоткрой окно",
+  "commands": [
+   "window_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так ну давай режим комфорт",
+  "commands": [
+   "comfort_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти окошко",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними окошко",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окна",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними все стекла обратно",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти стекло водителю",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно у пассажира",
+  "commands": [
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти стекла сзади",
+  "commands": [
+   "window_rear_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними задние окошки",
+  "commands": [
+   "window_rear_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти передние окошки",
+  "commands": [
+   "window_front_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запусти печку",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вырубай кондей",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "врубай кондиционер",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй посильнее",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "потише вентилятор",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вентилятор на полную",
+  "commands": [
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй мне в ноги",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "направь воздух на лобовуху",
+  "commands": [
+   "ac_flow_windshield"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погрей попу",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хватит греть руль",
+  "commands": [
+   "steering_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "охлади мне сиденье",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи вентиляцию кресла",
+  "commands": [
+   "seat_vent_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой багажку",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "запри двери",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отопри машину",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой лючок топливного бака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой зарядный порт",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой панорамку",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убери шторку люка",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "зашторь крышу",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "воздух с улицы бери",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди в спортивный режим",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "переключись в экономичный режим",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим для снега",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поехали на электричестве",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи гибридный режим",
+  "commands": [
+   "hybrid_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим сохранения заряда",
+  "commands": [
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи романтику",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "хочу отдохнуть включи режим отдыха",
+  "commands": [
+   "leisure_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мойку выключи мы уже помылись",
+  "commands": [
+   "wash_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обогрей зеркала",
+  "commands": [
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убери обдув с лобового",
+  "commands": [
+   "ac_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "почисти воздух в салоне",
+  "commands": [
+   "ac_ionizer_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи светильник для чтения",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погаси свет",
+  "commands": [
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перекурим",
+  "commands": [
+   "smoking_mode_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "все накурились",
+  "commands": [
+   "smoking_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "набери серегу",
+  "commands": [
+   "phone_call_contact"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно и включи обдув посильнее",
+  "commands": [
+   "window_open",
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подогрев сиденья и руля",
+  "commands": [
+   "seat_heat_on",
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно водителя и пассажира",
+  "commands": [
+   "window_driver_close",
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой все окна и включи кондиционер",
+  "commands": [
+   "window_all_close",
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой люк и шторку",
+  "commands": [
+   "sunroof_open",
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой шторку и люк",
+  "commands": [
+   "sunshade_close",
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подогрев сиденья и руля",
+  "commands": [
+   "seat_heat_off",
+   "steering_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой багажник а потом разблокируй двери",
+  "commands": [
+   "trunk_open",
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой багажник и заблокируй двери",
+  "commands": [
+   "trunk_close",
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи режим спорт и выключи кондиционер",
+  "commands": [
+   "sport_driving_mode",
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи подсветку и еще свет для чтения",
+  "commands": [
+   "ambient_light_on",
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи свет и подсветку",
+  "commands": [
+   "reading_lamp_off",
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно пассажира и окно водителя",
+  "commands": [
+   "window_passenger_open",
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи рециркуляцию и обдув на максимум",
+  "commands": [
+   "ac_recirc_on",
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обдув лобового стекла и обогрев заднего стекла",
+  "commands": [
+   "ac_defrost_on",
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой задние окна а потом передние",
+  "commands": [
+   "window_rear_close",
+   "window_front_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи вентиляцию сиденья и сделай потише вентилятор",
+  "commands": [
+   "seat_vent_on",
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой бензобак и багажник",
+  "commands": [
+   "fuel_tank_open",
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи кондиционер и поставь двадцать градусов",
+  "commands": [
+   "ac_open",
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 20.0
+ },
+ {
+  "text": "приоткрой окно и включи ионизатор",
+  "commands": [
+   "window_vent",
+   "ac_ionizer_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи беспроводную зарядку и потом выключи подсветку",
+  "commands": [
+   "wireless_charging_off",
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи эко и еще включи подогрев руля",
+  "commands": [
+   "eco_driving_mode",
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой люк и все окна",
+  "commands": [
+   "sunroof_close",
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи детский замок и заблокируй двери",
+  "commands": [
+   "child_lock_on",
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй в ноги и погрей сиденье",
+  "commands": [
+   "ac_flow_feet",
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно водителя и закрой окно пассажира",
+  "commands": [
+   "window_driver_open",
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "установи температуру двадцать два градуса",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "поставь двадцать один",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 21.0
+ },
+ {
+  "text": "сделай двадцать два с половиной",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.5
+ },
+ {
+  "text": "температура двадцать четыре градуса",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 24.0
+ },
+ {
+  "text": "в салоне сделай девятнадцать градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 19.0
+ },
+ {
+  "text": "поставь температуру двадцать три с половиной",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 23.5
+ },
+ {
+  "text": "настрой климат на восемнадцать",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 18.0
+ },
+ {
+  "text": "двадцать градусов поставь пожалуйста",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 20.0
+ },
+ {
+  "text": "выстави климат на двадцать пять градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 25.0
+ },
+ {
+  "text": "хочу двадцать один с половиной в салоне",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 21.5
+ },
+ {
+  "text": "температуру на семнадцать",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 17.0
+ },
+ {
+  "text": "сделай ка двадцать шесть градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 26.0
+ },
+ {
+  "text": "включи двадцать два градуса",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "установи шестнадцать градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 16.0
+ },
+ {
+  "text": "температуру двадцать с половиной поставь",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 20.5
+ },
+ {
+  "text": "что то я замерз",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "как же жарко",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "что то душно",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "руки мерзнут на руле",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "попа мерзнет",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "спина вся мокрая потеет",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "лобовое стекло запотело",
+  "commands": [
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ничего не видно стекло потеет",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "с улицы воняет",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "что то темно в салоне",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слишком сильно дует",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ноги замерзли",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "едем на мойку",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "в машине надо бы проветрить",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько заряда осталось",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какой у нас заряд батареи",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько процентов осталось в батарее",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "который сейчас час",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подскажи сколько времени",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "а какая сегодня дата",
+  "commands": [
+   "date_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая там температура за бортом",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько сейчас градусов в салоне",
+  "commands": [
+   "inside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая температура в машине",
+  "commands": [
+   "inside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какие команды ты понимаешь",
+  "commands": [
+   "help"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "окно в европу прорубил петр первый",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "у соседа машина сломалась",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "открой мне глаза на правду",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "какая хорошая погода сегодня",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "закрой рот",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи мозги",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "двери закрываются следующая станция комсомольская",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи музыку",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "поставь песню погромче",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "найди ближайшую заправку",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "построй маршрут до дома",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "расскажи анекдот",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "кто выиграл вчерашний матч",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "мам а мы скоро приедем",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "я вчера окна дома мыл весь день",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "он так и не закрыл ипотеку",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "у тебя в багажнике что лежит",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "сегодня в эфире прогноз погоды на неделю",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "слушай а ты кондиционер в квартире поменял",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "руль у этой машины тугой какой то",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "надо будет летом шины поменять",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "какой курс доллара",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "включи телевизор дома",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "открой ютуб",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи дворники",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи фары",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "сложи зеркала",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "ну и пробка сегодня",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "свет моих очей",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "люк на дороге открытый объезжай",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "пристегнись пожалуйста",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "короче я ему говорю открывай дверь а он не слышит",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "не открывай окно",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "окно не надо закрывать",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "не включай кондиционер",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "не надо открывать багажник",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "люк не открывай",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "не выключай подогрев руля",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "подсветку не трогай",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "нет не надо включать спорт",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "окно",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "кондиционер ну",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "открой",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "включи",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "закрой ка",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "выключи пожалуйста",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "багажник",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "подогрев",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "открывай багажник",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрывай багажник",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "откройте люк",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "люк закрыть",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включай подогрев руля",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключай подсветку",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "заблокируйте двери",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "разблокируйте двери пожалуйста",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закройте все окна",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "откройте все окна",
+  "commands": [
+   "window_all_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включите ионизатор",
+  "commands": [
+   "ac_ionizer_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключите рециркуляцию",
+  "commands": [
+   "ac_recirc_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включить обогрев заднего стекла",
+  "commands": [
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрывай окно водителя",
+  "commands": [
+   "window_driver_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "багажник открой пожалуйста",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "люк вот этот закрой",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "руль погрей",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "кондиционер выключи",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подогрев сиденья включай",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "стекло пассажира подними",
+  "commands": [
+   "window_passenger_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "все окна закрыть",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "шторку задвинь",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "на эко переключи",
+  "commands": [
+   "eco_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подсветку салона включи",
+  "commands": [
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "свет выключи",
+  "commands": [
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "в ноги дуй",
+  "commands": [
+   "ac_flow_feet"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдув лобового стекла выключи",
+  "commands": [
+   "ac_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "со стороны водителя окно открой",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "лампу для чтения включи",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вентилятор на максимум давай",
+  "commands": [
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так короче открой окно",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай а закрой багажник",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "в общем это самое включи кондиционер",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ну давай люк открой что ли",
+  "commands": [
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так стоп закрой окошко",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай будь добр включи подогрев сиденья",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "не могли бы вы закрыть люк",
+  "commands": [
+   "sunroof_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "а можно пожалуйста открыть багажник",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "короче выключай печку уже",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так это самое как его подогрев руля включи",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай ну сделай потеплее а",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "будь любезен заблокируй двери",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ну это включи рециркуляцию",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так подожди открой окно водителя",
+  "commands": [
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "в общем давай включай спорт режим",
+  "commands": [
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слышь подсветку выруби",
+  "commands": [
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так ну и закрой все окна наверное",
+  "commands": [
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "мы сейчас на заправку заедем открой лючок бензобака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "щас к зарядке подъедем открой порт зарядки заранее",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "слушай мы на мойку заезжаем включай режим мойки",
+  "commands": [
+   "wash_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "все помылись выходи из режима мойки",
+  "commands": [
+   "wash_mode_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "ну короче выключи ионизатор он шумит",
+  "commands": [
+   "ac_ionizer_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пожалуйста если не сложно включите свет в салоне",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "так дети сели включи защиту от детей на задних дверях",
+  "commands": [
+   "child_lock_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "это самое обдув потише сделай",
+  "commands": [
+   "ac_blower_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окошечко",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окошко",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "опусти стеклышко",
+  "commands": [
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подними стеколко",
+  "commands": [
+   "window_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи печечку",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "вруби кондей",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выруби кондер",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "кондей потуши",
+  "commands": [
+   "ac_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "врубай печку",
+  "commands": [
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погрей задницу",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подогрей попу",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "баранку погрей",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отключи подогрев баранки",
+  "commands": [
+   "steering_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "подогрев кресла выруби",
+  "commands": [
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "продуй кресло",
+  "commands": [
+   "seat_vent_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой багажное отделение",
+  "commands": [
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "захлопни багажник",
+  "commands": [
+   "trunk_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой машину на замок",
+  "commands": [
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "отопри двери",
+  "commands": [
+   "doors_unlock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой крышечку бензобака",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой люк зарядки",
+  "commands": [
+   "charge_port_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сдвинь шторку на крыше",
+  "commands": [
+   "sunshade_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "занавесь крышу шторкой",
+  "commands": [
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поддай обдува",
+  "commands": [
+   "ac_blower_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй на всю катушку",
+  "commands": [
+   "ac_blower_max"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пусть дует в морду",
+  "commands": [
+   "ac_flow_face"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "дуй на лобовуху",
+  "commands": [
+   "ac_flow_windshield"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "убери запотевание с лобовухи",
+  "commands": [
+   "ac_defrost_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "погрей заднее стекло",
+  "commands": [
+   "rear_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи светильник",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "зажги подсветку",
+  "commands": [
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "перейди на чистое электричество",
+  "commands": [
+   "electro_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "поставь на зимний режим",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой окно водителя и пассажира",
+  "commands": [
+   "window_driver_open",
+   "window_passenger_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно и включи кондиционер",
+  "commands": [
+   "window_close",
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой люк и шторку",
+  "commands": [
+   "sunroof_close",
+   "sunshade_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи подогрев руля и сиденья",
+  "commands": [
+   "steering_heat_off",
+   "seat_heat_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой все окна и заодно заблокируй двери",
+  "commands": [
+   "window_all_close",
+   "doors_lock"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи кондиционер и поставь двадцать два градуса",
+  "commands": [
+   "ac_open",
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.0
+ },
+ {
+  "text": "выключи печку и открой окно",
+  "commands": [
+   "ac_close",
+   "window_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой шторку и сразу люк",
+  "commands": [
+   "sunshade_open",
+   "sunroof_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи рециркуляцию и закрой все окна",
+  "commands": [
+   "ac_recirc_on",
+   "window_all_close"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи свет и подсветку",
+  "commands": [
+   "reading_lamp_on",
+   "ambient_light_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи свет и подсветку тоже",
+  "commands": [
+   "reading_lamp_off",
+   "ambient_light_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой задние окна и еще люк приоткрой",
+  "commands": [
+   "window_rear_open",
+   "sunroof_tilt"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой передние окна и включи обдув в лицо",
+  "commands": [
+   "window_front_close",
+   "ac_flow_face"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи эко и режим сохранения заряда",
+  "commands": [
+   "eco_driving_mode",
+   "save_soc_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи обогрев заднего стекла и обдув лобового",
+  "commands": [
+   "rear_defrost_on",
+   "ac_defrost_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "выключи беспроводную зарядку и ионизатор",
+  "commands": [
+   "wireless_charging_off",
+   "ac_ionizer_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой окно пассажира а окно водителя открой",
+  "commands": [
+   "window_passenger_close",
+   "window_driver_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи вентиляцию сиденья и сделай попрохладнее",
+  "commands": [
+   "seat_vent_on",
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой багажник заблокируй двери и выключи свет",
+  "commands": [
+   "trunk_close",
+   "doors_lock",
+   "reading_lamp_off"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи гибрид и спорт",
+  "commands": [
+   "hybrid_soc_mode",
+   "sport_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "открой лючок бензобака и багажник заодно",
+  "commands": [
+   "fuel_tank_open",
+   "trunk_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "обдув на максимум и на лобовое стекло",
+  "commands": [
+   "ac_blower_max",
+   "ac_flow_windshield"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "закрой люк а потом шторку задвинь и включи кондиционер",
+  "commands": [
+   "sunroof_close",
+   "sunshade_close",
+   "ac_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сделай двадцать один с половиной",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 21.5
+ },
+ {
+  "text": "температуру на девятнадцать поставь",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 19.0
+ },
+ {
+  "text": "в салоне хочу двадцать четыре градуса",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 24.0
+ },
+ {
+  "text": "климат на двадцать установи",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 20.0
+ },
+ {
+  "text": "слушай выставь температуру двадцать три с половиной градуса",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 23.5
+ },
+ {
+  "text": "сделайте пожалуйста восемнадцать градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 18.0
+ },
+ {
+  "text": "двадцать пять градусов поставь",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 25.0
+ },
+ {
+  "text": "так короче температура двадцать один",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 21.0
+ },
+ {
+  "text": "не могли бы вы установить двадцать градусов",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 20.0
+ },
+ {
+  "text": "семнадцать с половиной градусов сделай",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 17.5
+ },
+ {
+  "text": "поставь климат на двадцать шесть",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 26.0
+ },
+ {
+  "text": "давай двадцать два с половиной в машине",
+  "commands": [
+   "ac_set_temp"
+  ],
+  "status": "ok",
+  "temp": 22.5
+ },
+ {
+  "text": "что то я замерз совсем",
+  "commands": [
+   "ac_temp_up"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "в салоне духота невозможная",
+  "commands": [
+   "ac_temp_down"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "стекла запотели ничего не видно",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "руки на руле мерзнут",
+  "commands": [
+   "steering_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "попа мерзнет сиденье ледяное",
+  "commands": [
+   "seat_heat_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "от грузовика впереди выхлопом воняет",
+  "commands": [
+   "ac_recirc_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "темновато тут ничего не вижу в сумке",
+  "commands": [
+   "reading_lamp_on"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "солнце прямо в макушку через крышу печет",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "спина вся мокрая от сиденья",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "дорога обледенела как каток",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "что то тут накурено проветрить бы весь салон",
+  "commands": [
+   "window_all_vent"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "пойду курну в окошко",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "слушай а сколько там на улице градусов",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какой у нас процент батареи",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько процентов в аккумуляторе осталось",
+  "commands": [
+   "battery_level_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "который сейчас час не подскажешь",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "сколько время",
+  "commands": [
+   "time_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какое у нас сегодня число",
+  "commands": [
+   "date_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "а в машине сколько сейчас градусов",
+  "commands": [
+   "inside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "что ты вообще умеешь делать",
+  "commands": [
+   "help"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какая сейчас температура снаружи",
+  "commands": [
+   "outside_temp_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "какое сегодня число месяца",
+  "commands": [
+   "date_query"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "включи музыку погромче",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "поставь какую нибудь песню",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи ближний свет фар",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "подвинь сиденье вперед",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "сделай звук потише",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи аварийку",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "какая погода будет завтра",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "сколько ехать до москвы",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "напомни купить хлеб",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "открой карту",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "петр первый прорубил окно в европу",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "по радио сказали что завтра снег и гололед на трассе",
+  "commands": [
+   "snow_driving_mode"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "у соседа вчера окно в машине разбили",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "мы в субботу на мойку собирались да",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "мама говорит что в багажнике места мало",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "ты кондиционер когда последний раз заправлял",
+  "commands": [
+   "fuel_tank_open"
+  ],
+  "status": "ok",
+  "temp": null
+ },
+ {
+  "text": "я вчера в спорт зал ходил",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "в этом подкасте рассказывали как правильно заряжать электромобиль",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "ну и пробка тут",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "смотри какая машина красивая спереди",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "ты ключи от дома взял",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "включи круиз контроль",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "найди ближайшее кафе",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ },
+ {
+  "text": "люк у них на дороге открытый чуть колесо не пробили",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "он сказал что двери у этой модели плохо закрываются",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null
+ },
+ {
+  "text": "не надо открывать окно",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "окно пока не трогай",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "багажник не открывай",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "люк не надо закрывать",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "не выключай подогрев",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "двери пока не блокируй",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "только не печку",
+  "commands": [],
+  "status": "neg",
+  "temp": null
+ },
+ {
+  "text": "закрывай",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "режим",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "слушай выключи это",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "стекло",
+  "commands": [
+   "?"
+  ],
+  "status": "clarify",
+  "temp": null
+ },
+ {
+  "text": "так это самое сделай",
+  "commands": [],
+  "status": "none",
+  "temp": null
+ }
+]

@@ -116,6 +116,12 @@ class StateMachine(private val scope: CoroutineScope,
                                                        configManager,
                                                        soundEffectManager,
                                                        toastMessengerManager)
+        states[StateType.UNSUPPORTED] = CancelState(ConfigManager.PhraseType.UNSUPPORTED,
+                                                    recognitionService,
+                                                    speechService,
+                                                    configManager,
+                                                    soundEffectManager,
+                                                    toastMessengerManager)
         states[StateType.TIMEOUT] = CancelState(ConfigManager.PhraseType.CANCEL,
                                                 recognitionService,
                                                 speechService,

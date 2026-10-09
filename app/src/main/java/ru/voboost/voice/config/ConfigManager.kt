@@ -13,12 +13,13 @@ import com.google.gson.Gson
  *
  * Данные на внешнем хранилище не удаляются при перезагрузке или очистке данных приложения.
  */
-class ConfigManager private constructor(context: Context) {
+class ConfigManager private constructor(private val context: Context) {
     private var config: AppConfig? = null
     private val gson = Gson()
 
     companion object {
         const val TAG = "ConfigManager"
+        private const val ASSET_CONFIG = "config.json"
 
         @SuppressLint("StaticFieldLeak")
         @Volatile
@@ -34,22 +35,46 @@ class ConfigManager private constructor(context: Context) {
     }
 
     /**
-     * Загрузить конфигурацию
-     * Путь: /storage/emulated/0/voboost/config.json (внешнее хранилище)
-     * Если не найден — конфигурация по умолчанию.
+     * Загрузить конфигурацию.
+     * Порядок: /storage/emulated/0/voboost/config.json (переопределение для экспериментов)
+     *          -> config.json из APK (assets) -> конфигурация по умолчанию.
      */
     fun loadConfig(): AppConfig {
         config?.let { return it }
 
-        // Пробуем загрузить конфиг из внешнего хранилища
-        val loadedConfig = loadConfigFile()
+        val loadedConfig = loadConfigFile() ?: loadAssetConfig()
         if (loadedConfig != null) {
             config = loadedConfig
             return loadedConfig
         }
-        // Не найден — используем дефолтный
         return createDefaultConfig()
     }
+
+    private fun loadAssetConfig(): AppConfig? = try {
+        val json = context.assets.open(ASSET_CONFIG).bufferedReader().use { it.readText() }
+        gson.fromJson(json, AppConfig::class.java).also {
+            Log.i(TAG, "Config loaded from APK assets, version: ${it.version}")
+        }
+    }
+    catch (e: Exception) {
+        Log.e(TAG, "Failed to load config from assets", e)
+        null
+    }
+
+    /**
+     * Текстовый ресурс: файл на карте (переопределение) или из APK.
+     * Например lexicon.json: /storage/emulated/0/voboost/lexicon.json -> assets/lexicon.json
+     */
+    fun readResource(name: String): String {
+        val external = java.io.File(ExternalStoragePaths.baseDir, name)
+        if (external.exists()) {
+            Log.i(TAG, "Using external $name: ${external.absolutePath}")
+            return external.readText()
+        }
+        return context.assets.open(name).bufferedReader().use { it.readText() }
+    }
+
+    fun openAsset(name: String): java.io.InputStream = context.assets.open(name)
 
     /**
      * Загрузить config.json из внешнего хранилища
@@ -185,6 +210,9 @@ class ConfigManager private constructor(context: Context) {
                 PhraseType.LISTENING -> phrases.listening.takeUnless { it.isNullOrEmpty() }
                     ?: "Слушаю"
                 PhraseType.CANCEL -> phrases.cancel.takeUnless { it.isNullOrEmpty() } ?: "Отмена"
+                PhraseType.CLARIFY -> phrases.clarify.takeUnless { it.isNullOrEmpty() } ?: "Уточните, что сделать?"
+                PhraseType.UNSUPPORTED -> phrases.unsupported.takeUnless { it.isNullOrEmpty() }
+                    ?: "Этого я пока не умею"
             }
         }
         catch (e: Exception) {
@@ -199,6 +227,8 @@ class ConfigManager private constructor(context: Context) {
                 PhraseType.CONFIRM_QUESTION -> "Вы уверены?"
                 PhraseType.LISTENING -> "Слушаю"
                 PhraseType.CANCEL -> "Отмена"
+                PhraseType.CLARIFY -> "Уточните, что сделать?"
+                PhraseType.UNSUPPORTED -> "Этого я пока не умею"
             }
         }
     }
@@ -244,7 +274,9 @@ class ConfigManager private constructor(context: Context) {
         NOT_UNDERSTOOD_RETRY,
         CONFIRM_QUESTION,
         LISTENING,
-        CANCEL
+        CANCEL,
+        CLARIFY,
+        UNSUPPORTED
     }
 }
 

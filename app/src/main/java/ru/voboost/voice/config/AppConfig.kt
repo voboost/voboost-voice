@@ -74,7 +74,11 @@ data class TtsConfig(@SerializedName("offline") val offline: OfflineTtsConfig = 
  * Конфигурация NLU
  */
 data class NLUConfig(
-    @SerializedName("engine") val engine: String = "onnx",
+    // "slots" — разбор по слотам + нейросеть для идиом; "onnx" — старый поиск по эмбеддингам; "parser" — regex
+    @SerializedName("engine") val engine: String = "slots",
+    // Порог близости для нейросети (если слоты не собрали команду), подобран на scripts/nlu_bench
+    @SerializedName("embedding_threshold") val embeddingThreshold: Float = 0.85f,
+    @SerializedName("embedding_margin") val embeddingMargin: Float = 0.03f,
     @SerializedName("antonyms") val antonyms: List<AntonymPair> = emptyList(),
     @SerializedName("penalty_for_antonyms") val penaltyForAntonyms: Float = 0.5f
 )
@@ -109,6 +113,8 @@ data class DefaultPhrases(@SerializedName("success") val success: String = "Вы
                           // Паттерны подтверждения (массивы для гибкости)
                           @SerializedName("yes_patterns") val yesPatterns: List<String> = listOf("да", "ага", "угу"),
                           @SerializedName("no_patterns") val noPatterns: List<String> = listOf("нет", "отмена"),
+                          @SerializedName("clarify") val clarify: String = "Уточните, что сделать?",
+                          @SerializedName("unsupported") val unsupported: String = "Этого я пока не умею",
                           @SerializedName("listening") val listening: String = "Слушаю",
                           @SerializedName("cancel") val cancel: String = "Отмена")
 

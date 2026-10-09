@@ -57,7 +57,10 @@ class RetryCommandState(private val context: StateContext,
         // Звук перед фразой повтора (как в AmbiguousState)
         soundEffectManager.playStartSoundAsync()
         // Говорим фразу повтора
-        val retryPhrase = configManager.getDefaultPhrase(ConfigManager.PhraseType.NOT_UNDERSTOOD_RETRY)
+        // "Уточните, что сделать?" для неполной команды, иначе "Не понял, повторите"
+        val retryPhrase = configManager.getDefaultPhrase(context.retryPhrase
+                                                         ?: ConfigManager.PhraseType.NOT_UNDERSTOOD_RETRY)
+        context.retryPhrase = null
         speechService.enqueueAsync(retryPhrase, SpeechService.PRIOR_MEDIUM)
         toastMessengerManager.show(retryPhrase)
 

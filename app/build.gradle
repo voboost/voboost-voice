@@ -46,11 +46,11 @@ android {
         }
     }
 
-    // Исключаем модели и конфиг из APK (они будут на SD-карте)
+    // Большие модели ASR/TTS не кладём в APK (они на SD-карте); config.json, lexicon.json и NLU-модель — в APK
 
     androidResources {
         noCompress += ['wav', 'amr', 'ogg', 'json', 'mdl', 'fst', 'int', 'conf', 'stats', 'mat', 'ie', 'dubm', 'tar.gz']
-        ignoreAssetsPattern 'vosk-model-small-ru-0.22:tts-ru-model:asr-ru-model:config.json'
+        ignoreAssetsPattern 'vosk-model-small-ru-0.22:tts-ru-model:asr-ru-model'
     }
 
     lint {
@@ -67,6 +67,10 @@ android {
     }
 
     packaging {
+        resources {
+            // Десктопные библиотеки токенизатора DJL (~30 МБ) — на Android не нужны
+            excludes += ['native/lib/win-*/**', 'native/lib/osx-*/**', 'native/lib/linux-*/**']
+        }
         jniLibs {
             // Для ONNX + Sherpa
             pickFirst '**/libonnxruntime.so'

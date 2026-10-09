@@ -6,6 +6,7 @@ import ru.voboost.voice.services.recognition.RecognitionServiceResult
 import kotlinx.coroutines.flow.first
 import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.nlu.INLUEngine
+import ru.voboost.voice.nlu.NluResult
 import ru.voboost.voice.services.recognition.IRecognitionService
 import ru.voboost.voice.states.StateContext
 import ru.voboost.voice.states.StateResult
@@ -43,46 +44,48 @@ class ListeningCommandState(private val context: StateContext,
                 val zone = result.zone
 
                 if (commandText.isNotEmpty()) {
-                    Log.i(TAG,"Command received: '$commandText' (zone=$zone)") // Передаём контекст команд в NLU (если он есть)
+                    Log.i(TAG, "Command received: '$commandText' (zone=$zone)")
+                    // Контекст команд из уточняющего вопроса (AmbiguousState)
                     val contextCmd = context.commandData?.contextCmd ?: emptyList()
                     // Зона: приоритет у зоны ключевой фразы (длиннее и громче), иначе — зона команды
-                    val recognizedCommand = nluEngine.parseCommand(commandText, contextCmd)
-                        ?.copy(zone = context.zone ?: zone)
-                    context.commandData = recognizedCommand
+                    val commandZone = context.zone ?: zone
+                    val nlu = nluEngine.parseCommands(commandText, contextCmd)
+                    val commands = nlu.commands.map { it.copy(zone = commandZone) }
+                    Log.i(TAG, "NLU: ${nlu.status} ${commands.map { it.data.id }}")
 
-                    if (recognizedCommand != null) { // Проверяем на неоднозначность
-                        if (recognizedCommand.contextCmd.size > 1) {
-                            Log.i(TAG, "Ambiguous commands detected in LISTENING_COMMAND")
+                    when (nlu.status) {
+                        NluResult.Status.OK -> {
+                            context.commandData = commands.first()
+                            context.pendingCommands.clear()
+                            context.pendingCommands.addAll(commands.drop(1))
+                            val first = commands.first().data
+                            if (configManager.getCommandById(first.id)?.confirmation?.required == true) {
+                                Log.i(TAG, "Confirmation required for: ${first.id}")
+                                onComplite(StateResult(StateType.CONFIRMATION))
+                            }
+                            else {
+                                onComplite(StateResult(StateType.EXECUTING_COMMAND))
+                            }
+                        }
+                        NluResult.Status.AMBIGUOUS -> {
+                            context.commandData = commands.first()
                             onComplite(StateResult(StateType.AMBIGUOUS))
-                            return
                         }
-                        // Проверяем нужно ли подтверждение
-                        val config = configManager.getCommandById(recognizedCommand.data.id)
-                        if (config?.confirmation?.required ?: false) {
-                            Log.i(TAG, "Confirmation required for: ${recognizedCommand.data.id}")
-                            onComplite(StateResult(StateType.CONFIRMATION))
-                        }
-                        else { // Выполняем команду без подтверждения
-                            Log.i(TAG,
-                                  "Executing command without confirmation: ${recognizedCommand.data.id}")
-                            onComplite(StateResult(StateType.EXECUTING_COMMAND))
-                        }
-                    }
-                    else {
-                        Log.w(TAG, "Unrecognized command: '$commandText'")
-
-                        // Проверяем лимит попыток
-                        val maxAttempts = configManager.getConfig().speech.offline.maxAttempts
-
-                        if (context.attemptsCount < maxAttempts - 1) {
-                            // Есть ещё попытки → переход в RETRY_COMMAND
-                            Log.i(TAG, "Unrecognized command, retry attempt ${context.attemptsCount + 1}")
-                            onComplite(StateResult(StateType.RETRY_COMMAND))
-                        }
-                        else {
-                            // Попытки исчерпаны → COMMAND_ERROR (фразу выдаст CommandErrorState)
+                        NluResult.Status.NEGATION -> {
+                            // "не открывай окно" — ничего не делаем
                             context.commandData = null
-                            onComplite(StateResult(StateType.COMMAND_ERROR))
+                            onComplite(StateResult(StateType.CANCEL))
+                        }
+                        NluResult.Status.UNSUPPORTED -> {
+                            context.commandData = null
+                            onComplite(StateResult(StateType.UNSUPPORTED))
+                        }
+                        NluResult.Status.CLARIFY, NluResult.Status.NONE -> {
+                            context.commandData = null
+                            if (nlu.status == NluResult.Status.CLARIFY) {
+                                context.retryPhrase = ConfigManager.PhraseType.CLARIFY
+                            }
+                            retryOrFail(commandText)
                         }
                     }
                 }
@@ -109,6 +112,19 @@ class ListeningCommandState(private val context: StateContext,
                 context.commandData = null
                 onComplite(StateResult(StateType.TIMEOUT))
             }
+        }
+    }
+
+    private fun retryOrFail(commandText: String) {
+        Log.w(TAG, "Unrecognized command: '$commandText'")
+        val maxAttempts = configManager.getConfig().speech.offline.maxAttempts
+        if (context.attemptsCount < maxAttempts - 1) {
+            Log.i(TAG, "Retry attempt ${context.attemptsCount + 1}")
+            onComplite(StateResult(StateType.RETRY_COMMAND))
+        }
+        else {
+            context.retryPhrase = null
+            onComplite(StateResult(StateType.COMMAND_ERROR))
         }
     }
 

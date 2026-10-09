@@ -15,7 +15,8 @@ enum class StateType {
     KEYWORD_ERROR,
     TIMEOUT,
     AMBIGUOUS,
-    CANCEL
+    CANCEL,
+    UNSUPPORTED
 }
 
 /**
