@@ -1,0 +1,1427 @@
+[
+ {
+  "text": "открывай багажник",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "закрывай багажник",
+  "expected": [
+   "trunk_close"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "откройте люк",
+  "expected": [
+   "sunroof_open"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "люк закрыть",
+  "expected": [
+   "sunroof_close"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "включай подогрев руля",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "выключай подсветку",
+  "expected": [
+   "ambient_light_off"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "заблокируйте двери",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "разблокируйте двери пожалуйста",
+  "expected": [
+   "doors_unlock"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "включи режим спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "закройте все окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "откройте все окна",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "включите ионизатор",
+  "expected": [
+   "ac_ionizer_on"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "выключите рециркуляцию",
+  "expected": [
+   "ac_recirc_off"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "открыть окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "включить обогрев заднего стекла",
+  "expected": [
+   "rear_defrost_on"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "включи беспроводную зарядку",
+  "expected": [
+   "wireless_charging_on"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "выключи вентиляцию сиденья",
+  "expected": [
+   "seat_vent_off"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "открой шторку",
+  "expected": [
+   "sunshade_open"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "включи детский замок",
+  "expected": [
+   "child_lock_on"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "закрывай окно водителя",
+  "expected": [
+   "window_driver_close"
+  ],
+  "category": "direct"
+ },
+ {
+  "text": "окно открой",
+  "expected": [
+   "window_open"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "багажник открой пожалуйста",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "люк вот этот закрой",
+  "expected": [
+   "sunroof_close"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "руль погрей",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "кондиционер выключи",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "подогрев сиденья включай",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "двери заблокируй",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "стекло пассажира подними",
+  "expected": [
+   "window_passenger_close"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "задние окна открой",
+  "expected": [
+   "window_rear_open"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "передние стекла подними",
+  "expected": [
+   "window_front_close"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "все окна закрыть",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "шторку задвинь",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "на эко переключи",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "подсветку салона включи",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "свет выключи",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "в ноги дуй",
+  "expected": [
+   "ac_flow_feet"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "обдув лобового стекла выключи",
+  "expected": [
+   "ac_defrost_off"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "со стороны водителя окно открой",
+  "expected": [
+   "window_driver_open"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "лампу для чтения включи",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "вентилятор на максимум давай",
+  "expected": [
+   "ac_blower_max"
+  ],
+  "category": "reorder"
+ },
+ {
+  "text": "так короче открой окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "слушай а закрой багажник",
+  "expected": [
+   "trunk_close"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "в общем это самое включи кондиционер",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "ну давай люк открой что ли",
+  "expected": [
+   "sunroof_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "так стоп закрой окошко",
+  "expected": [
+   "window_close"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "слушай будь добр включи подогрев сиденья",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "не могли бы вы закрыть люк",
+  "expected": [
+   "sunroof_close"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "а можно пожалуйста открыть багажник",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "короче выключай печку уже",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "так это самое как его подогрев руля включи",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "слушай ну сделай потеплее а",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "будь любезен заблокируй двери",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "ну это включи рециркуляцию",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "так подожди открой окно водителя",
+  "expected": [
+   "window_driver_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "в общем давай включай спорт режим",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "слышь подсветку выруби",
+  "expected": [
+   "ambient_light_off"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "так ну и закрой все окна наверное",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "мы сейчас на заправку заедем открой лючок бензобака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "щас к зарядке подъедем открой порт зарядки заранее",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "слушай мы на мойку заезжаем включай режим мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "все помылись выходи из режима мойки",
+  "expected": [
+   "wash_mode_off"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "ну короче выключи ионизатор он шумит",
+  "expected": [
+   "ac_ionizer_off"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "пожалуйста если не сложно включите свет в салоне",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "так дети сели включи защиту от детей на задних дверях",
+  "expected": [
+   "child_lock_on"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "это самое обдув потише сделай",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "filler"
+ },
+ {
+  "text": "открой окошечко",
+  "expected": [
+   "window_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "закрой окошко",
+  "expected": [
+   "window_close"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "опусти стеклышко",
+  "expected": [
+   "window_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "подними стеколко",
+  "expected": [
+   "window_close"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "включи печечку",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "вруби кондей",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "выруби кондер",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "кондей потуши",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "врубай печку",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "погрей задницу",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "подогрей попу",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "баранку погрей",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "отключи подогрев баранки",
+  "expected": [
+   "steering_heat_off"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "подогрев кресла выруби",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "продуй кресло",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "открой багажное отделение",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "захлопни багажник",
+  "expected": [
+   "trunk_close"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "закрой машину на замок",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "отопри двери",
+  "expected": [
+   "doors_unlock"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "открой крышечку бензобака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "открой люк зарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "сдвинь шторку на крыше",
+  "expected": [
+   "sunshade_open"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "занавесь крышу шторкой",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "убавь вентилятор",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "поддай обдува",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "дуй на всю катушку",
+  "expected": [
+   "ac_blower_max"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "пусть дует в морду",
+  "expected": [
+   "ac_flow_face"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "дуй на лобовуху",
+  "expected": [
+   "ac_flow_windshield"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "убери запотевание с лобовухи",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "погрей заднее стекло",
+  "expected": [
+   "rear_defrost_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "включи светильник",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "погаси свет",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "зажги подсветку",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "перейди на чистое электричество",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "поставь на зимний режим",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "synonym"
+ },
+ {
+  "text": "открой окно водителя и пассажира",
+  "expected": [
+   "window_driver_open",
+   "window_passenger_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой окно и включи кондиционер",
+  "expected": [
+   "window_close",
+   "ac_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой люк и шторку",
+  "expected": [
+   "sunroof_close",
+   "sunshade_close"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи подогрев сиденья и руля",
+  "expected": [
+   "seat_heat_on",
+   "steering_heat_on"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "выключи подогрев руля и сиденья",
+  "expected": [
+   "steering_heat_off",
+   "seat_heat_off"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "открой багажник а потом разблокируй двери",
+  "expected": [
+   "trunk_open",
+   "doors_unlock"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой все окна и заодно заблокируй двери",
+  "expected": [
+   "window_all_close",
+   "doors_lock"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи кондиционер и поставь двадцать два градуса",
+  "expected": [
+   "ac_open",
+   "ac_set_temp"
+  ],
+  "category": "multi",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "выключи печку и открой окно",
+  "expected": [
+   "ac_close",
+   "window_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "открой шторку и сразу люк",
+  "expected": [
+   "sunshade_open",
+   "sunroof_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи рециркуляцию и закрой все окна",
+  "expected": [
+   "ac_recirc_on",
+   "window_all_close"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи свет и подсветку",
+  "expected": [
+   "reading_lamp_on",
+   "ambient_light_on"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "выключи свет и подсветку тоже",
+  "expected": [
+   "reading_lamp_off",
+   "ambient_light_off"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "открой задние окна и еще люк приоткрой",
+  "expected": [
+   "window_rear_open",
+   "sunroof_tilt"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой передние окна и включи обдув в лицо",
+  "expected": [
+   "window_front_close",
+   "ac_flow_face"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи эко и режим сохранения заряда",
+  "expected": [
+   "eco_driving_mode",
+   "save_soc_mode"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи обогрев заднего стекла и обдув лобового",
+  "expected": [
+   "rear_defrost_on",
+   "ac_defrost_on"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "выключи беспроводную зарядку и ионизатор",
+  "expected": [
+   "wireless_charging_off",
+   "ac_ionizer_off"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой окно пассажира а окно водителя открой",
+  "expected": [
+   "window_passenger_close",
+   "window_driver_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи вентиляцию сиденья и сделай попрохладнее",
+  "expected": [
+   "seat_vent_on",
+   "ac_temp_down"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой багажник заблокируй двери и выключи свет",
+  "expected": [
+   "trunk_close",
+   "doors_lock",
+   "reading_lamp_off"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "включи гибрид и спорт",
+  "expected": [
+   "hybrid_soc_mode",
+   "sport_driving_mode"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "открой лючок бензобака и багажник заодно",
+  "expected": [
+   "fuel_tank_open",
+   "trunk_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "обдув на максимум и на лобовое стекло",
+  "expected": [
+   "ac_blower_max",
+   "ac_flow_windshield"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "закрой люк а потом шторку задвинь и включи кондиционер",
+  "expected": [
+   "sunroof_close",
+   "sunshade_close",
+   "ac_open"
+  ],
+  "category": "multi"
+ },
+ {
+  "text": "сделай двадцать один с половиной",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 21.5
+  }
+ },
+ {
+  "text": "температуру на девятнадцать поставь",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 19
+  }
+ },
+ {
+  "text": "в салоне хочу двадцать четыре градуса",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 24
+  }
+ },
+ {
+  "text": "климат на двадцать установи",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 20
+  }
+ },
+ {
+  "text": "слушай выставь температуру двадцать три с половиной градуса",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 23.5
+  }
+ },
+ {
+  "text": "сделайте пожалуйста восемнадцать градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 18
+  }
+ },
+ {
+  "text": "двадцать пять градусов поставь",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 25
+  }
+ },
+ {
+  "text": "так короче температура двадцать один",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 21
+  }
+ },
+ {
+  "text": "не могли бы вы установить двадцать градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 20
+  }
+ },
+ {
+  "text": "семнадцать с половиной градусов сделай",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 17.5
+  }
+ },
+ {
+  "text": "поставь климат на двадцать шесть",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 26
+  }
+ },
+ {
+  "text": "давай двадцать два с половиной в машине",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "param",
+  "params": {
+   "temp": 22.5
+  }
+ },
+ {
+  "text": "что то я замерз совсем",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "в салоне духота невозможная",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "стекла запотели ничего не видно",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "руки на руле мерзнут",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "попа мерзнет сиденье ледяное",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "от грузовика впереди выхлопом воняет",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "темновато тут ничего не вижу в сумке",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "солнце прямо в макушку через крышу печет",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "спина вся мокрая от сиденья",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "дорога обледенела как каток",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "что то тут накурено проветрить бы весь салон",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "пойду курну в окошко",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "implicit"
+ },
+ {
+  "text": "слушай а сколько там на улице градусов",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "какой у нас процент батареи",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "сколько процентов в аккумуляторе осталось",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "который сейчас час не подскажешь",
+  "expected": [
+   "time_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "сколько время",
+  "expected": [
+   "time_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "какое у нас сегодня число",
+  "expected": [
+   "date_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "а в машине сколько сейчас градусов",
+  "expected": [
+   "inside_temp_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "что ты вообще умеешь делать",
+  "expected": [
+   "help"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "какая сейчас температура снаружи",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "какое сегодня число месяца",
+  "expected": [
+   "date_query"
+  ],
+  "category": "query"
+ },
+ {
+  "text": "включи музыку погромче",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "поставь какую нибудь песню",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "построй маршрут до дома",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "включи дворники",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "включи ближний свет фар",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "подвинь сиденье вперед",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "сделай звук потише",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "включи аварийку",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "какая погода будет завтра",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "сколько ехать до москвы",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "напомни купить хлеб",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "открой ютуб",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "открой карту",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "петр первый прорубил окно в европу",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "по радио сказали что завтра снег и гололед на трассе",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "у соседа вчера окно в машине разбили",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "мы в субботу на мойку собирались да",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "мама говорит что в багажнике места мало",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "ты кондиционер когда последний раз заправлял",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "я вчера в спорт зал ходил",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "в этом подкасте рассказывали как правильно заряжать электромобиль",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "ну и пробка тут",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "смотри какая машина красивая спереди",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "ты ключи от дома взял",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "расскажи анекдот",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "сложи зеркала",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "включи круиз контроль",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "найди ближайшее кафе",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "люк у них на дороге открытый чуть колесо не пробили",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "он сказал что двери у этой модели плохо закрываются",
+  "expected": [],
+  "category": "ood"
+ },
+ {
+  "text": "не надо открывать окно",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "окно пока не трогай",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "не включай кондиционер",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "багажник не открывай",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "люк не надо закрывать",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "не выключай подогрев",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "двери пока не блокируй",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "только не печку",
+  "expected": [],
+  "category": "negation"
+ },
+ {
+  "text": "окно",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "открой",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "включи",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "закрывай",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "режим",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "слушай выключи это",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "стекло",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ },
+ {
+  "text": "так это самое сделай",
+  "expected": [
+   "?"
+  ],
+  "category": "clarify"
+ }
+]

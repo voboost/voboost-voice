@@ -1,0 +1,1897 @@
+{
+ "_doc": [
+  "Лексикон разбора фраз по слотам. Общий для Python-стенда и Kotlin.",
+  "Слово сопоставляется с ОСНОВОЙ (префиксом). Запись '=слово' — только точное совпадение.",
+  "Побеждает самая длинная подходящая основа среди всех разделов.",
+  "concepts — существительные/темы; verbs — действия (implies — дополнительный концепт);",
+  "positions — места; objects — правила выбора объекта (порядок важен: от частного к общему);",
+  "frames — объект + действие (+ позиция) -> id команды из config.json",
+  "concept_actions — концепт задаёт действие (приоритет над глаголом); want ('хочу') -> on/open/default кадра",
+  "action_modifiers — концепт меняет действие ('открой окно немного' -> vent); generic_verbs — общие глаголы, дают действие кадра по умолчанию",
+  "polite_phrases — удаляются целиком до разбора; foreign — чужие темы, команда не выполняется; inheritable_concepts — что вторая часть фразы наследует от первой ('подогрев руля и сиденья')"
+ ],
+ "fillers": [
+  "пожалуйста",
+  "ну",
+  "ка",
+  "давай",
+  "давайте",
+  "слушай",
+  "будь",
+  "добр",
+  "добра",
+  "можно",
+  "там",
+  "это",
+  "ладно",
+  "быстро",
+  "срочно",
+  "эй",
+  "машина",
+  "машинка",
+  "вообще",
+  "мне",
+  "нам",
+  "мой",
+  "так",
+  "вот",
+  "уже",
+  "пусть",
+  "сейчас",
+  "просто",
+  "плиз",
+  "окей",
+  "ок",
+  "помощник",
+  "нужно",
+  "надо",
+  "бы",
+  "же",
+  "то",
+  "сделай"
+ ],
+ "split_words": [
+  "и",
+  "потом",
+  "затем",
+  "также",
+  "плюс",
+  "еще",
+  "а",
+  "заодно",
+  "сразу"
+ ],
+ "negations": [
+  "=не",
+  "=нельзя",
+  "=незачем",
+  "=ненадо"
+ ],
+ "question_words": [
+  "=какой",
+  "=какая",
+  "=какое",
+  "=какие",
+  "=сколько",
+  "=который",
+  "=скажи",
+  "=подскажи",
+  "=узнай",
+  "=ли",
+  "=что",
+  "=почем",
+  "=уровень"
+ ],
+ "concepts": {
+  "window": [
+   "окн",
+   "окош",
+   "окон",
+   "форточ"
+  ],
+  "glass": [
+   "стекл",
+   "стекол"
+  ],
+  "windshield": [
+   "лобов"
+  ],
+  "sunroof": [
+   "люк",
+   "крыш",
+   "панорам"
+  ],
+  "shade": [
+   "штор"
+  ],
+  "ac": [
+   "кондиц",
+   "климат",
+   "печк",
+   "=печь",
+   "охлажден",
+   "кондей",
+   "кондер",
+   "кондиш",
+   "печечк"
+  ],
+  "heat_general": [
+   "обогрев",
+   "отоплен"
+  ],
+  "heat_local": [
+   "подогрев"
+  ],
+  "seat": [
+   "сиден",
+   "кресл",
+   "сидушк",
+   "сидень",
+   "спин",
+   "=попа",
+   "=попе",
+   "=попу",
+   "=пятая",
+   "=пятую точку"
+  ],
+  "wheel": [
+   "руль",
+   "руля",
+   "рулю",
+   "рулем",
+   "баранк",
+   "=руле"
+  ],
+  "mirror": [
+   "зеркал"
+  ],
+  "blower": [
+   "обдув",
+   "вентилятор",
+   "=дуй",
+   "=дуть",
+   "=поток"
+  ],
+  "ventilation": [
+   "вентиляц"
+  ],
+  "system": [
+   "систем"
+  ],
+  "air": [
+   "воздух"
+  ],
+  "recirc": [
+   "рециркул",
+   "циркуляц",
+   "=забор"
+  ],
+  "inner": [
+   "внутрен",
+   "замкнут"
+  ],
+  "outer": [
+   "внешн",
+   "улиц",
+   "снаруж",
+   "наруж"
+  ],
+  "defrost": [
+   "антизапот",
+   "запотел",
+   "запотев",
+   "потеет",
+   "отпотев"
+  ],
+  "ion": [
+   "ионизат",
+   "ионизац",
+   "очист",
+   "очища",
+   "почист"
+  ],
+  "face": [
+   "=лицо",
+   "=лица",
+   "=лицу",
+   "=морду"
+  ],
+  "feet": [
+   "=ноги",
+   "=ног",
+   "=ногам",
+   "=ножки"
+  ],
+  "trunk": [
+   "багажн",
+   "=пятую",
+   "=пятой",
+   "багажк"
+  ],
+  "doors": [
+   "двер"
+  ],
+  "lock": [
+   "замк",
+   "замок",
+   "=замки",
+   "защит"
+  ],
+  "child": [
+   "детск",
+   "ребен",
+   "малыш",
+   "=дети",
+   "=детей"
+  ],
+  "wireless": [
+   "беспровод"
+  ],
+  "phone_word": [
+   "телефон",
+   "смартфон",
+   "мобильн"
+  ],
+  "charge": [
+   "заряд",
+   "зарядк",
+   "электрозаряд",
+   "подзаряд"
+  ],
+  "port": [
+   "порт",
+   "люч",
+   "гнезд",
+   "разъем"
+  ],
+  "fuel": [
+   "бензобак",
+   "=бак",
+   "=бака",
+   "топлив",
+   "бензин",
+   "заправ"
+  ],
+  "ambient": [
+   "подсветк",
+   "контурн",
+   "атмосферн"
+  ],
+  "lamp": [
+   "ламп",
+   "=свет",
+   "=света",
+   "=светом",
+   "плафон",
+   "светильн"
+  ],
+  "temp": [
+   "температур",
+   "градус",
+   "термостат",
+   "нагрев",
+   "=жару"
+  ],
+  "mode": [
+   "режим"
+  ],
+  "smoke": [
+   "покур",
+   "закур",
+   "перекур",
+   "курени",
+   "курит",
+   "сигарет"
+  ],
+  "smoke_done": [
+   "покурил",
+   "накурил"
+  ],
+  "battery": [
+   "батаре",
+   "аккумулят",
+   "процент"
+  ],
+  "time_word": [
+   "=час",
+   "=время",
+   "=времени",
+   "=часов"
+  ],
+  "date_word": [
+   "=число",
+   "=дата",
+   "=дату",
+   "=числа"
+  ],
+  "inside": [
+   "салон",
+   "=машине"
+  ],
+  "outside_place": [
+   "борт",
+   "=улице",
+   "=снаружи"
+  ],
+  "help": [
+   "умееш",
+   "помощ",
+   "=команды",
+   "=команд"
+  ],
+  "mode_eco": [
+   "=эко",
+   "=eco"
+  ],
+  "mode_comfort": [
+   "комфорт",
+   "удобн"
+  ],
+  "mode_sport": [
+   "спорт",
+   "=драйва",
+   "погоня",
+   "погонять",
+   "агрессив",
+   "динамич"
+  ],
+  "mode_offroad": [
+   "бездорож",
+   "внедорож",
+   "оффроуд",
+   "грунтовк",
+   "=грязь",
+   "=грязи",
+   "пересеч"
+  ],
+  "mode_snow": [
+   "снег",
+   "снеж",
+   "зимн",
+   "=зимы",
+   "=зима",
+   "гололед",
+   "скольз"
+  ],
+  "mode_individual": [
+   "индивидуал",
+   "пользоват",
+   "=личный",
+   "настраиваем",
+   "профил"
+  ],
+  "mode_electro": [
+   "электро",
+   "электра",
+   "электромотор",
+   "электротяг",
+   "электродвигат",
+   "=ev"
+  ],
+  "mode_hybrid": [
+   "гибрид",
+   "комбинир",
+   "смешан"
+  ],
+  "mode_save": [
+   "сохранени",
+   "сохранения",
+   "резерв",
+   "удержан",
+   "поддержан",
+   "сохран"
+  ],
+  "mode_wash": [
+   "мойк",
+   "мойки",
+   "мойку",
+   "автомойк"
+  ],
+  "mode_leisure": [
+   "отдых",
+   "релакс",
+   "расслаб"
+  ],
+  "mode_romantic": [
+   "романт",
+   "свидан"
+  ],
+  "done": [
+   "=закончил",
+   "=закончили",
+   "окончен",
+   "=помылись",
+   "закончен"
+  ],
+  "slightly": [
+   "=немного",
+   "=чуть",
+   "=чуточку",
+   "=слегка",
+   "=немножко",
+   "=приоткрыть"
+  ],
+  "draft": [
+   "=дует",
+   "=сквозит",
+   "=продувает",
+   "=задувает"
+  ],
+  "draft_all": [
+   "сквозняк"
+  ],
+  "water": [
+   "=воды",
+   "=вода",
+   "=воду"
+  ],
+  "economy": [
+   "эконом",
+   "эколог"
+  ],
+  "electricity": [
+   "электричеств",
+   "энерги"
+  ],
+  "airing": [
+   "проветривани"
+  ],
+  "max_word": [
+   "катушк"
+  ],
+  "foreign": [
+   "фар",
+   "=фары",
+   "ближн",
+   "дальн",
+   "габарит",
+   "аварийк",
+   "дворник",
+   "музык",
+   "радио",
+   "навигац",
+   "маршрут",
+   "песн",
+   "трек",
+   "ютуб",
+   "телевиз",
+   "квартир",
+   "=дома",
+   "=дом",
+   "громкост",
+   "круиз",
+   "зеркало заднего"
+  ]
+ },
+ "verbs": {
+  "open": [
+   "откр",
+   "отвор",
+   "распахн",
+   "раскр",
+   "сдвин"
+  ],
+  "close": [
+   "закр",
+   "затвор",
+   "прикр",
+   "захлоп",
+   "задвин",
+   "занавес"
+  ],
+  "lower": [
+   "опуст",
+   "спуст"
+  ],
+  "raise": [
+   "подним",
+   "подня",
+   "приподн",
+   "подым"
+  ],
+  "vent": [
+   "приоткр",
+   "приспуст",
+   "=щель",
+   "=щелку",
+   "=щелочку"
+  ],
+  "on": [
+   "включ",
+   "вруб",
+   "активир",
+   "запуст",
+   "=вкл",
+   "подключ",
+   "зажг",
+   "=зажги"
+  ],
+  "off": [
+   "выключ",
+   "отключ",
+   "выруб",
+   "деактив",
+   "останов",
+   "прекрат",
+   "=хватит",
+   "=выкл",
+   "погас",
+   "потуш"
+  ],
+  "up": [
+   "прибав",
+   "увелич",
+   "усил",
+   "подкрут",
+   "добав",
+   "сильне",
+   "посильне",
+   "=побольше",
+   "=больше",
+   "повыс",
+   "=выше",
+   "подда",
+   "=поддай"
+  ],
+  "down": [
+   "убав",
+   "уменьш",
+   "ослаб",
+   "слабе",
+   "послабе",
+   "=поменьше",
+   "=меньше",
+   "тише",
+   "потише",
+   "пониз",
+   "=ниже"
+  ],
+  "warmer": [
+   "тепле",
+   "потепле",
+   "жарче",
+   "погоряче"
+  ],
+  "colder": [
+   "холодне",
+   "похолодне",
+   "прохладне",
+   "попрохладне"
+  ],
+  "max": [
+   "максим",
+   "=полную",
+   "=полный"
+  ],
+  "set": [
+   "установ",
+   "постав",
+   "выстав",
+   "=задай",
+   "задать"
+  ],
+  "lock": [
+   "заблок",
+   "=запри",
+   "запер"
+  ],
+  "unlock": [
+   "разблок",
+   "отпер",
+   "отомкн",
+   "отопр"
+  ],
+  "call": [
+   "позвон",
+   "набер",
+   "набр",
+   "вызов",
+   "=вызови",
+   "звонок",
+   "звякн",
+   "соедин",
+   "дозвон",
+   "связ",
+   "поговор"
+  ],
+  "direct": [
+   "направ"
+  ],
+  "air_out": [
+   "провет"
+  ],
+  "heat_verb": {
+   "stems": [
+    "подогрей",
+    "погрей",
+    "нагрей",
+    "прогрей",
+    "=грей",
+    "согрей",
+    "обогрей",
+    "=греть"
+   ],
+   "implies": "heat_local",
+   "as": "on"
+  },
+  "cool_verb": {
+   "stems": [
+    "охлад",
+    "остуд"
+   ],
+   "implies": "cool",
+   "as": "on"
+  },
+  "want": [
+   "=хочу",
+   "=хотим",
+   "=хотелось"
+  ],
+  "remove": [
+   "убер",
+   "=убрать"
+  ],
+  "switch": [
+   "переключ",
+   "перейд",
+   "перевед",
+   "=переведи"
+  ],
+  "exit": [
+   "=выйди",
+   "=выйти",
+   "выход"
+  ],
+  "blow_verb": {
+   "stems": [
+    "обдуй",
+    "=обдуть",
+    "продуй",
+    "=продуть"
+   ],
+   "implies": "blower",
+   "as": "on"
+  },
+  "shade_close_verb": {
+   "stems": [
+    "зашторь",
+    "зашторить"
+   ],
+   "implies": "shade",
+   "as": "close"
+  }
+ },
+ "positions": {
+  "driver": [
+   "водител",
+   "водил"
+  ],
+  "passenger": [
+   "пассажир",
+   "штурман"
+  ],
+  "front": [
+   "передн",
+   "спереди",
+   "=впереди"
+  ],
+  "rear": [
+   "задн",
+   "сзади",
+   "=позади",
+   "=второго"
+  ],
+  "all": [
+   "=все",
+   "=всех",
+   "=всем",
+   "=везде",
+   "=оба",
+   "=обе"
+  ],
+  "left": [
+   "лев",
+   "=слева"
+  ],
+  "right": [
+   "прав",
+   "=справа"
+  ]
+ },
+ "implicit": {
+  "ac_temp_up": [
+   "холодн",
+   "замерз",
+   "зябк",
+   "мерзн",
+   "=дубак",
+   "=колотун",
+   "прохладн"
+  ],
+  "ac_temp_down": [
+   "жарк",
+   "душн",
+   "=парит",
+   "запарил",
+   "вспотел",
+   "=жара",
+   "=пекло",
+   "=тепло",
+   "духот"
+  ],
+  "reading_lamp_on": [
+   "=темно",
+   "=темновато",
+   "ничего не видно",
+   "посвет"
+  ],
+  "ac_recirc_on": [
+   "воня",
+   "=запах",
+   "пахнет"
+  ],
+  "help": [
+   "что ты можешь",
+   "что умеешь",
+   "что ты умеешь"
+  ],
+  "ac_blower_down": [
+   "сильно дует",
+   "слишком дует",
+   "слишком сильно"
+  ]
+ },
+ "queries": [
+  {
+   "command": "battery_level_query",
+   "any": [
+    "battery",
+    "charge"
+   ]
+  },
+  {
+   "command": "time_query",
+   "any": [
+    "time_word"
+   ]
+  },
+  {
+   "command": "date_query",
+   "any": [
+    "date_word"
+   ]
+  },
+  {
+   "command": "outside_temp_query",
+   "all": [
+    "temp",
+    "outside_place"
+   ]
+  },
+  {
+   "command": "outside_temp_query",
+   "all": [
+    "outside_place"
+   ]
+  },
+  {
+   "command": "outside_temp_query",
+   "all": [
+    "temp",
+    "outer"
+   ]
+  },
+  {
+   "command": "inside_temp_query",
+   "all": [
+    "temp",
+    "inside"
+   ]
+  },
+  {
+   "command": "outside_temp_query",
+   "all": [
+    "temp"
+   ]
+  },
+  {
+   "command": "help",
+   "any": [
+    "help"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "object": "_foreign",
+   "any": [
+    "foreign"
+   ]
+  },
+  {
+   "object": "smoking",
+   "any": [
+    "smoke",
+    "smoke_done"
+   ]
+  },
+  {
+   "object": "steering_heat",
+   "all": [
+    "wheel",
+    "implicit_ac_temp_up"
+   ]
+  },
+  {
+   "object": "steering_heat",
+   "all": [
+    "wheel"
+   ],
+   "any": [
+    "heat_local",
+    "heat_general"
+   ]
+  },
+  {
+   "object": "rear_defrost",
+   "all": [
+    "mirror"
+   ],
+   "any": [
+    "heat_local",
+    "heat_general"
+   ]
+  },
+  {
+   "object": "rear_defrost",
+   "all": [
+    "glass"
+   ],
+   "any": [
+    "heat_local",
+    "heat_general"
+   ],
+   "position": "rear"
+  },
+  {
+   "object": "seat_vent",
+   "all": [
+    "seat"
+   ],
+   "any": [
+    "defrost",
+    "implicit_ac_temp_down"
+   ]
+  },
+  {
+   "object": "ac_flow",
+   "any": [
+    "face",
+    "feet",
+    "to_windshield"
+   ]
+  },
+  {
+   "object": "front_defrost",
+   "any": [
+    "defrost"
+   ]
+  },
+  {
+   "object": "front_defrost",
+   "all": [
+    "blower",
+    "windshield"
+   ]
+  },
+  {
+   "object": "front_defrost",
+   "all": [
+    "blower",
+    "glass"
+   ]
+  },
+  {
+   "object": "front_defrost",
+   "all": [
+    "windshield"
+   ],
+   "any": [
+    "heat_local",
+    "heat_general"
+   ]
+  },
+  {
+   "object": "seat_heat",
+   "all": [
+    "seat",
+    "implicit_ac_temp_up"
+   ]
+  },
+  {
+   "object": "seat_heat",
+   "all": [
+    "seat"
+   ],
+   "any": [
+    "heat_local",
+    "heat_general"
+   ]
+  },
+  {
+   "object": "seat_vent",
+   "all": [
+    "seat"
+   ],
+   "any": [
+    "ventilation",
+    "cool",
+    "air_out_word",
+    "blower"
+   ]
+  },
+  {
+   "object": "ac",
+   "all": [
+    "ventilation",
+    "system"
+   ]
+  },
+  {
+   "object": "seat_vent",
+   "any": [
+    "ventilation"
+   ]
+  },
+  {
+   "object": "seat_heat",
+   "any": [
+    "heat_local"
+   ]
+  },
+  {
+   "object": "recirc",
+   "any": [
+    "recirc"
+   ]
+  },
+  {
+   "object": "recirc",
+   "any": [
+    "inner"
+   ]
+  },
+  {
+   "object": "recirc",
+   "all": [
+    "air",
+    "outer"
+   ]
+  },
+  {
+   "object": "ionizer",
+   "any": [
+    "ion"
+   ]
+  },
+  {
+   "object": "child_lock",
+   "all": [
+    "child",
+    "lock"
+   ]
+  },
+  {
+   "object": "child_lock",
+   "all": [
+    "doors",
+    "lock_verb"
+   ],
+   "position": "rear"
+  },
+  {
+   "object": "child_lock",
+   "all": [
+    "doors",
+    "unlock_verb"
+   ],
+   "position": "rear"
+  },
+  {
+   "object": "mode_child",
+   "all": [
+    "child"
+   ]
+  },
+  {
+   "object": "wireless",
+   "any": [
+    "wireless"
+   ]
+  },
+  {
+   "object": "wireless",
+   "all": [
+    "charge",
+    "phone_word"
+   ]
+  },
+  {
+   "object": "temperature",
+   "all": [
+    "number"
+   ]
+  },
+  {
+   "object": "mode_save",
+   "all": [
+    "economy",
+    "electricity"
+   ]
+  },
+  {
+   "object": "mode_save",
+   "any": [
+    "mode_save"
+   ]
+  },
+  {
+   "object": "mode_eco",
+   "any": [
+    "economy"
+   ]
+  },
+  {
+   "object": "mode_electro",
+   "any": [
+    "electricity"
+   ]
+  },
+  {
+   "object": "charge_port",
+   "any": [
+    "charge"
+   ]
+  },
+  {
+   "object": "fuel",
+   "any": [
+    "fuel"
+   ]
+  },
+  {
+   "object": "trunk",
+   "any": [
+    "trunk"
+   ]
+  },
+  {
+   "object": "charge_port",
+   "any": [
+    "port"
+   ]
+  },
+  {
+   "object": "doors",
+   "any": [
+    "doors",
+    "lock",
+    "lock_verb",
+    "unlock_verb"
+   ]
+  },
+  {
+   "object": "blower",
+   "any": [
+    "blower"
+   ]
+  },
+  {
+   "object": "temperature",
+   "any": [
+    "temp"
+   ]
+  },
+  {
+   "object": "ac",
+   "any": [
+    "ac",
+    "heat_general"
+   ]
+  },
+  {
+   "object": "shade",
+   "any": [
+    "shade"
+   ]
+  },
+  {
+   "object": "sunroof",
+   "any": [
+    "sunroof"
+   ]
+  },
+  {
+   "object": "window_draft",
+   "any": [
+    "draft_all"
+   ]
+  },
+  {
+   "object": "window",
+   "any": [
+    "window"
+   ]
+  },
+  {
+   "object": "window",
+   "all": [
+    "glass"
+   ]
+  },
+  {
+   "object": "ambient",
+   "any": [
+    "ambient"
+   ]
+  },
+  {
+   "object": "reading_lamp",
+   "any": [
+    "lamp"
+   ]
+  },
+  {
+   "object": "mode_wash",
+   "all": [
+    "water"
+   ]
+  },
+  {
+   "object": "mode_wash",
+   "any": [
+    "mode_wash"
+   ]
+  },
+  {
+   "object": "mode_eco",
+   "any": [
+    "mode_eco"
+   ]
+  },
+  {
+   "object": "mode_comfort",
+   "any": [
+    "mode_comfort"
+   ]
+  },
+  {
+   "object": "mode_sport",
+   "any": [
+    "mode_sport"
+   ]
+  },
+  {
+   "object": "mode_offroad",
+   "any": [
+    "mode_offroad"
+   ]
+  },
+  {
+   "object": "mode_snow",
+   "any": [
+    "mode_snow"
+   ]
+  },
+  {
+   "object": "mode_individual",
+   "any": [
+    "mode_individual"
+   ]
+  },
+  {
+   "object": "mode_electro",
+   "any": [
+    "mode_electro"
+   ]
+  },
+  {
+   "object": "mode_hybrid",
+   "any": [
+    "mode_hybrid"
+   ]
+  },
+  {
+   "object": "mode_save",
+   "any": [
+    "mode_save"
+   ]
+  },
+  {
+   "object": "mode_leisure",
+   "any": [
+    "mode_leisure"
+   ]
+  },
+  {
+   "object": "mode_romantic",
+   "any": [
+    "mode_romantic"
+   ]
+  },
+  {
+   "object": "temperature",
+   "any": [
+    "warmer_word",
+    "colder_word",
+    "cool"
+   ]
+  },
+  {
+   "object": "window_all_air",
+   "any": [
+    "air_out_word"
+   ]
+  },
+  {
+   "object": "mode_generic",
+   "any": [
+    "mode"
+   ]
+  }
+ ],
+ "frames": {
+  "window": {
+   "actions": {
+    "open": "open",
+    "lower": "open",
+    "close": "close",
+    "raise": "close",
+    "vent": "vent",
+    "air_out": "vent"
+   },
+   "commands": {
+    "open": {
+     "_": "window_open",
+     "driver": "window_driver_open",
+     "passenger": "window_passenger_open",
+     "front": "window_front_open",
+     "rear": "window_rear_open",
+     "all": "window_all_open"
+    },
+    "close": {
+     "_": "window_close",
+     "driver": "window_driver_close",
+     "passenger": "window_passenger_close",
+     "front": "window_front_close",
+     "rear": "window_rear_close",
+     "all": "window_all_close"
+    },
+    "vent": {
+     "_": "window_vent",
+     "all": "window_all_vent"
+    }
+   },
+   "concept_actions": {
+    "draft": "close",
+    "implicit_ac_temp_up": "close",
+    "airing": "vent"
+   },
+   "action_modifiers": {
+    "slightly": {
+     "open": "vent"
+    }
+   }
+  },
+  "window_all_air": {
+   "default": "vent",
+   "actions": {
+    "air_out": "vent"
+   },
+   "commands": {
+    "vent": "window_all_vent"
+   }
+  },
+  "sunroof": {
+   "actions": {
+    "open": "open",
+    "close": "close",
+    "vent": "tilt",
+    "raise": "tilt",
+    "air_out": "tilt"
+   },
+   "commands": {
+    "open": "sunroof_open",
+    "close": "sunroof_close",
+    "tilt": "sunroof_tilt"
+   },
+   "concept_actions": {
+    "airing": "tilt"
+   }
+  },
+  "shade": {
+   "actions": {
+    "open": "open",
+    "close": "close",
+    "raise": "open",
+    "lower": "close",
+    "remove": "open"
+   },
+   "commands": {
+    "open": "sunshade_open",
+    "close": "sunshade_close"
+   }
+  },
+  "ac": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "warmer": "up",
+    "colder": "down",
+    "up": "up",
+    "down": "down",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "ac_open",
+    "off": "ac_close",
+    "up": "ac_temp_up",
+    "down": "ac_temp_down"
+   }
+  },
+  "temperature": {
+   "actions": {
+    "up": "up",
+    "raise": "up",
+    "warmer": "up",
+    "down": "down",
+    "lower": "down",
+    "colder": "down",
+    "on": "down",
+    "set": "set"
+   },
+   "commands": {
+    "up": "ac_temp_up",
+    "down": "ac_temp_down",
+    "set": "ac_set_temp"
+   },
+   "concept_actions": {
+    "number": "set"
+   }
+  },
+  "blower": {
+   "actions": {
+    "up": "up",
+    "down": "down",
+    "max": "max",
+    "raise": "up",
+    "lower": "down",
+    "off": "off",
+    "on": "on",
+    "remove": "off"
+   },
+   "commands": {
+    "up": "ac_blower_up",
+    "down": "ac_blower_down",
+    "max": "ac_blower_max",
+    "off": "ac_close",
+    "on": "ac_open"
+   },
+   "concept_actions": {
+    "max_word": "max"
+   }
+  },
+  "ac_flow": {
+   "concept_actions": {
+    "face": "face",
+    "feet": "feet",
+    "to_windshield": "windshield"
+   },
+   "actions": {},
+   "commands": {
+    "face": "ac_flow_face",
+    "feet": "ac_flow_feet",
+    "windshield": "ac_flow_windshield"
+   }
+  },
+  "front_defrost": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "ac_defrost_on",
+    "off": "ac_defrost_off"
+   }
+  },
+  "rear_defrost": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "rear_defrost_on",
+    "off": "rear_defrost_off"
+   }
+  },
+  "recirc": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "close": "on",
+    "open": "off"
+   },
+   "commands": {
+    "on": "ac_recirc_on",
+    "off": "ac_recirc_off"
+   },
+   "concept_actions": {
+    "inner": "on",
+    "outer": "off"
+   },
+   "default": "on"
+  },
+  "ionizer": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "ac_ionizer_on",
+    "off": "ac_ionizer_off"
+   }
+  },
+  "seat_heat": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "seat_heat_on",
+    "off": "seat_heat_off"
+   },
+   "concept_actions": {
+    "implicit_ac_temp_up": "on"
+   }
+  },
+  "seat_vent": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "air_out": "on",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "seat_vent_on",
+    "off": "seat_vent_off"
+   },
+   "concept_actions": {
+    "implicit_ac_temp_down": "on",
+    "defrost": "on"
+   }
+  },
+  "steering_heat": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "steering_heat_on",
+    "off": "steering_heat_off"
+   },
+   "concept_actions": {
+    "implicit_ac_temp_up": "on"
+   }
+  },
+  "trunk": {
+   "actions": {
+    "open": "open",
+    "close": "close",
+    "raise": "open",
+    "lower": "close"
+   },
+   "commands": {
+    "open": "trunk_open",
+    "close": "trunk_close"
+   }
+  },
+  "doors": {
+   "actions": {
+    "open": "unlock",
+    "unlock": "unlock",
+    "close": "lock",
+    "lock": "lock"
+   },
+   "commands": {
+    "unlock": "doors_unlock",
+    "lock": "doors_lock"
+   }
+  },
+  "child_lock": {
+   "actions": {
+    "on": "on",
+    "lock": "on",
+    "off": "off",
+    "unlock": "off"
+   },
+   "commands": {
+    "on": "child_lock_on",
+    "off": "child_lock_off"
+   }
+  },
+  "wireless": {
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "wireless_charging_on",
+    "off": "wireless_charging_off"
+   }
+  },
+  "charge_port": {
+   "actions": {
+    "open": "open"
+   },
+   "commands": {
+    "open": "charge_port_open"
+   },
+   "default": "open"
+  },
+  "fuel": {
+   "actions": {
+    "open": "open"
+   },
+   "commands": {
+    "open": "fuel_tank_open"
+   },
+   "default": "open"
+  },
+  "ambient": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "ambient_light_on",
+    "off": "ambient_light_off"
+   }
+  },
+  "reading_lamp": {
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "remove": "off"
+   },
+   "commands": {
+    "on": "reading_lamp_on",
+    "off": "reading_lamp_off"
+   }
+  },
+  "smoking": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off"
+   },
+   "commands": {
+    "on": "smoking_mode_on",
+    "off": "smoking_mode_off"
+   },
+   "concept_actions": {
+    "smoke_done": "off",
+    "done": "off"
+   }
+  },
+  "mode_wash": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "off": "off",
+    "exit": "off"
+   },
+   "commands": {
+    "on": "wash_smart_mode",
+    "off": "wash_mode_off"
+   },
+   "concept_actions": {
+    "done": "off"
+   }
+  },
+  "mode_child": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "child_smart_mode"
+   }
+  },
+  "mode_eco": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "eco_driving_mode"
+   }
+  },
+  "mode_comfort": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "comfort_driving_mode"
+   }
+  },
+  "mode_sport": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "sport_driving_mode"
+   }
+  },
+  "mode_offroad": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "off_road_driving_mode"
+   }
+  },
+  "mode_snow": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "snow_driving_mode"
+   }
+  },
+  "mode_individual": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "individual_driving_mode"
+   }
+  },
+  "mode_electro": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "electro_soc_mode"
+   }
+  },
+  "mode_hybrid": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "hybrid_soc_mode"
+   }
+  },
+  "mode_save": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "save_soc_mode"
+   }
+  },
+  "mode_leisure": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "leisure_smart_mode"
+   }
+  },
+  "mode_romantic": {
+   "default": "on",
+   "actions": {
+    "on": "on"
+   },
+   "commands": {
+    "on": "romantic_smart_mode"
+   }
+  },
+  "window_draft": {
+   "actions": {
+    "remove": "close",
+    "off": "close",
+    "close": "close",
+    "on": "open",
+    "open": "open"
+   },
+   "default": "open",
+   "commands": {
+    "open": "window_all_open",
+    "close": "window_all_close"
+   }
+  },
+  "_foreign": {
+   "actions": {},
+   "commands": {},
+   "unsupported": true
+  },
+  "mode_generic": {
+   "actions": {},
+   "commands": {}
+  }
+ },
+ "generic_verbs": [
+  "on",
+  "open",
+  "want",
+  "set",
+  "switch",
+  "unlock"
+ ],
+ "verb_forms": {
+  "_doc": "Глагол засчитывается, только если слово в повелительной форме или инфинитиве. Не относится к точным словам и модификаторам.",
+  "check_verbs": [
+   "open",
+   "close",
+   "lower",
+   "raise",
+   "vent",
+   "on",
+   "off",
+   "set",
+   "lock",
+   "unlock",
+   "switch",
+   "remove",
+   "exit",
+   "air_out",
+   "direct"
+  ],
+  "endings": [
+   "й",
+   "йте",
+   "и",
+   "ите",
+   "ь",
+   "ьте",
+   "ть",
+   "ти",
+   "ться",
+   "тись",
+   "чь",
+   "им",
+   "ем"
+  ],
+  "reject_endings": [
+   "ый",
+   "ий",
+   "ая",
+   "ое",
+   "ые",
+   "ую",
+   "ого",
+   "ется",
+   "ются",
+   "ится",
+   "ятся"
+  ]
+ },
+ "stop_words": [
+  "в",
+  "на",
+  "с",
+  "со",
+  "у",
+  "из",
+  "по",
+  "к",
+  "ко",
+  "за",
+  "до",
+  "для",
+  "от",
+  "о",
+  "об",
+  "про",
+  "при",
+  "я",
+  "ты",
+  "он",
+  "она",
+  "мы",
+  "вы",
+  "они",
+  "меня",
+  "тебя",
+  "его",
+  "ее",
+  "нас",
+  "вас",
+  "их",
+  "мне",
+  "тебе",
+  "что",
+  "как",
+  "где",
+  "когда",
+  "если",
+  "это",
+  "этот",
+  "эта",
+  "мой",
+  "моя",
+  "мое",
+  "мои",
+  "моих",
+  "твой",
+  "свой",
+  "весь",
+  "вся",
+  "все",
+  "очень",
+  "слишком",
+  "сильно",
+  "сложно",
+  "трудно",
+  "тут",
+  "здесь",
+  "там",
+  "его",
+  "был",
+  "была",
+  "было",
+  "были",
+  "есть",
+  "нет",
+  "да",
+  "раз",
+  "еще"
+ ],
+ "negation_targets": [
+  "=надо",
+  "=нужно",
+  "=стоит",
+  "=хочу",
+  "=могу"
+ ],
+ "polite_phrases": [
+  "не могли бы вы",
+  "не могли бы",
+  "не могла бы",
+  "не мог бы",
+  "если не сложно",
+  "если не трудно",
+  "если можно",
+  "не подскажешь",
+  "не подскажете",
+  "не будешь ли",
+  "не будете ли"
+ ],
+ "inheritable_concepts": [
+  "heat_local",
+  "heat_general",
+  "ventilation",
+  "cool",
+  "blower",
+  "lock",
+  "charge"
+ ]
+}

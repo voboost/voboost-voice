@@ -1,0 +1,4492 @@
+[
+ {
+  "text": "зарядка",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой лючок зарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой порт зарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой разъем для зарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой зарядку",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "раскрой крышку зарядного порта",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дай доступ к зарядке",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу подзарядить машину",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой гнездо для кабеля",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой лючок электрозарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "разблокируй зарядный порт",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой отсек зарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "покажи где зарядка",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "где порт зарядки",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой порт для подключения",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу зарядится",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "нужно зарядится",
+  "expected": [
+   "charge_port_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "бензобак",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой бензобак",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой крышку бензобака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой лючок бензобака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой горловину бака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дай доступ к топливу",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу заправиться",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "нужно заправится",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой бак",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "разблокируй крышку бака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой отсек для бензина",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой отсек для топлива",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "покажи где заправка",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "где лючок бензобака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой лючок для топлива",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой крышку бака",
+  "expected": [
+   "fuel_tank_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мойка",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй режим мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти настройку для автомойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подготовь машину к мойке",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй защиту от воды",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи защиту от воды",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи опцию мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для посещения мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи мойку",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переведи в режим мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "на мойке",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй мойку",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим бесконтактной мойки",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "быстро мойка",
+  "expected": [
+   "wash_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отдых",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим отдыха",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй режим отдыха",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй расслабление",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим отдых",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи отдых",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти режим релакса",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим для отдыха",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подготовь салон для расслабления",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй комфортный отдых",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для релаксации",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим релакса",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи спокойную атмосферу",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу отдохнуть в машине",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу отдохнуть",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой для отдыха",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для сна в машине",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "ребенок",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи детский режим",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим ребенок",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "детский режим",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим ребенок",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти настройку для детей",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим для малышей",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подготовь машину для ребенка",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи безопасный детский профиль",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй детский режим",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй детский профиль",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для перевозки детей",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "безопасность для детей",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для малыша",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подготовь для перевозки детей",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим ребенок в машине",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "ребенок в машине",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дети в машине",
+  "expected": [
+   "child_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "романтика",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи романтический режим",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим романтика",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "романтический режим",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти романтическую атмосферу",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим для свидания",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй настройку для двоих",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "создай романтическую обстановку",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "создай романтическую атмосферу",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для пары",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи мягкий свет и уют",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй романтику",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой салон для вечера",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи атмосферу для двоих",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи атмосферу для пары",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для свидания",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой для двоих",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи кондиционер",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи печку",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи климат",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обогрев",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти климат-контроль",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи охлаждение салона",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи охлаждение",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй вентиляцию",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй систему вентиляции",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дай прохладу",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти обдув",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи кондиционирование",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой комфортную температуру",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи систему климата",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой климат",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу кондиционер",
+  "expected": [
+   "ac_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи кондиционер",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи печку",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи климат",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отключи обогрев",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "останови климат-контроль",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи охлаждение",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "деактивируй вентиляцию",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "прекрати обдув",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отключи кондиционирование",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи печку и климат",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отключи систему климата",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи обогрев салона",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отключи климат",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи систему климата",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хватит дуть",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отключи печку",
+  "expected": [
+   "ac_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "установи температуру двадцать два градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "поставь двадцать два градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "температура двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "включи двадцать два градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "сделай двадцать два градусов в салоне",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "настрой климат на двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "выставь двадцать два градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "хочу двадцать два в машине",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "установи комфортные двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "задай температуру двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "поставь термостат на двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "сделай в салоне двадцать два градусов",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "выставь двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "сделай в машине двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "комфортная температура двадцать два",
+  "expected": [
+   "ac_set_temp"
+  ],
+  "category": "config",
+  "params": {
+   "temp": 22
+  }
+ },
+ {
+  "text": "мне холодно",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мне прохладно",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними температуру",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай потеплее",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "добавь жару",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "увеличь нагрев",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мне зябко",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подкрути обогрев",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "стало прохладно",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай теплее",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "повысь градус",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу потеплее",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "повысить температуру",
+  "expected": [
+   "ac_temp_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мне жарко",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мне душно",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти температуру",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай попрохладнее",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "убавь жару",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "уменьши нагрев",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мне слишком тепло",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "стало жарко",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай холоднее",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "понизь градус",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу попрохладнее",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "охлади салон",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "понизить температуру",
+  "expected": [
+   "ac_temp_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "позвони иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "вызови иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "набери иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "звонок иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "соедини с иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "набери номер иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "позвони иван по телефону",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "вызови иван сейчас",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой звонок с иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай вызов иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "связаться с иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дозвонись до иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "набери иван пожалуйста",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу поговорить с иван",
+  "expected": [
+   "phone_call_contact"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открыть окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти стекло",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "раскрой боковое стекло",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти окно вниз",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой одно окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой стекло",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу проветрить",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "давай свежего воздуха",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дай свежего воздуха",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой мое окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти мое окно",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай окно открытым",
+  "expected": [
+   "window_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрыть окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними стекло",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой боковое стекло",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними окно вверх",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой одно окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай окно закрытым",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "прикрой окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой стекло",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дует в окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "холодно из окна",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дует из окна",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приподними окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой мое окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними мое окно",
+  "expected": [
+   "window_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой все окна",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открыть все окна",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти все стекла",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой все боковые окна",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "раскрой все стекла",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окна по кругу",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти все окна вниз",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай все окна открытыми",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой все четыре окна",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "распахни все стекла",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай сквозняк",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "устрой сквозняк",
+  "expected": [
+   "window_all_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой все окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрыть все окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними все стекла",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой все боковые окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними все окна вверх",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окна по кругу",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай все окна закрытыми",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запечатай салон",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой все четыре окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "прикрой все стекла",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой полностью все окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними все окна",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "убери сквозняк",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу тишины в салоне",
+  "expected": [
+   "window_all_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "эко",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "эко режим",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим эко",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи эко",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим эко",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на эко",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй экономный режим",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим экономии",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи экологичный драйв",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на экономию топлива",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти эко-драйв",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на экономную езду",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "экономный режим",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим экономии",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи экономию топлива",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй eco",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для экономии",
+  "expected": [
+   "eco_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "комфорт",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "комфорт режим",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим комфорт",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи комфорт",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим комфорт",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на комфорт",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй комфортную езду",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим комфорта",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи мягкую подвеску",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на комфорт",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти комфорт-драйв",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй комфорт-драйв",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на удобную езду",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хорошая дорога",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "комфортная дорога",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "комфортная езда",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для комфорта",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу комфортной езды",
+  "expected": [
+   "comfort_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "спорт режим",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй спортивный режим",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим драйва",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи агрессивную езду",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на спорт",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти спорт-драйв",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на динамичную езду",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "погоняем",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "давай порвем",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "отвяжи коней",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "спортивный режим",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим драйва",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй спорт-драйв",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу погонять",
+  "expected": [
+   "sport_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "бездорожье",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "бездорожье режим",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим бездорожье",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для бездорожья",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи бездорожье",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим бездорожье",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на бездорожье",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй режим для грунтовки",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в внедорожный режим",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи езду по пересеченной местности",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на оффроуд",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти режим для грязи",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на внедорожье",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "плохая дорога",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "внедорожный режим",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для грунтовки",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на грязь",
+  "expected": [
+   "off_road_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "индивидуальный",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "личный",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "свой",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "индивидуальный режим",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим индивидуальный",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи индивидуальный",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим индивидуальный",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на индивидуальный",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй пользовательский режим",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в настраиваемый режим",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи мой личный профиль",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой машину под себя",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "пользовательский режим",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мой профиль",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "настрой под себя",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй личный режим",
+  "expected": [
+   "individual_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "снег",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "снег режим",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим снег",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи снег",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим снег",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на снег",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй зимний режим",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим для гололеда",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи езду по снегу",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на зимнюю дорогу",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти снежный режим",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на скользкую дорогу",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "скользко",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "скользкая дорога",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "снежная дорога",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "гололед",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "зимний режим",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для гололеда",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй зимнюю дорогу",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для зимы",
+  "expected": [
+   "snow_driving_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "электро",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "электра",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "электро режим",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "электра режим",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим электро",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим электра",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи электро",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи электра",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим электро",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим электра",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на электро",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на электра",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй режим только на электричестве",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в электро-драйв",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи езду на аккумуляторе",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на электротягу",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на электродвигатель",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим работы от батареи",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим электрокара",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "только электромотор",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим на батарее",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи электротягу",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй ev-режим",
+  "expected": [
+   "electro_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "гибрид",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "гибрид режим",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим гибрид",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи гибрид",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим гибрид",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на гибрид",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй комбинированный режим",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в гибридный драйв",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи работу двигателя и батареи",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на гибрид",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запусти смешанный режим",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на совместную работу моторов",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "комбинированный режим",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим гибридного привода",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй гибридный драйв",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на смешанный режим",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для гибрида",
+  "expected": [
+   "hybrid_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сохранение",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сохранение режим",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сохранения режим",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим сохранение",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи сохранение",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим сохранение",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на сохранение",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй режим сохранения заряда",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перейди в режим удержания батареи",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи экономию электричества",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "поставь на сохранение энергии",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "переключи на поддержание заряда",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим для сохранения аккумулятора",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "не расходуй заряд сейчас",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим резерва",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сохрани заряд",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим удержания батареи",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "не расходуй электричество",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "активируй резерв заряда",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приоткрой окно",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приоткрой стекло",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окно немного",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окно чуть-чуть",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "окно на проветривание",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сделай щель в окне",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "оставь щелку в окне",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приспусти окно",
+  "expected": [
+   "window_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приоткрой все окна",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "проветри салон",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "проветри",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "проветри весь салон",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "давай проветрим машину",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "все окна на проветривание",
+  "expected": [
+   "window_all_vent"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окно водителя",
+  "expected": [
+   "window_driver_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой водительское окно",
+  "expected": [
+   "window_driver_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окно со стороны водителя",
+  "expected": [
+   "window_driver_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окно водителя",
+  "expected": [
+   "window_driver_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой водительское окно",
+  "expected": [
+   "window_driver_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окно со стороны водителя",
+  "expected": [
+   "window_driver_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окно пассажира",
+  "expected": [
+   "window_passenger_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой пассажирское окно",
+  "expected": [
+   "window_passenger_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой переднее правое окно",
+  "expected": [
+   "window_passenger_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти стекло пассажира",
+  "expected": [
+   "window_passenger_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окно пассажира",
+  "expected": [
+   "window_passenger_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой пассажирское окно",
+  "expected": [
+   "window_passenger_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой переднее правое окно",
+  "expected": [
+   "window_passenger_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними стекло пассажира",
+  "expected": [
+   "window_passenger_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой передние окна",
+  "expected": [
+   "window_front_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти передние стекла",
+  "expected": [
+   "window_front_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окна спереди",
+  "expected": [
+   "window_front_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой передние окна",
+  "expected": [
+   "window_front_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними передние стекла",
+  "expected": [
+   "window_front_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окна спереди",
+  "expected": [
+   "window_front_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой задние окна",
+  "expected": [
+   "window_rear_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "опусти задние стекла",
+  "expected": [
+   "window_rear_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой окна сзади",
+  "expected": [
+   "window_rear_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой задние окна",
+  "expected": [
+   "window_rear_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подними задние стекла",
+  "expected": [
+   "window_rear_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой окна сзади",
+  "expected": [
+   "window_rear_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой люк",
+  "expected": [
+   "sunroof_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой крышу",
+  "expected": [
+   "sunroof_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой панорамную крышу",
+  "expected": [
+   "sunroof_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой люк",
+  "expected": [
+   "sunroof_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой крышу",
+  "expected": [
+   "sunroof_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой панорамную крышу",
+  "expected": [
+   "sunroof_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приоткрой люк",
+  "expected": [
+   "sunroof_tilt"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "люк на проветривание",
+  "expected": [
+   "sunroof_tilt"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "приподними люк",
+  "expected": [
+   "sunroof_tilt"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой шторку",
+  "expected": [
+   "sunshade_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой шторку люка",
+  "expected": [
+   "sunshade_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой шторку крыши",
+  "expected": [
+   "sunshade_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "убери шторку",
+  "expected": [
+   "sunshade_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой шторку",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой шторку люка",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой шторку крыши",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "задвинь шторку",
+  "expected": [
+   "sunshade_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи рециркуляцию",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "рециркуляция",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "внутренняя циркуляция",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "замкнутый цикл",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой забор воздуха",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "воняет с улицы",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "не бери воздух с улицы",
+  "expected": [
+   "ac_recirc_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи рециркуляцию",
+  "expected": [
+   "ac_recirc_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "внешняя циркуляция",
+  "expected": [
+   "ac_recirc_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "забор воздуха с улицы",
+  "expected": [
+   "ac_recirc_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "свежий воздух с улицы",
+  "expected": [
+   "ac_recirc_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "бери воздух с улицы",
+  "expected": [
+   "ac_recirc_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дуй сильнее",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сильнее обдув",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "увеличь обдув",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "прибавь вентилятор",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обдув посильнее",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "увеличь скорость вентилятора",
+  "expected": [
+   "ac_blower_up"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дуй слабее",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "слабее обдув",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "уменьши обдув",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "убавь вентилятор",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "уменьши скорость вентилятора",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "тише вентилятор",
+  "expected": [
+   "ac_blower_down"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "обдув на максимум",
+  "expected": [
+   "ac_blower_max"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "вентилятор на максимум",
+  "expected": [
+   "ac_blower_max"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "максимальный обдув",
+  "expected": [
+   "ac_blower_max"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "обдув в лицо",
+  "expected": [
+   "ac_flow_face"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дуй в лицо",
+  "expected": [
+   "ac_flow_face"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "направь воздух в лицо",
+  "expected": [
+   "ac_flow_face"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "обдув в ноги",
+  "expected": [
+   "ac_flow_feet"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дуй в ноги",
+  "expected": [
+   "ac_flow_feet"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "направь воздух в ноги",
+  "expected": [
+   "ac_flow_feet"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "грей ноги",
+  "expected": [
+   "ac_flow_feet"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "обдув на лобовое",
+  "expected": [
+   "ac_flow_windshield"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "дуй на стекло",
+  "expected": [
+   "ac_flow_windshield"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "направь воздух на лобовое стекло",
+  "expected": [
+   "ac_flow_windshield"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обдув лобового стекла",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запотело стекло",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "обдуй лобовое",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи антизапотевание",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "стекло потеет",
+  "expected": [
+   "ac_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи обдув лобового стекла",
+  "expected": [
+   "ac_defrost_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи антизапотевание",
+  "expected": [
+   "ac_defrost_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хватит обдувать стекло",
+  "expected": [
+   "ac_defrost_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обогрев заднего стекла",
+  "expected": [
+   "rear_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "обогрей заднее стекло",
+  "expected": [
+   "rear_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обогрев зеркал",
+  "expected": [
+   "rear_defrost_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи обогрев заднего стекла",
+  "expected": [
+   "rear_defrost_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи обогрев зеркал",
+  "expected": [
+   "rear_defrost_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи ионизатор",
+  "expected": [
+   "ac_ionizer_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи очистку воздуха",
+  "expected": [
+   "ac_ionizer_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "очисти воздух",
+  "expected": [
+   "ac_ionizer_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи ионизатор",
+  "expected": [
+   "ac_ionizer_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи очистку воздуха",
+  "expected": [
+   "ac_ionizer_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи подогрев сиденья",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи подогрев",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "погрей сиденье",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подогрей сиденье",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "холодное сиденье",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обогрев сиденья",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи подогрев сиденья",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи подогрев",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи обогрев сиденья",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хватит греть сиденье",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи вентиляцию сиденья",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи вентиляцию",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "проветри сиденье",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "охлади сиденье",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "спина потеет",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи вентиляцию сиденья",
+  "expected": [
+   "seat_vent_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи вентиляцию",
+  "expected": [
+   "seat_vent_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи подогрев руля",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "погрей руль",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "холодный руль",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи обогрев руля",
+  "expected": [
+   "steering_heat_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи подогрев руля",
+  "expected": [
+   "steering_heat_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи обогрев руля",
+  "expected": [
+   "steering_heat_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой багажник",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой пятую дверь",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой крышку багажника",
+  "expected": [
+   "trunk_open"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой багажник",
+  "expected": [
+   "trunk_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой пятую дверь",
+  "expected": [
+   "trunk_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой крышку багажника",
+  "expected": [
+   "trunk_close"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "заблокируй двери",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой двери на замок",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закрой замки",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "запри машину",
+  "expected": [
+   "doors_lock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "разблокируй двери",
+  "expected": [
+   "doors_unlock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой замки",
+  "expected": [
+   "doors_unlock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "открой двери",
+  "expected": [
+   "doors_unlock"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи детский замок",
+  "expected": [
+   "child_lock_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "заблокируй задние двери",
+  "expected": [
+   "child_lock_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи защиту от детей",
+  "expected": [
+   "child_lock_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи детский замок",
+  "expected": [
+   "child_lock_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "разблокируй задние двери",
+  "expected": [
+   "child_lock_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи защиту от детей",
+  "expected": [
+   "child_lock_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи беспроводную зарядку",
+  "expected": [
+   "wireless_charging_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи зарядку телефона",
+  "expected": [
+   "wireless_charging_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи беспроводную зарядку",
+  "expected": [
+   "wireless_charging_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи зарядку телефона",
+  "expected": [
+   "wireless_charging_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи режим мойки",
+  "expected": [
+   "wash_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выйди из режима мойки",
+  "expected": [
+   "wash_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "мойка закончена",
+  "expected": [
+   "wash_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи подсветку",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи подсветку салона",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи контурную подсветку",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи атмосферную подсветку",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи подсветку",
+  "expected": [
+   "ambient_light_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи подсветку салона",
+  "expected": [
+   "ambient_light_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи контурную подсветку",
+  "expected": [
+   "ambient_light_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи свет",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи лампу",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи лампу для чтения",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи свет в салоне",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "темно",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "посвети",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи свет",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи лампу",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи лампу для чтения",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи свет в салоне",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "давай покурим",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "покурим",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "хочу покурить",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перекур",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "режим курения",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "включи режим курения",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "можно покурить",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "я закурю",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "пора покурить",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "покурить бы",
+  "expected": [
+   "smoking_mode_on"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "покурили",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "я покурил",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "закончил курить",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "выключи режим курения",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "перекур окончен",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "все покурил",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "накурились",
+  "expected": [
+   "smoking_mode_off"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какой заряд",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько заряда",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какой заряд батареи",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько процентов батареи",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "уровень заряда",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько осталось заряда",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какая температура на улице",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько градусов на улице",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какая температура за бортом",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "холодно ли на улице",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько за бортом",
+  "expected": [
+   "outside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какая температура в салоне",
+  "expected": [
+   "inside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько градусов в салоне",
+  "expected": [
+   "inside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько градусов в машине",
+  "expected": [
+   "inside_temp_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько времени",
+  "expected": [
+   "time_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "который час",
+  "expected": [
+   "time_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "сколько сейчас времени",
+  "expected": [
+   "time_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "подскажи время",
+  "expected": [
+   "time_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какое сегодня число",
+  "expected": [
+   "date_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какая сегодня дата",
+  "expected": [
+   "date_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какое число",
+  "expected": [
+   "date_query"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "что ты умеешь",
+  "expected": [
+   "help"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "помощь",
+  "expected": [
+   "help"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "какие команды ты знаешь",
+  "expected": [
+   "help"
+  ],
+  "category": "config"
+ },
+ {
+  "text": "что ты можешь",
+  "expected": [
+   "help"
+  ],
+  "category": "config"
+ }
+]
