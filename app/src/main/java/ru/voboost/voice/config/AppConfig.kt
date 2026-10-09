@@ -15,6 +15,8 @@ data class AppConfig(@SerializedName("version") val version: String = "1.0",
                      @SerializedName("confirmation") val confirmation: ConfirmationConfig = ConfirmationConfig(),
                      @SerializedName("phrases") val phrases: DefaultPhrases = DefaultPhrases(),
                      @SerializedName("audio") val audio: AudioConfig = AudioConfig(),
+                     @SerializedName("warnings") val warnings: WarningsConfig = WarningsConfig(),
+                     @SerializedName("recorder") val recorder: RecorderConfig = RecorderConfig(),
                      @SerializedName("commands") val commands: List<CommandConfig> = emptyList())
 
 /**

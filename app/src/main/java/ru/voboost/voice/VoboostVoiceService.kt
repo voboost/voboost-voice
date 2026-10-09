@@ -20,7 +20,8 @@ import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.services.speech.SpeechServiceFactory
 import ru.voboost.voice.ui.VoceAnimationManager
 import ru.voboost.voice.services.canbus.CanBusServiceManager
-import ru.voboost.voice.services.canbus.handlers.TSRSpeedLimitHandler
+import ru.voboost.voice.services.warnings.CanEventRecorder
+import ru.voboost.voice.services.warnings.WarningsManager
 import ru.voboost.voice.states.StateMachine
 import ru.voboost.voice.states.state.IdleState
 import kotlinx.coroutines.*
@@ -65,6 +66,9 @@ class VoboostVoiceService : Service() {
         const val ACTION_DUMP_AUDIO = "ru.voboost.voice.DUMP_AUDIO"
         const val EXTRA_DUMP_SECONDS = "seconds"
         private const val DEFAULT_DUMP_SECONDS = 10
+        // Самописец CAN: adb shell am broadcast -a ru.voboost.voice.CAN_RECORD --ez on true
+        const val ACTION_CAN_RECORD = "ru.voboost.voice.CAN_RECORD"
+        const val EXTRA_CAN_RECORD_ON = "on"
     }
 
     // Компоненты системы
@@ -83,7 +87,10 @@ class VoboostVoiceService : Service() {
     // Voice Button Handler - обработка кнопки на руле
     private var voiceButtonHandler: VoiceButtonHandler? = null
     // TSR Speed Limit Handler - предупреждения о превышении скорости
-    private var tsrSpeedLimitHandler: TSRSpeedLimitHandler? = null
+    // Голосовые предупреждения (правила в config.json "warnings", в т.ч. превышение скорости ISA)
+    private var warningsManager: WarningsManager? = null
+    // Самописец CAN-событий для исследования сигналов
+    private val canEventRecorder = CanEventRecorder()
     private var testCanBusServiceHandler: TestCanBusServiceHandler? = null
     // Phone Call Poller - поллинг состояния телефона через AudioPolicyManager
     private lateinit var phoneCallPoller: PhoneCallPoller
@@ -106,6 +113,12 @@ class VoboostVoiceService : Service() {
     }
 
     // Receiver для отладочной записи сырого 6-канального звука (только audio.source = multichannel)
+    private val canRecordReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.getBooleanExtra(EXTRA_CAN_RECORD_ON, true)) canEventRecorder.start() else canEventRecorder.stop()
+        }
+    }
+
     private val dumpReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val source = audioSource as? MultiChannelAudioSource
@@ -175,13 +188,14 @@ class VoboostVoiceService : Service() {
         // Voice Button Handler - регистрация обработчика кнопки на руле
         voiceButtonHandler = VoiceButtonHandler(serviceScope, configManager)
         // TSR Speed Limit Handler — регистрируем через callback подключения
-        tsrSpeedLimitHandler = TSRSpeedLimitHandler(speechService)
+        warningsManager = WarningsManager(serviceScope, configManager.getConfig().warnings, speechService)
         testCanBusServiceHandler = TestCanBusServiceHandler(speechService)
 
         canBusManager = CanBusServiceManager(this)
         Log.i(TAG, "CanBusServiceManager initialized")
         voiceButtonHandler?.let { canBusManager.registerConnectionCallback(it) }
-        tsrSpeedLimitHandler?.let {  canBusManager.registerConnectionCallback(it)}
+        warningsManager?.let { canBusManager.registerConnectionCallback(it) }
+        canBusManager.registerConnectionCallback(canEventRecorder)
         testCanBusServiceHandler?.let {  canBusManager.registerConnectionCallback(it)}
 
         // QGBus Service Manager для отправки уведомлений через шину событий
@@ -215,6 +229,7 @@ class VoboostVoiceService : Service() {
         voiceButtonHandler?.stateMachine = stateMachine
 
         canBusManager.connect()
+        if (configManager.getConfig().recorder.enabled) canEventRecorder.start()
         audioPolicyManager.connect()
 
         // Регистрируем receiver
@@ -226,6 +241,13 @@ class VoboostVoiceService : Service() {
             registerReceiver(cancelReceiver, filter)
         }
         Log.d(TAG, "CancelReceiver registered")
+        val canRecordFilter = IntentFilter(ACTION_CAN_RECORD)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(canRecordReceiver, canRecordFilter, Context.RECEIVER_EXPORTED)
+        }
+        else {
+            registerReceiver(canRecordReceiver, canRecordFilter)
+        }
         val dumpFilter = IntentFilter(ACTION_DUMP_AUDIO)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(dumpReceiver, dumpFilter, Context.RECEIVER_EXPORTED)
@@ -286,6 +308,7 @@ class VoboostVoiceService : Service() {
         try {
             unregisterReceiver(cancelReceiver)
             unregisterReceiver(dumpReceiver)
+            unregisterReceiver(canRecordReceiver)
             Log.d(TAG, "CancelReceiver unregistered")
         }
         catch (e: Exception) {
@@ -312,9 +335,11 @@ class VoboostVoiceService : Service() {
         voiceButtonHandler?.release()
         voiceButtonHandler = null
         // Отключаем TSR Speed Limit Handler
-        tsrSpeedLimitHandler?.let {  canBusManager.unregisterConnectionCallback(it)}
-        tsrSpeedLimitHandler?.release()
-        tsrSpeedLimitHandler = null
+        warningsManager?.let { canBusManager.unregisterConnectionCallback(it) }
+        warningsManager?.release()
+        warningsManager = null
+        canBusManager.unregisterConnectionCallback(canEventRecorder)
+        canEventRecorder.stop()
         // Останавливаем Phone Call Poller
         phoneCallPoller.stop()
         Log.d(TAG, "PhoneCallPoller stopped")

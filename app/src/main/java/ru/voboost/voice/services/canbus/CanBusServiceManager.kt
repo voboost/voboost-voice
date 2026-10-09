@@ -238,6 +238,17 @@ class CanBusServiceManager(private val context: Context) {
         }
     }
 
+    /** Двери и капот (1 — открыто) */
+    fun getDoorStatus(): com.qinggan.canbus.DoorStatus? {
+        if (!ensureConnected()) return null
+        return try {
+            canBusService?.getDoorStatus()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get door status", e)
+            null
+        }
+    }
+
     /** Состояние внешнего света (противотуманные, габариты, ближний) */
     fun getLightStatus(): com.qinggan.canbus.LightStatus? {
         if (!ensureConnected()) return null

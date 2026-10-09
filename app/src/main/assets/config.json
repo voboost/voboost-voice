@@ -2780,5 +2780,371 @@
         "failure": "Не удалось узнать давление в шинах"
       }
     }
-  ]
+  ],
+  "warnings": {
+    "enabled": true,
+    "disabled_groups": [],
+    "rules": [
+      {
+        "id": "speed_over_limit",
+        "enabled": true,
+        "group": "speed",
+        "type": "state",
+        "state": "ISA_ISLC_STATUS",
+        "values": [
+          7
+        ],
+        "requires": {
+          "ISA_ISLC_OVER_SPEED_WARNING_SWITCH": [
+            2
+          ]
+        },
+        "cooldown_sec": 10,
+        "priority": "critical",
+        "phrase": "Превышение скорости"
+      },
+      {
+        "id": "acc_disengaged",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "MRR_ACC_MODE",
+        "from": [
+          3,
+          4,
+          5
+        ],
+        "values": [
+          0,
+          1,
+          2
+        ],
+        "delay_ms": 500,
+        "cooldown_sec": 5,
+        "priority": "critical",
+        "phrase": "Адаптивный круиз отключён, контролируйте скорость"
+      },
+      {
+        "id": "acc_failure",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "MRR_ACC_MODE",
+        "values": [
+          7
+        ],
+        "delay_ms": 2000,
+        "cooldown_sec": 300,
+        "phrase": "Неисправность адаптивного круиз-контроля"
+      },
+      {
+        "id": "acc_engaged",
+        "enabled": false,
+        "group": "adas",
+        "type": "state",
+        "state": "MRR_ACC_MODE",
+        "from": [
+          1,
+          2
+        ],
+        "values": [
+          3
+        ],
+        "cooldown_sec": 5,
+        "priority": "normal",
+        "phrase": "Круиз-контроль активирован"
+      },
+      {
+        "id": "ica_lane_lost",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "ICA_STATUS",
+        "from": [
+          3,
+          4
+        ],
+        "values": [
+          5
+        ],
+        "delay_ms": 500,
+        "cooldown_sec": 10,
+        "priority": "critical",
+        "phrase": "Удержание в полосе приостановлено, держите руль"
+      },
+      {
+        "id": "ica_disengaged",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "ICA_STATUS",
+        "from": [
+          3,
+          4,
+          5
+        ],
+        "values": [
+          0,
+          1,
+          2
+        ],
+        "delay_ms": 500,
+        "cooldown_sec": 5,
+        "priority": "critical",
+        "phrase": "Ассистент движения отключён"
+      },
+      {
+        "id": "ica_takeover",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "ICA_STATUS",
+        "values": [
+          7
+        ],
+        "cooldown_sec": 5,
+        "repeat_sec": 5,
+        "priority": "critical",
+        "phrase": "Немедленно возьмите управление!"
+      },
+      {
+        "id": "ica_failure",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "ICA_STATUS",
+        "values": [
+          6
+        ],
+        "delay_ms": 2000,
+        "cooldown_sec": 300,
+        "phrase": "Неисправность ассистента движения"
+      },
+      {
+        "id": "front_radar_error",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "FRONT_MRR_SYSTEM_ERROR_STATUS",
+        "values": [
+          1
+        ],
+        "min_speed": 5,
+        "delay_ms": 5000,
+        "cooldown_sec": 600,
+        "phrase": "Фронтальный радар недоступен, ассистенты ограничены"
+      },
+      {
+        "id": "camera_blocked",
+        "enabled": true,
+        "group": "adas",
+        "type": "state",
+        "state": "MPC_LASSTS",
+        "values": [
+          5
+        ],
+        "min_speed": 5,
+        "delay_ms": 5000,
+        "cooldown_sec": 600,
+        "phrase": "Камера закрыта, ассистент полосы недоступен"
+      },
+      {
+        "id": "fatigue_1",
+        "enabled": true,
+        "group": "dms",
+        "type": "state",
+        "state": "DMS_WEARY_LEVEL_STS",
+        "values": [
+          1
+        ],
+        "min_speed": 10,
+        "repeat_sec": 600,
+        "cooldown_sec": 600,
+        "phrase": "Похоже, вы устали. Сделайте перерыв"
+      },
+      {
+        "id": "fatigue_2",
+        "enabled": true,
+        "group": "dms",
+        "type": "state",
+        "state": "DMS_WEARY_LEVEL_STS",
+        "values": [
+          2
+        ],
+        "min_speed": 10,
+        "repeat_sec": 180,
+        "cooldown_sec": 180,
+        "priority": "critical",
+        "phrase": "Вы засыпаете. Рекомендую остановиться и отдохнуть"
+      },
+      {
+        "id": "fatigue_3",
+        "enabled": true,
+        "group": "dms",
+        "type": "state",
+        "state": "DMS_WEARY_LEVEL_STS",
+        "values": [
+          3
+        ],
+        "min_speed": 10,
+        "repeat_sec": 60,
+        "cooldown_sec": 60,
+        "priority": "critical",
+        "phrase": "Опасная усталость! Остановитесь и отдохните"
+      },
+      {
+        "id": "distraction",
+        "enabled": true,
+        "group": "dms",
+        "type": "state",
+        "state": "DMS_DISTRACT_LEVEL_STS",
+        "values": [
+          1,
+          2
+        ],
+        "min_speed": 20,
+        "cooldown_sec": 30,
+        "phrases": {
+          "1": "Следите за дорогой",
+          "2": "Не отвлекайтесь! Смотрите на дорогу"
+        }
+      },
+      {
+        "id": "phone_use",
+        "enabled": true,
+        "group": "dms",
+        "type": "state",
+        "state": "DMS_DRV_BEHIVE_MON",
+        "values": [
+          2
+        ],
+        "min_speed": 10,
+        "delay_ms": 3000,
+        "cooldown_sec": 300,
+        "priority": "normal",
+        "phrase": "Разговор по телефону за рулём опасен"
+      },
+      {
+        "id": "driver_belt",
+        "enabled": true,
+        "group": "safety",
+        "type": "state",
+        "state": "acu_driverSeatBeltSts",
+        "values": [
+          0
+        ],
+        "min_speed": 10,
+        "delay_ms": 3000,
+        "repeat_sec": 60,
+        "cooldown_sec": 60,
+        "phrase": "Пристегните ремень безопасности"
+      },
+      {
+        "id": "passenger_belt",
+        "enabled": false,
+        "group": "safety",
+        "type": "state",
+        "state": "acu_passengerSeatBeltSts",
+        "values": [
+          0
+        ],
+        "min_speed": 10,
+        "delay_ms": 3000,
+        "repeat_sec": 60,
+        "cooldown_sec": 60,
+        "phrase": "Пассажир не пристёгнут"
+      },
+      {
+        "id": "door_open",
+        "enabled": true,
+        "group": "safety",
+        "type": "door",
+        "min_speed": 5,
+        "delay_ms": 2000,
+        "cooldown_sec": 30,
+        "priority": "critical",
+        "fields": {
+          "getFLDoor": "Открыта передняя левая дверь",
+          "getFRDoor": "Открыта передняя правая дверь",
+          "getRLDoor": "Открыта задняя левая дверь",
+          "getRRDoor": "Открыта задняя правая дверь",
+          "getBonnetDoor": "Открыт капот"
+        }
+      },
+      {
+        "id": "trunk_open",
+        "enabled": true,
+        "group": "safety",
+        "type": "state",
+        "state": "VEHICLE_TUNK_FEEDBACK_STATUS",
+        "values": [
+          0,
+          2,
+          4
+        ],
+        "min_speed": 5,
+        "delay_ms": 2000,
+        "cooldown_sec": 30,
+        "priority": "critical",
+        "phrase": "Открыт багажник"
+      },
+      {
+        "id": "tire_low",
+        "enabled": true,
+        "group": "tires",
+        "type": "tpms",
+        "threshold": 2.0,
+        "delay_ms": 10000,
+        "cooldown_sec": 1800,
+        "priority": "high",
+        "phrase": "Низкое давление в {wheel} колесе: {value} бар"
+      },
+      {
+        "id": "left_in_car",
+        "enabled": true,
+        "group": "safety",
+        "type": "state",
+        "state": "ICM_ROAREMIND",
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "cooldown_sec": 120,
+        "phrases": {
+          "1": "В салоне остался пассажир",
+          "2": "Вы забыли кошелёк",
+          "3": "В салоне осталось животное"
+        }
+      },
+      {
+        "id": "power_limited",
+        "enabled": true,
+        "group": "energy",
+        "type": "state",
+        "state": "POWER_SYSTEM_SMART_REMIND",
+        "values": [
+          9
+        ],
+        "cooldown_sec": 600,
+        "phrase": "Низкий заряд батареи, мощность ограничена"
+      },
+      {
+        "id": "generator_service",
+        "enabled": true,
+        "group": "energy",
+        "type": "state",
+        "state": "VCU_LONGTIME_START_WARN",
+        "values": [
+          1
+        ],
+        "cooldown_sec": 600,
+        "priority": "normal",
+        "phrase": "Генератор запускается для обслуживания"
+      }
+    ]
+  },
+  "recorder": {
+    "enabled": false
+  }
 }
