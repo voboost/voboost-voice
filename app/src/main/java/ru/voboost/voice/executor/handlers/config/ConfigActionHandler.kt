@@ -244,6 +244,10 @@ class ConfigActionHandler(private val context: Context,
                 val fields = action.fields ?: mapOf(param to (action.field ?: return false))
                 for ((name, field) in fields) {
                     val raw = readField(source, field) ?: return false
+                    if (action.invalid?.contains(raw.toInt()) == true) {
+                        Log.w(TAG, "Query ${action.source}.$field: no data ($raw)")
+                        return false
+                    }
                     val value = raw * (action.scale ?: 1.0)
                     Log.d(TAG, "Query ${action.source}.$field = $raw")
                     params[name] = formatNumber(value)

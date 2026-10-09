@@ -69,6 +69,8 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // query odometer / tpms: поле объекта -> параметр ответа
                         @SerializedName("field") val field: String? = null,
                         @SerializedName("fields") val fields: Map<String, String>? = null,
+                        // значения-признаки "нет данных" (например 2047 для запаса хода)
+                        @SerializedName("invalid") val invalid: List<Int>? = null,
                         @SerializedName("scale") val scale: Double? = null,
                         // sequence
                         @SerializedName("steps") val steps: List<ActionConfig>? = null,

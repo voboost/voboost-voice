@@ -1653,12 +1653,12 @@
       ],
       "action": {
         "type": "ac_toggle",
-        "state": "AC_ION_SWITCH",
-        "status": "getIons_switch",
+        "state": "AC_AIR_CLEANER",
+        "status": "getAcAirCleanerMode",
         "target": 1
       },
       "phrases": {
-        "success": "Включаю ионизатор",
+        "success": "Включаю очистку воздуха",
         "failure": "Не получилось выполнить"
       }
     },
@@ -1671,12 +1671,12 @@
       ],
       "action": {
         "type": "ac_toggle",
-        "state": "AC_ION_SWITCH",
-        "status": "getIons_switch",
-        "target": 0
+        "state": "AC_AIR_CLEANER",
+        "status": "getAcAirCleanerMode",
+        "release_if": 1
       },
       "phrases": {
-        "success": "Выключаю ионизатор",
+        "success": "Выключаю очистку воздуха",
         "failure": "Не получилось выполнить"
       }
     },
@@ -1777,11 +1777,16 @@
             "state": "REAR_SEAT_VENTILATION_COMMAND_RIGHT"
           }
         },
-        "value_param": "level"
+        "value_param": "level",
+        "allowed_zones": [
+          "front_left",
+          "front_right"
+        ]
       },
       "phrases": {
         "success": "Включаю вентиляцию сиденья",
-        "failure": "Не получилось выполнить"
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Для задних сидений это недоступно"
       }
     },
     {
@@ -1808,11 +1813,16 @@
           "second_right": {
             "state": "REAR_SEAT_VENTILATION_SWITCH_RIGHT"
           }
-        }
+        },
+        "allowed_zones": [
+          "front_left",
+          "front_right"
+        ]
       },
       "phrases": {
         "success": "Выключаю вентиляцию сиденья",
-        "failure": "Не получилось выполнить"
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Для задних сидений это недоступно"
       }
     },
     {
@@ -2085,26 +2095,10 @@
         "посвети"
       ],
       "action": {
-        "type": "vehicle_state",
-        "value": 2,
-        "state": "READ_LAMP_FL",
-        "zones": {
-          "front_left": {
-            "state": "READ_LAMP_FL"
-          },
-          "front_right": {
-            "state": "READ_LAMP_FR"
-          },
-          "second_left": {
-            "state": "READ_LAMP_RL"
-          },
-          "second_right": {
-            "state": "READ_LAMP_RR"
-          }
-        }
+        "type": "say"
       },
       "phrases": {
-        "success": "Включаю свет",
+        "success": "Свет в салоне голосом пока не управляется",
         "failure": "Не получилось выполнить"
       }
     },
@@ -2118,26 +2112,10 @@
         "выключи свет в салоне"
       ],
       "action": {
-        "type": "vehicle_state",
-        "value": 1,
-        "state": "READ_LAMP_FL",
-        "zones": {
-          "front_left": {
-            "state": "READ_LAMP_FL"
-          },
-          "front_right": {
-            "state": "READ_LAMP_FR"
-          },
-          "second_left": {
-            "state": "READ_LAMP_RL"
-          },
-          "second_right": {
-            "state": "READ_LAMP_RR"
-          }
-        }
+        "type": "say"
       },
       "phrases": {
-        "success": "Выключаю свет",
+        "success": "Свет в салоне голосом пока не управляется",
         "failure": "Не получилось выполнить"
       }
     },
@@ -2590,11 +2568,16 @@
             "state": "REAR_SEAT_MASS_INTEN_RIGHT"
           }
         },
-        "value_param": "level"
+        "value_param": "level",
+        "allowed_zones": [
+          "front_left",
+          "front_right"
+        ]
       },
       "phrases": {
         "success": "Включаю массаж",
-        "failure": "Не получилось выполнить"
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Для задних сидений это недоступно"
       }
     },
     {
@@ -2623,11 +2606,16 @@
           "second_right": {
             "state": "REAR_SEAT_MASS_SWITCH_RIGHT"
           }
-        }
+        },
+        "allowed_zones": [
+          "front_left",
+          "front_right"
+        ]
       },
       "phrases": {
         "success": "Выключаю массаж",
-        "failure": "Не получилось выполнить"
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Для задних сидений это недоступно"
       }
     },
     {
@@ -2720,7 +2708,7 @@
         "type": "ac_toggle",
         "state": "AC_DUAL",
         "status": "getAirDUALStatus",
-        "target": 1
+        "target": 0
       },
       "phrases": {
         "success": "Синхронизирую климат",
@@ -2739,7 +2727,7 @@
         "type": "ac_toggle",
         "state": "AC_DUAL",
         "status": "getAirDUALStatus",
-        "release_if": 1
+        "release_if": 0
       },
       "phrases": {
         "success": "Выключаю синхронизацию",
@@ -2759,7 +2747,10 @@
         "type": "query",
         "source": "odometer",
         "field": "mCanTravelMileage",
-        "param": "km"
+        "param": "km",
+        "invalid": [
+          2047
+        ]
       },
       "phrases": {
         "success": "Запас хода {km} {km:километр,километра,километров}",
@@ -2785,7 +2776,7 @@
         }
       },
       "phrases": {
-        "success": "Давление в шинах: передние {fl} и {fr}, задние {rl} и {rr}",
+        "success": "Давление в шинах в барах: передние {fl} и {fr}, задние {rl} и {rr}",
         "failure": "Не удалось узнать давление в шинах"
       }
     }
