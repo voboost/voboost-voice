@@ -8,7 +8,8 @@
   "frames — объект + действие (+ позиция) -> id команды из config.json",
   "concept_actions — концепт задаёт действие (приоритет над глаголом); want ('хочу') -> on/open/default кадра",
   "action_modifiers — концепт меняет действие ('открой окно немного' -> vent); generic_verbs — общие глаголы, дают действие кадра по умолчанию",
-  "polite_phrases — удаляются целиком до разбора; foreign — чужие темы, команда не выполняется; inheritable_concepts — что вторая часть фразы наследует от первой ('подогрев руля и сиденья')"
+  "polite_phrases — удаляются целиком до разбора; foreign — чужие темы, команда не выполняется; inheritable_concepts — что вторая часть фразы наследует от первой ('подогрев руля и сиденья')",
+  "position_redirect — место меняет предмет: обдув лобового + 'заднего' -> обогрев заднего стекла"
  ],
  "fillers": [
   "пожалуйста",
@@ -48,7 +49,10 @@
   "бы",
   "же",
   "то",
-  "сделай"
+  "сделай",
+  "тоже",
+  "теперь",
+  "также"
  ],
  "split_words": [
   "и",
@@ -1404,6 +1408,9 @@
    "commands": {
     "on": "ac_defrost_on",
     "off": "ac_defrost_off"
+   },
+   "position_redirect": {
+    "rear": "rear_defrost"
    }
   },
   "rear_defrost": {
@@ -1893,5 +1900,118 @@
   "blower",
   "lock",
   "charge"
- ]
+ ],
+ "dialog": {
+  "_doc": "Контекст между фразами: отмена, повтор, исправление (DialogEngine / ConversationMemory)",
+  "undo_triggers": [
+   "отмени",
+   "отменить",
+   "верни",
+   "вернуть",
+   "наоборот",
+   "обратно",
+   "надо",
+   "нужно",
+   "отбой",
+   "отмена"
+  ],
+  "undo_allowed": [
+   "не",
+   "ой",
+   "нет",
+   "как",
+   "было",
+   "все",
+   "это",
+   "пожалуйста",
+   "назад",
+   "так",
+   "ладно",
+   "передумал",
+   "передумала",
+   "уже",
+   "давай",
+   "я",
+   "последнюю",
+   "последнее",
+   "команду",
+   "действие"
+  ],
+  "repeat_triggers": [
+   "еще",
+   "повтори",
+   "повторить"
+  ],
+  "repeat_allowed": [
+   "раз",
+   "давай",
+   "пожалуйста",
+   "разок"
+  ],
+  "correction_words": [
+   "нет",
+   "неа"
+  ],
+  "inverse": {
+   "ac_close": "ac_open",
+   "ac_defrost_off": "ac_defrost_on",
+   "ac_defrost_on": "ac_defrost_off",
+   "ac_ionizer_off": "ac_ionizer_on",
+   "ac_ionizer_on": "ac_ionizer_off",
+   "ac_open": "ac_close",
+   "ac_recirc_off": "ac_recirc_on",
+   "ac_recirc_on": "ac_recirc_off",
+   "ambient_light_off": "ambient_light_on",
+   "ambient_light_on": "ambient_light_off",
+   "child_lock_off": "child_lock_on",
+   "child_lock_on": "child_lock_off",
+   "doors_lock": "doors_unlock",
+   "doors_unlock": "doors_lock",
+   "reading_lamp_off": "reading_lamp_on",
+   "reading_lamp_on": "reading_lamp_off",
+   "rear_defrost_off": "rear_defrost_on",
+   "rear_defrost_on": "rear_defrost_off",
+   "seat_heat_off": "seat_heat_on",
+   "seat_heat_on": "seat_heat_off",
+   "seat_vent_off": "seat_vent_on",
+   "seat_vent_on": "seat_vent_off",
+   "smoking_mode_off": "smoking_mode_on",
+   "smoking_mode_on": "smoking_mode_off",
+   "steering_heat_off": "steering_heat_on",
+   "steering_heat_on": "steering_heat_off",
+   "sunroof_close": "sunroof_open",
+   "sunroof_open": "sunroof_close",
+   "sunroof_tilt": "sunroof_close",
+   "sunshade_close": "sunshade_open",
+   "sunshade_open": "sunshade_close",
+   "trunk_close": "trunk_open",
+   "trunk_open": "trunk_close",
+   "wash_mode_off": "wash_smart_mode",
+   "wash_smart_mode": "wash_mode_off",
+   "window_all_close": "window_all_open",
+   "window_all_open": "window_all_close",
+   "window_all_vent": "window_all_close",
+   "window_close": "window_open",
+   "window_driver_close": "window_driver_open",
+   "window_driver_open": "window_driver_close",
+   "window_front_close": "window_front_open",
+   "window_front_open": "window_front_close",
+   "window_open": "window_close",
+   "window_passenger_close": "window_passenger_open",
+   "window_passenger_open": "window_passenger_close",
+   "window_rear_close": "window_rear_open",
+   "window_rear_open": "window_rear_close",
+   "window_vent": "window_close",
+   "wireless_charging_off": "wireless_charging_on",
+   "wireless_charging_on": "wireless_charging_off"
+  },
+  "restore_snapshot": [
+   "ac_set_temp",
+   "ac_temp_up",
+   "ac_temp_down",
+   "ac_blower_up",
+   "ac_blower_down",
+   "ac_blower_max"
+  ]
+ }
 }

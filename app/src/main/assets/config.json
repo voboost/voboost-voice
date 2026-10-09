@@ -80,7 +80,9 @@
         "opposite": "повысь"
       }
     ],
-    "penalty_for_antonyms": 0.5
+    "penalty_for_antonyms": 0.5,
+    "continuation_ttl_sec": 30,
+    "undo_ttl_sec": 60
   },
   "confirmation": {
     "default_timeout_sec": 5,
@@ -118,7 +120,9 @@
     "listening": "Слушаю",
     "cancel": "Отмена",
     "clarify": "Уточните, что сделать?",
-    "unsupported": "Этого я пока не умею"
+    "unsupported": "Этого я пока не умею",
+    "undo": "Отменяю",
+    "undo_nothing": "Нечего отменять"
   },
   "commands": [
     {

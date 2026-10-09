@@ -1,0 +1,1460 @@
+[
+ {
+  "name": "undo_window_oi_ne_nado",
+  "turns": [
+   {
+    "text": "опусти стекло",
+    "pause_sec": 0,
+    "commands": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "ой не надо",
+    "pause_sec": 4,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_trunk_otmeni",
+  "turns": [
+   {
+    "text": "открой багажник",
+    "pause_sec": 0,
+    "commands": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "отмени",
+    "pause_sec": 6,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_seat_heat_verni",
+  "turns": [
+   {
+    "text": "подогрей мне сиденье",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "верни как было",
+    "pause_sec": 10,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_sunroof_naoborot",
+  "turns": [
+   {
+    "text": "открой панорамную крышу пожалуйста",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "наоборот",
+    "pause_sec": 3,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_recirc_ne_nuzhno",
+  "turns": [
+   {
+    "text": "включи рециркуляцию воздуха",
+    "pause_sec": 0,
+    "commands": [
+     "ac_recirc_on"
+    ]
+   },
+   {
+    "text": "не нужно",
+    "pause_sec": 5,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_sport_otmena",
+  "turns": [
+   {
+    "text": "переключись в спорт",
+    "pause_sec": 0,
+    "commands": [
+     "sport_driving_mode"
+    ]
+   },
+   {
+    "text": "отмена",
+    "pause_sec": 8,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_ambient_ne_nado_otmeni",
+  "turns": [
+   {
+    "text": "зажги подсветку салона",
+    "pause_sec": 0,
+    "commands": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "не надо отмени",
+    "pause_sec": 7,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_lock_45s_still_valid",
+  "turns": [
+   {
+    "text": "запри машину",
+    "pause_sec": 0,
+    "commands": [
+     "doors_lock"
+    ]
+   },
+   {
+    "text": "отмени это",
+    "pause_sec": 45,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_temp_down_verni_obratno",
+  "turns": [
+   {
+    "text": "сделай попрохладнее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_down"
+    ]
+   },
+   {
+    "text": "верни обратно",
+    "pause_sec": 12,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_all_windows_oi_net",
+  "turns": [
+   {
+    "text": "опусти все стекла",
+    "pause_sec": 0,
+    "commands": [
+     "window_all_open"
+    ]
+   },
+   {
+    "text": "ой нет не надо",
+    "pause_sec": 2,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_wireless_peredumal",
+  "turns": [
+   {
+    "text": "включи зарядку для телефона",
+    "pause_sec": 0,
+    "commands": [
+     "wireless_charging_on"
+    ]
+   },
+   {
+    "text": "я передумал отмени",
+    "pause_sec": 9,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_child_lock_last_command",
+  "turns": [
+   {
+    "text": "включи защиту от детей",
+    "pause_sec": 0,
+    "commands": [
+     "child_lock_on"
+    ]
+   },
+   {
+    "text": "отмени последнюю команду",
+    "pause_sec": 15,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_after_two_commands",
+  "turns": [
+   {
+    "text": "открой люк",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "включи подсветку",
+    "pause_sec": 8,
+    "commands": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "ой не надо",
+    "pause_sec": 3,
+    "commands": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_driver_to_passenger",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "commands": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "нет пассажирское",
+    "pause_sec": 4,
+    "commands": [
+     "!undo",
+     "window_passenger_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_window_to_sunroof",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "commands": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "нет не окно а люк",
+    "pause_sec": 3,
+    "commands": [
+     "!undo",
+     "sunroof_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_front_to_rear",
+  "turns": [
+   {
+    "text": "опусти передние стекла",
+    "pause_sec": 0,
+    "commands": [
+     "window_front_open"
+    ]
+   },
+   {
+    "text": "нет задние",
+    "pause_sec": 5,
+    "commands": [
+     "!undo",
+     "window_rear_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_sunroof_to_shade",
+  "turns": [
+   {
+    "text": "открой крышу",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "нет я имел в виду шторку",
+    "pause_sec": 6,
+    "commands": [
+     "!undo",
+     "sunshade_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_seat_to_wheel",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "нет не сиденье а руль",
+    "pause_sec": 4,
+    "commands": [
+     "!undo",
+     "steering_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_face_to_feet",
+  "turns": [
+   {
+    "text": "направь воздух в лицо",
+    "pause_sec": 0,
+    "commands": [
+     "ac_flow_face"
+    ]
+   },
+   {
+    "text": "нет в ноги",
+    "pause_sec": 3,
+    "commands": [
+     "!undo",
+     "ac_flow_feet"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_sport_to_comfort",
+  "turns": [
+   {
+    "text": "режим спорт",
+    "pause_sec": 0,
+    "commands": [
+     "sport_driving_mode"
+    ]
+   },
+   {
+    "text": "нет комфорт",
+    "pause_sec": 5,
+    "commands": [
+     "!undo",
+     "comfort_driving_mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_blower_up_to_down",
+  "turns": [
+   {
+    "text": "прибавь вентилятор",
+    "pause_sec": 0,
+    "commands": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "нет наоборот слабее",
+    "pause_sec": 4,
+    "commands": [
+     "!undo",
+     "ac_blower_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_ambient_to_lamp",
+  "turns": [
+   {
+    "text": "включи подсветку",
+    "pause_sec": 0,
+    "commands": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "нет не подсветку а лампу для чтения",
+    "pause_sec": 6,
+    "commands": [
+     "!undo",
+     "reading_lamp_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_passenger_close_to_driver",
+  "turns": [
+   {
+    "text": "подними стекло пассажира",
+    "pause_sec": 0,
+    "commands": [
+     "window_passenger_close"
+    ]
+   },
+   {
+    "text": "нет водительское",
+    "pause_sec": 5,
+    "commands": [
+     "!undo",
+     "window_driver_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_electro_to_hybrid",
+  "turns": [
+   {
+    "text": "включи электро режим",
+    "pause_sec": 0,
+    "commands": [
+     "electro_soc_mode"
+    ]
+   },
+   {
+    "text": "нет гибрид",
+    "pause_sec": 7,
+    "commands": [
+     "!undo",
+     "hybrid_soc_mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_seat_then_wheel",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "и руля",
+    "pause_sec": 4,
+    "commands": [
+     "steering_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_driver_then_passenger",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "commands": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "и пассажира тоже",
+    "pause_sec": 5,
+    "commands": [
+     "window_passenger_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_wheel_then_seat",
+  "turns": [
+   {
+    "text": "погрей руль",
+    "pause_sec": 0,
+    "commands": [
+     "steering_heat_on"
+    ]
+   },
+   {
+    "text": "и сиденье тоже",
+    "pause_sec": 6,
+    "commands": [
+     "seat_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_seat_off_then_wheel_off",
+  "turns": [
+   {
+    "text": "хватит греть сиденье",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_off"
+    ]
+   },
+   {
+    "text": "и руль",
+    "pause_sec": 5,
+    "commands": [
+     "steering_heat_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_ionizer_then_recirc",
+  "turns": [
+   {
+    "text": "включи очистку воздуха",
+    "pause_sec": 0,
+    "commands": [
+     "ac_ionizer_on"
+    ]
+   },
+   {
+    "text": "и рециркуляцию",
+    "pause_sec": 7,
+    "commands": [
+     "ac_recirc_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_sunroof_then_shade",
+  "turns": [
+   {
+    "text": "открой люк",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "и шторку тоже",
+    "pause_sec": 4,
+    "commands": [
+     "sunshade_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_sunroof_close_then_shade",
+  "turns": [
+   {
+    "text": "закрой крышу",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_close"
+    ]
+   },
+   {
+    "text": "а еще шторку",
+    "pause_sec": 6,
+    "commands": [
+     "sunshade_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_ambient_then_lamp",
+  "turns": [
+   {
+    "text": "включи контурную подсветку",
+    "pause_sec": 0,
+    "commands": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "и лампу для чтения",
+    "pause_sec": 8,
+    "commands": [
+     "reading_lamp_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_lamp_off_then_ambient",
+  "turns": [
+   {
+    "text": "выключи свет в салоне",
+    "pause_sec": 0,
+    "commands": [
+     "reading_lamp_off"
+    ]
+   },
+   {
+    "text": "и подсветку тоже",
+    "pause_sec": 5,
+    "commands": [
+     "ambient_light_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_defrost_then_rear",
+  "turns": [
+   {
+    "text": "включи обдув лобового стекла",
+    "pause_sec": 0,
+    "commands": [
+     "ac_defrost_on"
+    ]
+   },
+   {
+    "text": "и заднего тоже",
+    "pause_sec": 6,
+    "commands": [
+     "rear_defrost_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_vent_off_then_heat_off",
+  "turns": [
+   {
+    "text": "выключи вентиляцию сиденья",
+    "pause_sec": 0,
+    "commands": [
+     "seat_vent_off"
+    ]
+   },
+   {
+    "text": "и подогрев",
+    "pause_sec": 7,
+    "commands": [
+     "seat_heat_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_fuel_then_trunk",
+  "turns": [
+   {
+    "text": "открой лючок бензобака",
+    "pause_sec": 0,
+    "commands": [
+     "fuel_tank_open"
+    ]
+   },
+   {
+    "text": "и багажник заодно",
+    "pause_sec": 9,
+    "commands": [
+     "trunk_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_chain_three",
+  "turns": [
+   {
+    "text": "выключи ионизатор",
+    "pause_sec": 0,
+    "commands": [
+     "ac_ionizer_off"
+    ]
+   },
+   {
+    "text": "и рециркуляцию",
+    "pause_sec": 5,
+    "commands": [
+     "ac_recirc_off"
+    ]
+   },
+   {
+    "text": "и подсветку тоже",
+    "pause_sec": 6,
+    "commands": [
+     "ambient_light_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_passenger_open_close",
+  "turns": [
+   {
+    "text": "открой окно пассажира",
+    "pause_sec": 0,
+    "commands": [
+     "window_passenger_open"
+    ]
+   },
+   {
+    "text": "а теперь закрой",
+    "pause_sec": 8,
+    "commands": [
+     "window_passenger_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_seat_on_off",
+  "turns": [
+   {
+    "text": "погрей сиденье",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "все теперь выключи",
+    "pause_sec": 20,
+    "commands": [
+     "seat_heat_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_trunk_open_close",
+  "turns": [
+   {
+    "text": "открой пятую дверь",
+    "pause_sec": 0,
+    "commands": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "теперь закрой ее",
+    "pause_sec": 15,
+    "commands": [
+     "trunk_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_ambient_on_off",
+  "turns": [
+   {
+    "text": "включи атмосферную подсветку",
+    "pause_sec": 0,
+    "commands": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "а теперь выключи",
+    "pause_sec": 12,
+    "commands": [
+     "ambient_light_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_rear_open_close",
+  "turns": [
+   {
+    "text": "открой окна сзади",
+    "pause_sec": 0,
+    "commands": [
+     "window_rear_open"
+    ]
+   },
+   {
+    "text": "теперь подними",
+    "pause_sec": 18,
+    "commands": [
+     "window_rear_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_sunroof_close_tilt",
+  "turns": [
+   {
+    "text": "закрой люк",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_close"
+    ]
+   },
+   {
+    "text": "а теперь приоткрой",
+    "pause_sec": 10,
+    "commands": [
+     "sunroof_tilt"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_recirc_on_off",
+  "turns": [
+   {
+    "text": "замкнутый цикл",
+    "pause_sec": 0,
+    "commands": [
+     "ac_recirc_on"
+    ]
+   },
+   {
+    "text": "ладно отключи ее",
+    "pause_sec": 22,
+    "commands": [
+     "ac_recirc_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_shade_open_close",
+  "turns": [
+   {
+    "text": "открой шторку люка",
+    "pause_sec": 0,
+    "commands": [
+     "sunshade_open"
+    ]
+   },
+   {
+    "text": "а теперь задвинь",
+    "pause_sec": 14,
+    "commands": [
+     "sunshade_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_warmer_esche",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 6,
+    "commands": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_warmer_esche_teplee",
+  "turns": [
+   {
+    "text": "подними температуру",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще теплее",
+    "pause_sec": 10,
+    "commands": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_blower_stronger",
+  "turns": [
+   {
+    "text": "дуй сильнее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "еще сильнее",
+    "pause_sec": 5,
+    "commands": [
+     "ac_blower_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_blower_weaker",
+  "turns": [
+   {
+    "text": "уменьши обдув",
+    "pause_sec": 0,
+    "commands": [
+     "ac_blower_down"
+    ]
+   },
+   {
+    "text": "еще чуть слабее",
+    "pause_sec": 7,
+    "commands": [
+     "ac_blower_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_cooler_i_esche",
+  "turns": [
+   {
+    "text": "убавь жару",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_down"
+    ]
+   },
+   {
+    "text": "и еще немного",
+    "pause_sec": 9,
+    "commands": [
+     "ac_temp_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_warmer_three_turns",
+  "turns": [
+   {
+    "text": "мне прохладно",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 8,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще разок",
+    "pause_sec": 12,
+    "commands": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_cooler_esche_holodnee",
+  "turns": [
+   {
+    "text": "опусти температуру",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_down"
+    ]
+   },
+   {
+    "text": "еще холоднее",
+    "pause_sec": 11,
+    "commands": [
+     "ac_temp_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_blower_davai_esche",
+  "turns": [
+   {
+    "text": "увеличь скорость вентилятора",
+    "pause_sec": 0,
+    "commands": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "давай еще",
+    "pause_sec": 6,
+    "commands": [
+     "ac_blower_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_own_then_rear",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "commands": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 5,
+    "commands": [
+     "window_rear_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_front_then_rear",
+  "turns": [
+   {
+    "text": "открой передние окна",
+    "pause_sec": 0,
+    "commands": [
+     "window_front_open"
+    ]
+   },
+   {
+    "text": "и задние тоже",
+    "pause_sec": 6,
+    "commands": [
+     "window_rear_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_close_then_rear",
+  "turns": [
+   {
+    "text": "подними стекло",
+    "pause_sec": 0,
+    "commands": [
+     "window_close"
+    ]
+   },
+   {
+    "text": "а теперь сзади",
+    "pause_sec": 9,
+    "commands": [
+     "window_rear_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_rear_then_front",
+  "turns": [
+   {
+    "text": "закрой задние окна",
+    "pause_sec": 0,
+    "commands": [
+     "window_rear_close"
+    ]
+   },
+   {
+    "text": "и передние",
+    "pause_sec": 7,
+    "commands": [
+     "window_front_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_driver_then_passenger_close",
+  "turns": [
+   {
+    "text": "закрой водительское окно",
+    "pause_sec": 0,
+    "commands": [
+     "window_driver_close"
+    ]
+   },
+   {
+    "text": "теперь со стороны пассажира",
+    "pause_sec": 10,
+    "commands": [
+     "window_passenger_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_rear_open_then_front",
+  "turns": [
+   {
+    "text": "опусти задние стекла",
+    "pause_sec": 0,
+    "commands": [
+     "window_rear_open"
+    ]
+   },
+   {
+    "text": "и спереди тоже",
+    "pause_sec": 8,
+    "commands": [
+     "window_front_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_window_then_trunk",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "commands": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 4,
+    "commands": [
+     "window_rear_open"
+    ]
+   },
+   {
+    "text": "закрой багажник",
+    "pause_sec": 6,
+    "commands": [
+     "trunk_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_seat_then_battery",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "сколько процентов осталось на батарее",
+    "pause_sec": 5,
+    "commands": [
+     "battery_level_query"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_driver_then_sunroof",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "commands": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "открой люк",
+    "pause_sec": 6,
+    "commands": [
+     "sunroof_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_warmer_then_sport",
+  "turns": [
+   {
+    "text": "сделай потеплее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "включи режим спорт",
+    "pause_sec": 7,
+    "commands": [
+     "sport_driving_mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_trunk_then_time",
+  "turns": [
+   {
+    "text": "открой багажник",
+    "pause_sec": 0,
+    "commands": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "подскажи который час",
+    "pause_sec": 4,
+    "commands": [
+     "time_query"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_passenger_then_all_close",
+  "turns": [
+   {
+    "text": "открой пассажирское окно",
+    "pause_sec": 0,
+    "commands": [
+     "window_passenger_open"
+    ]
+   },
+   {
+    "text": "закрой все окна",
+    "pause_sec": 9,
+    "commands": [
+     "window_all_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_rear_after_40s",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "commands": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 40,
+    "commands": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_wheel_after_50s",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "и руля",
+    "pause_sec": 50,
+    "commands": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_esche_after_2min",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 120,
+    "commands": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_close_after_45s",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "commands": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "а теперь закрой",
+    "pause_sec": 45,
+    "commands": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_undo_after_90s",
+  "turns": [
+   {
+    "text": "открой багажник",
+    "pause_sec": 0,
+    "commands": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "отмени",
+    "pause_sec": 90,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "exp_undo_after_70s",
+  "turns": [
+   {
+    "text": "открой окно пассажира",
+    "pause_sec": 0,
+    "commands": [
+     "window_passenger_open"
+    ]
+   },
+   {
+    "text": "не надо",
+    "pause_sec": 70,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "neg_bare_net",
+  "turns": [
+   {
+    "text": "нет",
+    "pause_sec": 0,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "neg_bare_ne_nado_twice",
+  "turns": [
+   {
+    "text": "не надо",
+    "pause_sec": 0,
+    "commands": []
+   },
+   {
+    "text": "ой отмени",
+    "pause_sec": 5,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "neg_chatter_after_command",
+  "turns": [
+   {
+    "text": "включи подсветку салона",
+    "pause_sec": 0,
+    "commands": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "ну и пробка сегодня на выезде",
+    "pause_sec": 20,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "neg_thanks_after_command",
+  "turns": [
+   {
+    "text": "закрой люк",
+    "pause_sec": 0,
+    "commands": [
+     "sunroof_close"
+    ]
+   },
+   {
+    "text": "спасибо большое",
+    "pause_sec": 4,
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "neg_chatter_then_net",
+  "turns": [
+   {
+    "text": "слушай а мы завтра к маме едем",
+    "pause_sec": 0,
+    "commands": []
+   },
+   {
+    "text": "нет",
+    "pause_sec": 6,
+    "commands": []
+   }
+  ]
+ }
+]

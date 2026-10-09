@@ -20,15 +20,16 @@ class SlotNlu(lexicon: SlotLexicon, commands: List<CommandConfig>) {
         }
     }
 
-    fun parse(text: String): SlotParser.Result {
+    /** @param seed контекст прошлой фразы; полная команда (точный шаблон) его не использует */
+    fun parse(text: String, seed: SlotParser.State? = null): SlotParser.Result {
         exact[key(text)]?.let { id ->
             val temp = if (id == "ac_set_temp") {
                 TextNormalizer.normalize(text).firstOrNull { TextNormalizer.isNumber(it) }?.toDouble()
             } else null
             return SlotParser.Result(listOf(SlotParser.SlotCommand(id, temp, text)),
-                                     SlotParser.Status.OK, true, "exact")
+                                     SlotParser.Status.OK, true, "exact", parser.parse(text).state)
         }
-        return parser.parse(text)
+        return parser.parse(text, seed)
     }
 
     private fun key(text: String): String =

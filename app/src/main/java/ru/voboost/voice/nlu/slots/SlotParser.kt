@@ -17,16 +17,23 @@ class SlotParser(private val lex: SlotLexicon) {
     /** Распознанная команда; segment — часть фразы, к которой она относится (для handler'ов) */
     data class SlotCommand(val id: String, val temp: Double?, val segment: String)
 
+    /** Контекст разбора: последний предмет, действие, признаки и место (для следующей фразы) */
+    data class State(val objectName: String?,
+                     val verbs: List<String>,
+                     val concepts: Set<String>,
+                     val positions: Set<String>)
+
     data class Result(val commands: List<SlotCommand>,
                       val status: Status,
                       /** Хотя бы одна часть фразы содержала слова предметной области */
                       val hasDomainWords: Boolean,
-                      val trace: String)
+                      val trace: String,
+                      val state: State? = null)
 
     private class Segment(val tokens: List<String>) {
         var verbs = mutableListOf<String>()
         val concepts = mutableSetOf<String>()
-        val positions = mutableSetOf<String>()
+        var positions = mutableSetOf<String>()
         val numbers = mutableListOf<Double>()
         val implicit = mutableListOf<String>()
         var negation = false
@@ -52,7 +59,8 @@ class SlotParser(private val lex: SlotLexicon) {
         private const val NEGATION_SCOPE = 2
     }
 
-    fun parse(text: String): Result {
+    /** @param seed контекст прошлой фразы ("и руля", "а теперь закрой") */
+    fun parse(text: String, seed: State? = null): Result {
         var joined = " " + TextNormalizer.normalize(text).joinToString(" ") + " "
         for (phrase in lex.politePhrases) { // "не могли бы вы" — не отрицание
             joined = joined.replace(" $phrase ", " ")
@@ -62,9 +70,10 @@ class SlotParser(private val lex: SlotLexicon) {
 
         val commands = mutableListOf<SlotCommand>()
         val trace = mutableListOf<String>()
-        var prevObject: String? = null
-        var prevVerbs: List<String> = emptyList()
-        var prevConcepts: Set<String> = emptySet()
+        var prevObject: String? = seed?.objectName
+        var prevVerbs: List<String> = seed?.verbs ?: emptyList()
+        var prevConcepts: Set<String> = seed?.concepts ?: emptySet()
+        var prevPositions: Set<String> = seed?.positions ?: emptySet()
         var clarify = false
         var negated = false
         var unsupported = false
@@ -82,7 +91,7 @@ class SlotParser(private val lex: SlotLexicon) {
             if (seg.verbs.isEmpty() && prevVerbs.isNotEmpty() && seg.implicit.isEmpty()) {
                 seg.verbs = prevVerbs.toMutableList()
             }
-            val (outcome, obj) = resolve(seg, prevObject, prevConcepts)
+            val (outcome, obj) = resolve(seg, prevObject, prevConcepts, prevPositions)
             trace += "[$segText] v=${seg.verbs} c=${seg.concepts.sorted()} p=${seg.positions.sorted()} -> $obj:$outcome"
             when (outcome) {
                 is Outcome.Clarify -> clarify = true
@@ -95,6 +104,7 @@ class SlotParser(private val lex: SlotLexicon) {
             if (obj != null) {
                 prevObject = obj
                 prevConcepts = seg.concepts.toSet()
+                prevPositions = seg.positions.toSet()
             }
             if (seg.verbs.isNotEmpty()) prevVerbs = seg.verbs.toList()
         }
@@ -106,7 +116,8 @@ class SlotParser(private val lex: SlotLexicon) {
             unsupported -> Status.UNSUPPORTED
             else -> Status.NONE
         }
-        return Result(commands, status, trace.isNotEmpty(), trace.joinToString(" | "))
+        return Result(commands, status, trace.isNotEmpty(), trace.joinToString(" | "),
+                      State(prevObject, prevVerbs, prevConcepts, prevPositions))
     }
 
     // ---------- split / annotate
@@ -241,7 +252,8 @@ class SlotParser(private val lex: SlotLexicon) {
             (rule.position == null || rule.position in positions)
         }?.objectName
 
-    private fun resolve(seg: Segment, prevObject: String?, prevConcepts: Set<String>): Pair<Outcome, String?> {
+    private fun resolve(seg: Segment, prevObject: String?, prevConcepts: Set<String>,
+                        prevPositions: Set<String>): Pair<Outcome, String?> {
         val concepts = seg.concepts
 
         if (seg.question) {
@@ -261,17 +273,23 @@ class SlotParser(private val lex: SlotLexicon) {
             // наследуем только признаки ("подогрев"), а не сам предмет ("руль")
             val merged = matchObject(concepts + (prevConcepts intersect lex.inheritable), seg.positions)
             obj = if (merged != null && merged != prevObject && concepts.isNotEmpty()) merged else prevObject
+            // тот же предмет без своего места — место тоже наследуется ("окно пассажира ... а теперь закрой")
+            if (obj == prevObject && seg.positions.isEmpty()) seg.positions = prevPositions.toMutableSet()
         }
         if (obj == null && seg.numbers.isNotEmpty()) obj = "temperature"
         if (obj == null) {
             // "включи" — уточнить; "включи музыку" — неизвестный предмет, не умеем
             return when {
                 seg.verbs.isNotEmpty() && seg.unknown == 0 -> Outcome.Clarify
+                // обрывок без глагола ("и сзади", "и руля") без контекста — уточнить
+                seg.verbs.isEmpty() && (seg.positions.isNotEmpty() || seg.concepts.isNotEmpty()) &&
+                seg.unknown == 0 -> Outcome.Clarify
                 seg.verbs.isNotEmpty() -> Outcome.Unsupported
                 else -> Outcome.Nothing
             } to null
         }
 
+        lex.frames[obj]?.positionRedirect?.entries?.firstOrNull { it.key in seg.positions }?.let { obj = it.value }
         val frame = lex.frames[obj] ?: return Outcome.Nothing to null
         if (frame.unsupported) return Outcome.Unsupported to null // "включи ближний свет фар"
         val action = action(seg, frame)

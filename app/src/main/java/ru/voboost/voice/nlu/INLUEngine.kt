@@ -36,5 +36,10 @@ interface INLUEngine {
  * UNSUPPORTED — команда для того, чего ассистент не умеет ("включи музыку"); NONE — не понял
  */
 data class NluResult(val commands: List<CommandData>, val status: Status) {
+    companion object {
+        /** Служебная команда отмены предыдущей фразы ("ой не надо"); выполняет VehicleCommandExecutor */
+        const val UNDO_COMMAND_ID = "!undo"
+    }
+
     enum class Status { OK, AMBIGUOUS, CLARIFY, NEGATION, UNSUPPORTED, NONE }
 }

@@ -2,7 +2,10 @@ package ru.voboost.voice.executor
 
 import android.content.Context
 import android.util.Log
+import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.executor.handlers.CommandResult
+import ru.voboost.voice.nlu.NluResult
+import ru.voboost.voice.nlu.slots.SlotLexicon
 import ru.voboost.voice.services.canbus.CanBusServiceManager
 import ru.voboost.voice.executor.handlers.ICommandHandler
 import ru.voboost.voice.executor.handlers.aidl.airconditioner.AirConditionerCloseHandler
@@ -31,8 +34,13 @@ import ru.voboost.voice.executor.handlers.intent.phone.PhoneCallNumberIntentHand
  * 2. Декларативное действие "action" из config.json — [ConfigActionHandler]
  */
 class VehicleCommandExecutor(private val context: Context,
-                             private val canBusManager: CanBusServiceManager)
+                             private val canBusManager: CanBusServiceManager,
+                             private val configManager: ConfigManager)
     : IVehicleCommandExecutor {
+
+    private val undoManager = UndoManager(SlotLexicon(configManager.readResource("lexicon.json")).dialog,
+                                          configManager,
+                                          canBusManager)
 
     private val smokingModeHandler = SmokingModeHandler(canBusManager)
 
@@ -71,6 +79,16 @@ class VehicleCommandExecutor(private val context: Context,
     override val executionMethod: String = "Mixed"
 
     override fun executeByCommandId(commandData: CommandData): CommandResult {
+        if (commandData.data.id == NluResult.UNDO_COMMAND_ID) {
+            return undoManager.undo { execute(it) }
+        }
+        undoManager.beforeExecute(commandData)
+        val result = execute(commandData)
+        if (result.result) undoManager.recordExecuted(commandData)
+        return result
+    }
+
+    private fun execute(commandData: CommandData): CommandResult {
         val commandId = commandData.data.id
         val handler = handlers[commandId]
                       ?: configActionHandler.takeIf { commandData.data.action != null }

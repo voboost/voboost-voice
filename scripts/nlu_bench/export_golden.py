@@ -7,7 +7,7 @@
 import json
 from pathlib import Path
 
-from nlu import HybridEngine, Lexicon, SlotParser, load_config
+from nlu import DialogEngine, HybridEngine, Lexicon, SlotParser, load_config
 
 HERE = Path(__file__).parent
 CONFIG = HERE.parent.parent / "app" / "src" / "main" / "assets" / "config.json"
@@ -28,6 +28,20 @@ def main():
     (HERE / "golden_slots.json").write_text(json.dumps(golden, ensure_ascii=False, indent=1) + "\n",
                                             encoding="utf-8")
     print(f"golden_slots.json: {len(golden)} phrases")
+
+    # диалоги: контекст между фразами (SlotDialog)
+    dialog_engine = DialogEngine(engine)
+    dialogs = []
+    for d in json.loads((HERE / "tests_dialog.json").read_text(encoding="utf-8")):
+        dialog_engine.reset()
+        turns = []
+        for turn in d["turns"]:
+            res = dialog_engine.turn(turn["text"], turn.get("pause_sec", 0))
+            turns.append({"text": turn["text"], "pause_sec": turn.get("pause_sec", 0), "commands": res.commands})
+        dialogs.append({"name": d["name"], "turns": turns})
+    (HERE / "golden_dialog.json").write_text(json.dumps(dialogs, ensure_ascii=False, indent=1) + "\n",
+                                             encoding="utf-8")
+    print(f"golden_dialog.json: {len(dialogs)} dialogs")
 
 
 if __name__ == "__main__":

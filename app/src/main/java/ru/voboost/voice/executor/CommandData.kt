@@ -8,6 +8,8 @@ import ru.voboost.voice.config.CommandConfig
 data class CommandData(val data: CommandConfig,
                        val phrase: String,
                        val contextCmd: List<String> = emptyList(),
-                       val zone: String? = null)
+                       val zone: String? = null,
+                       // Команды одной фразы (для отмены всей фразы целиком)
+                       val batchId: Long = 0)
 
 

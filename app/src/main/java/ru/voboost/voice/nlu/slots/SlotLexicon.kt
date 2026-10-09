@@ -31,7 +31,20 @@ class SlotLexicon(json: String) {
                      val actionModifiers: Map<String, Map<String, String>>,
                      val commands: Map<String, Any>,
                      val defaultAction: String?,
-                     val unsupported: Boolean)
+                     val unsupported: Boolean,
+                     /** место меняет предмет: обдув лобового + "заднего" -> обогрев заднего стекла */
+                     val positionRedirect: Map<String, String>)
+
+    /** Контекст между фразами (секция "dialog") */
+    data class Dialog(val undoTriggers: Set<String>,
+                      val undoAllowed: Set<String>,
+                      val repeatTriggers: Set<String>,
+                      val repeatAllowed: Set<String>,
+                      val correctionWords: Set<String>,
+                      /** команда -> обратная для отмены */
+                      val inverse: Map<String, String>,
+                      /** команды, которые отменяются восстановлением снимка климата */
+                      val restoreSnapshot: Set<String>)
 
     val fillers: Set<String>
     val splitWords: Set<String>
@@ -47,6 +60,7 @@ class SlotLexicon(json: String) {
     val stopWords: Set<String>
     val negationTargets: Set<String>
     val multiwordImplicit: List<Pair<String, String>>
+    val dialog: Dialog
 
     private val exact = HashMap<String, Entry>()
     private val prefix = HashMap<String, Entry>()
@@ -108,6 +122,16 @@ class SlotLexicon(json: String) {
         frames = root.getAsJsonObject("frames").entrySet().associate { (name, value) ->
             name to parseFrame(value.asJsonObject)
         }
+        val d = root.getAsJsonObject("dialog") ?: JsonObject()
+        val undoTriggers = d.strings("undo_triggers").toSet()
+        val repeatTriggers = d.strings("repeat_triggers").toSet()
+        dialog = Dialog(undoTriggers = undoTriggers,
+                        undoAllowed = d.strings("undo_allowed").toSet() + undoTriggers,
+                        repeatTriggers = repeatTriggers,
+                        repeatAllowed = d.strings("repeat_allowed").toSet() + repeatTriggers,
+                        correctionWords = d.strings("correction_words").toSet(),
+                        inverse = d.getAsJsonObject("inverse")?.stringMap() ?: emptyMap(),
+                        restoreSnapshot = d.strings("restore_snapshot").toSet())
     }
 
     private fun add(stem: String, entry: Entry) {
@@ -147,7 +171,8 @@ class SlotLexicon(json: String) {
                      actionModifiers = modifiers,
                      commands = commands,
                      defaultAction = obj.get("default")?.asString,
-                     unsupported = obj.get("unsupported")?.asBoolean ?: false)
+                     unsupported = obj.get("unsupported")?.asBoolean ?: false,
+                     positionRedirect = obj.getAsJsonObject("position_redirect")?.stringMap() ?: emptyMap())
     }
 
     private fun JsonObject.strings(key: String): List<String> = stringsOrNull(key) ?: emptyList()

@@ -62,6 +62,37 @@ class SlotNluParityTest {
     }
 
     @Test
+    fun dialogMatchesPythonBench() {
+        val nlu = createNlu()
+        val lexicon = SlotLexicon(File(assets, "lexicon.json").readText())
+        val dialog = SlotDialog(lexicon, continuationTtlMs = 30_000, undoTtlMs = 60_000) { text, seed ->
+            nlu.parse(text, seed)
+        }
+        val dialogs = JsonParser.parseString(File("../scripts/nlu_bench/golden_dialog.json").readText())
+            .asJsonArray.map { it.asJsonObject }
+        assertTrue("dialog golden file is empty", dialogs.isNotEmpty())
+
+        val mismatches = mutableListOf<String>()
+        for (d in dialogs) {
+            dialog.reset()
+            var nowMs = 0L
+            for (turnJson in d.getAsJsonArray("turns").map { it.asJsonObject }) {
+                val text = turnJson.get("text").asString
+                nowMs += (turnJson.get("pause_sec").asDouble * 1000).toLong()
+                val expected = turnJson.getAsJsonArray("commands").map { it.asString }
+                val turn = dialog.turn(text, nowMs)
+                val got = (if (turn.undo) listOf("!undo") else emptyList()) +
+                          (if (turn.status == SlotParser.Status.CLARIFY) listOf("?") else turn.commands.map { it.id })
+                if (got != expected) {
+                    mismatches += "${d.get("name").asString} '$text': python=$expected kotlin=$got | ${turn.trace}"
+                }
+            }
+        }
+        mismatches.take(30).forEach { println(it) }
+        assertEquals("Kotlin != Python on ${mismatches.size} dialog turns", 0, mismatches.size)
+    }
+
+    @Test
     fun multiCommandSegments() {
         val result = createNlu().parse("включи кондиционер и поставь двадцать два с половиной градуса")
         assertEquals(listOf("ac_open", "ac_set_temp"), result.commands.map { it.id })

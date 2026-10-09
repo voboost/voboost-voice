@@ -1,9 +1,12 @@
 package ru.voboost.voice.nlu
 
+import android.os.SystemClock
 import android.util.Log
 import ru.voboost.voice.config.CommandConfig
+import ru.voboost.voice.config.CommandPhrases
 import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.executor.CommandData
+import ru.voboost.voice.nlu.slots.SlotDialog
 import ru.voboost.voice.nlu.slots.SlotLexicon
 import ru.voboost.voice.nlu.slots.SlotNlu
 import ru.voboost.voice.nlu.slots.SlotParser
@@ -27,9 +30,22 @@ class NLUSlotEngine(configManager: ConfigManager) : BaseNluEngine(configManager)
     }
 
     private val commands: List<CommandConfig> = configManager.getConfig().commands
-    private val slotNlu = SlotNlu(SlotLexicon(configManager.readResource(LEXICON)), commands)
+    private val lexicon = SlotLexicon(configManager.readResource(LEXICON))
+    private val slotNlu = SlotNlu(lexicon, commands)
     private var encoder: OnnxSentenceEncoder? = null
     private val matcher: SlotPatternMatcher? = createMatcher()
+    private val dialog = configManager.getConfig().nlu.let { nlu ->
+        SlotDialog(lexicon, nlu.continuationTtlSec * 1000L, nlu.undoTtlSec * 1000L, ::parseWithFallback)
+    }
+
+    /** Служебная команда отмены — выполняет VehicleCommandExecutor */
+    private val undoCommand: CommandConfig = configManager.getConfig().phrases.let { phrases ->
+        CommandConfig(id = NluResult.UNDO_COMMAND_ID,
+                      enabled = true,
+                      patterns = emptyList(),
+                      confirmation = null,
+                      phrases = CommandPhrases(success = phrases.undo, failure = phrases.undoNothing))
+    }
 
     private fun createMatcher(): SlotPatternMatcher? = try {
         val encoder = OnnxSentenceEncoder(configManager.openAsset(ENCODER_MODEL).use { it.readBytes() },
@@ -48,25 +64,17 @@ class NLUSlotEngine(configManager: ConfigManager) : BaseNluEngine(configManager)
         parseCommands(text, contextCmd).commands.firstOrNull()
 
     override fun parseCommands(text: String, contextCmd: List<String>): NluResult {
-        val result = slotNlu.parse(text)
-        Log.d(TAG, "'$text' -> ${result.status} ${result.commands.map { it.id }} | ${result.trace}")
+        val turn = dialog.turn(text, SystemClock.elapsedRealtime())
+        Log.d(TAG, "'$text' -> ${turn.status} undo=${turn.undo} ${turn.commands.map { it.id }} | ${turn.trace}")
 
-        if (result.status == SlotParser.Status.OK) {
-            return NluResult(result.commands.mapNotNull { toCommandData(it, text) }, NluResult.Status.OK)
-        }
-        // Нейросеть — только если правила нашли слова предметной области, но не собрали команду
-        val fallbackAllowed = result.hasDomainWords &&
-                              result.status in setOf(SlotParser.Status.CLARIFY, SlotParser.Status.NONE)
-        if (fallbackAllowed && matcher != null) {
-            val normalized = TextNormalizer.normalize(text).joinToString(" ")
-            matcher.match(normalized)?.let { id ->
-                Log.i(TAG, "Embedding fallback: '$text' -> $id")
-                configManager.getCommandById(id)?.let {
-                    return NluResult(listOf(CommandData(data = it, phrase = text)), NluResult.Status.OK)
-                }
-            }
-        }
-        val status = when (result.status) {
+        // Все команды одной фразы — одна "партия" для отмены
+        val batchId = SystemClock.elapsedRealtime()
+        val commandData = mutableListOf<CommandData>()
+        if (turn.undo) commandData += CommandData(data = undoCommand, phrase = text, batchId = batchId)
+        turn.commands.mapNotNullTo(commandData) { toCommandData(it, text, batchId) }
+
+        if (commandData.isNotEmpty()) return NluResult(commandData, NluResult.Status.OK)
+        val status = when (turn.status) {
             SlotParser.Status.CLARIFY -> NluResult.Status.CLARIFY
             SlotParser.Status.NEGATION -> NluResult.Status.NEGATION
             SlotParser.Status.UNSUPPORTED -> NluResult.Status.UNSUPPORTED
@@ -75,14 +83,27 @@ class NLUSlotEngine(configManager: ConfigManager) : BaseNluEngine(configManager)
         return NluResult(emptyList(), status)
     }
 
+    /** Слоты с контекстом; нейросеть — только если правила нашли слова предметной области, но не собрали команду */
+    private fun parseWithFallback(text: String, seed: SlotParser.State?): SlotParser.Result {
+        val result = slotNlu.parse(text, seed)
+        val fallbackAllowed = result.hasDomainWords &&
+                              result.status in setOf(SlotParser.Status.CLARIFY, SlotParser.Status.NONE)
+        if (!fallbackAllowed || matcher == null) return result
+        val normalized = TextNormalizer.normalize(text).joinToString(" ")
+        val id = matcher.match(normalized) ?: return result
+        Log.i(TAG, "Embedding fallback: '$text' -> $id")
+        return SlotParser.Result(listOf(SlotParser.SlotCommand(id, null, text)), SlotParser.Status.OK,
+                                 true, "embedding $id", result.state)
+    }
+
     /** Часть фразы с командой передаётся handler'у: "включи кондиционер и поставь 22" -> "поставь 22" */
-    private fun toCommandData(command: SlotParser.SlotCommand, fullText: String): CommandData? {
+    private fun toCommandData(command: SlotParser.SlotCommand, fullText: String, batchId: Long): CommandData? {
         val config = configManager.getCommandById(command.id) ?: run {
             Log.w(TAG, "Command not in config: ${command.id}")
             return null
         }
         if (!config.enabled) return null
-        return CommandData(data = config, phrase = command.segment.ifEmpty { fullText })
+        return CommandData(data = config, phrase = command.segment.ifEmpty { fullText }, batchId = batchId)
     }
 
     override fun release() {

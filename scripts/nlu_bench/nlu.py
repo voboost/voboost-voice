@@ -29,11 +29,21 @@ UNSUPPORTED = "!unsupported"
 
 
 @dataclass
+class ParseState:
+    """Контекст разбора: последний предмет, действие, признаки и место"""
+    object: Optional[str]
+    verbs: List[str]
+    concepts: Set[str]
+    positions: Set[str]
+
+
+@dataclass
 class Result:
     commands: List[str]
     params: Dict[str, float] = field(default_factory=dict)
     trace: str = ""
     status: str = "ok"  # ok | clarify | none | neg | unsupported
+    state: Optional[ParseState] = None
 
 
 # ============================================================ Normalizer
@@ -193,7 +203,7 @@ class SlotParser:
 
     # ---------- public
 
-    def parse(self, text: str) -> Result:
+    def parse(self, text: str, seed: Optional["ParseState"] = None) -> Result:
         joined = " " + " ".join(self.norm.normalize(text)) + " "
         for phrase in self.lex.polite_phrases:  # "не могли бы вы" — не отрицание
             joined = joined.replace(" " + phrase + " ", " ")
@@ -202,7 +212,10 @@ class SlotParser:
         commands: List[str] = []
         params: Dict[str, float] = {}
         trace = []
-        prev_object, prev_verbs, prev_concepts = None, [], set()
+        prev_object, prev_verbs, prev_concepts, prev_positions = None, [], set(), set()
+        if seed is not None:  # контекст прошлой фразы ("и руля", "а теперь закрой")
+            prev_object, prev_verbs = seed.object, list(seed.verbs)
+            prev_concepts, prev_positions = set(seed.concepts), set(seed.positions)
         clarify = False
         negated = False
         unsupported = False
@@ -218,7 +231,7 @@ class SlotParser:
             # наследование из предыдущей части ("открой окно водителя и пассажира")
             if not seg.verbs and prev_verbs and not seg.implicit:
                 seg.verbs = list(prev_verbs)
-            cmd, obj, p = self._resolve(seg, prev_object, prev_concepts)
+            cmd, obj, p = self._resolve(seg, prev_object, prev_concepts, prev_positions)
             trace.append(f"[{' '.join(seg_tokens)}] v={seg.verbs} c={sorted(seg.concepts)} "
                          f"p={sorted(seg.positions)} n={seg.numbers} -> {obj}:{cmd}")
             if cmd == CLARIFY:
@@ -230,7 +243,7 @@ class SlotParser:
                     commands.append(cmd)
                 params.update(p)
             if obj:
-                prev_object, prev_concepts = obj, seg.concepts
+                prev_object, prev_concepts, prev_positions = obj, seg.concepts, seg.positions
             if seg.verbs:
                 prev_verbs = seg.verbs
 
@@ -244,7 +257,9 @@ class SlotParser:
                 status = "unsupported"
             else:
                 status = "none"
-        return Result(commands, params, " | ".join(trace), status)
+        result = Result(commands, params, " | ".join(trace), status)
+        result.state = ParseState(prev_object, list(prev_verbs), set(prev_concepts), set(prev_positions))
+        return result
 
     # ---------- split / annotate
 
@@ -368,7 +383,8 @@ class SlotParser:
             return rule["object"]
         return None
 
-    def _resolve(self, seg: Segment, prev_object, prev_concepts) -> Tuple[Optional[str], Optional[str], Dict]:
+    def _resolve(self, seg: Segment, prev_object, prev_concepts, prev_positions=frozenset()) \
+            -> Tuple[Optional[str], Optional[str], Dict]:
         params: Dict[str, float] = {}
         concepts = seg.concepts
 
@@ -391,14 +407,25 @@ class SlotParser:
             # наследуем только признаки ("подогрев"), а не сам предмет ("руль")
             merged = self._match_object(concepts | (prev_concepts & self.lex.inheritable), seg.positions)
             obj = merged if merged and merged != prev_object and concepts else prev_object
+            # тот же предмет без своего места — место тоже наследуется ("окно пассажира ... а теперь закрой")
+            if obj == prev_object and not seg.positions:
+                seg.positions = set(prev_positions)
         if obj is None and seg.numbers:
             obj = "temperature"
         if obj is None:
             # "включи" — уточнить; "включи музыку" — неизвестный предмет, не умеем
             if seg.verbs and seg.unknown == 0:
                 return CLARIFY, None, params
+            # обрывок без глагола ("и сзади", "и руля") без контекста — уточнить
+            if not seg.verbs and (seg.positions or seg.concepts) and seg.unknown == 0:
+                return CLARIFY, None, params
             return (UNSUPPORTED if seg.verbs else None), None, params
 
+        redirect = self.lex.frames[obj].get("position_redirect", {})
+        for pos, target in redirect.items():
+            if pos in seg.positions:
+                obj = target
+                break
         frame = self.lex.frames[obj]
         if frame.get("unsupported"):
             return UNSUPPORTED, None, params  # "включи ближний свет фар"
@@ -594,7 +621,7 @@ class HybridEngine:
         tokens = self.parser.norm.normalize(text)
         return " ".join(t for t in tokens if t not in self.parser.lex.fillers)
 
-    def parse(self, text: str) -> Result:
+    def parse(self, text: str, seed: Optional[ParseState] = None) -> Result:
         key = self._key(text)
         if key in self.exact:
             cid = self.exact[key]
@@ -602,8 +629,10 @@ class HybridEngine:
             if cid == "ac_set_temp":
                 nums = [t for t in self.parser.norm.normalize(text) if re.fullmatch(r"\d+(\.\d+)?", t)]
                 params = {"temp": float(nums[0])} if nums else {}
-            return Result([cid], params, "exact")
-        res = self.parser.parse(text)
+            res = Result([cid], params, "exact")
+            res.state = self.parser.parse(text).state  # контекст для следующей фразы
+            return res
+        res = self.parser.parse(text, seed)
         if res.commands and res.commands != [CLARIFY]:
             return res
         # Эмбеддинги — только если правила нашли слова предметной области, но не собрали команду
@@ -646,3 +675,82 @@ class OnnxEmbeddingMatcher(EmbeddingMatcher):
                     "token_type_ids": np.array([enc.type_ids], dtype=np.int64)}
             out.append(self.session.run(None, feed)[0][0])
         return np.array(out)
+
+
+# ============================================================ Dialog
+
+UNDO = "!undo"
+
+
+@dataclass
+class DialogMemory:
+    commands: List[str]
+    state: Optional[ParseState]
+    time: float
+
+
+class DialogEngine:
+    """
+    Контекст между фразами (каждая фраза — после кнопки или слова активации).
+      отмена:      "ой не надо", "отмени", "верни как было"   -> [UNDO]
+      исправление: "нет пассажирское"                       -> [UNDO, window_passenger_open]
+      повтор:      "еще", "повтори"                         -> последние команды
+      продолжение: "и руля", "а теперь закрой", "и сзади"   -> недостающее берётся из памяти
+    Полная команда память не использует.
+    """
+
+    def __init__(self, engine: HybridEngine, continuation_ttl: float = 30, undo_ttl: float = 60):
+        self.engine = engine
+        self.lex = engine.parser.lex
+        dialog = self.lex.data.get("dialog", {})
+        self.undo_triggers = set(dialog.get("undo_triggers", []))
+        self.undo_allowed = set(dialog.get("undo_allowed", [])) | self.undo_triggers
+        self.repeat_triggers = set(dialog.get("repeat_triggers", []))
+        self.repeat_allowed = set(dialog.get("repeat_allowed", [])) | self.repeat_triggers
+        self.correction_words = set(dialog.get("correction_words", []))
+        self.continuation_ttl = continuation_ttl
+        self.undo_ttl = undo_ttl
+        self.memory: Optional[DialogMemory] = None
+        self.now = 0.0
+
+    def reset(self):
+        self.memory = None
+        self.now = 0.0
+
+    def turn(self, text: str, pause_sec: float = 0) -> Result:
+        self.now += pause_sec
+        mem = self.memory
+        age = self.now - mem.time if mem else 1e9
+        can_undo = mem is not None and age <= self.undo_ttl
+        can_continue = mem is not None and age <= self.continuation_ttl
+        tokens = self.engine.parser.norm.normalize(text)
+        words = [t for t in tokens if t not in self.lex.fillers or t in self.undo_allowed or t in self.repeat_allowed]
+
+        # отмена: фраза только из слов отмены
+        if words and set(words) <= self.undo_allowed and set(words) & self.undo_triggers:
+            if can_undo:
+                self.memory = None
+                return Result([UNDO], trace="undo")
+            return Result([], trace="undo: nothing to undo", status="none")
+
+        # повтор: "еще", "еще раз", "повтори"
+        if words and set(words) <= self.repeat_allowed and set(words) & self.repeat_triggers:
+            if can_continue:
+                mem.time = self.now
+                return Result(list(mem.commands), trace="repeat", state=mem.state)
+            return Result([CLARIFY], trace="repeat: no context", status="clarify")
+
+        # исправление: "нет пассажирское"
+        if len(words) > 1 and words[0] in self.correction_words and can_undo:
+            res = self.engine.parse(" ".join(tokens[tokens.index(words[0]) + 1:]), mem.state)
+            if res.commands and res.commands != [CLARIFY] and res.commands != mem.commands:
+                self._remember(res)
+                return Result([UNDO] + res.commands, res.params, "correction | " + res.trace, res.status, res.state)
+
+        res = self.engine.parse(text, mem.state if can_continue else None)
+        if res.commands and res.commands != [CLARIFY]:
+            self._remember(res)
+        return res
+
+    def _remember(self, res: Result):
+        self.memory = DialogMemory(list(res.commands), res.state, self.now)

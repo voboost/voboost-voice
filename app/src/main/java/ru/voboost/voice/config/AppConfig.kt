@@ -79,6 +79,9 @@ data class NLUConfig(
     // Порог близости для нейросети (если слоты не собрали команду), подобран на scripts/nlu_bench
     @SerializedName("embedding_threshold") val embeddingThreshold: Float = 0.85f,
     @SerializedName("embedding_margin") val embeddingMargin: Float = 0.03f,
+    // Контекст между фразами: продолжение ("и руля") и отмена ("ой не надо")
+    @SerializedName("continuation_ttl_sec") val continuationTtlSec: Int = 30,
+    @SerializedName("undo_ttl_sec") val undoTtlSec: Int = 60,
     @SerializedName("antonyms") val antonyms: List<AntonymPair> = emptyList(),
     @SerializedName("penalty_for_antonyms") val penaltyForAntonyms: Float = 0.5f
 )
@@ -115,6 +118,8 @@ data class DefaultPhrases(@SerializedName("success") val success: String = "Вы
                           @SerializedName("no_patterns") val noPatterns: List<String> = listOf("нет", "отмена"),
                           @SerializedName("clarify") val clarify: String = "Уточните, что сделать?",
                           @SerializedName("unsupported") val unsupported: String = "Этого я пока не умею",
+                          @SerializedName("undo") val undo: String = "Отменяю",
+                          @SerializedName("undo_nothing") val undoNothing: String = "Нечего отменять",
                           @SerializedName("listening") val listening: String = "Слушаю",
                           @SerializedName("cancel") val cancel: String = "Отмена")
 
