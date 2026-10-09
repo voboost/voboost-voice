@@ -41,17 +41,17 @@ abstract class BaseNluEngine(protected val configManager: ConfigManager) : INLUE
 
     override fun isConfirmationNo(text: String, commandConfig: CommandConfig): Boolean {
         val noPatterns = configManager.getNoPatterns()
-        return ((commandConfig.confirmation.noPatterns ?: emptyList()) + noPatterns).any {
+        return ((commandConfig.confirmation?.noPatterns ?: emptyList()) + noPatterns).any {
             text.lowercase().trim() == it.lowercase().trim()
         }
     }
 
     override fun requiresConfirmation(commandConfig: CommandConfig): Boolean =
-        commandConfig.confirmation.required
+        commandConfig.confirmation?.required ?: false
 
     override fun getConfirmationQuestion(commandConfig: CommandConfig?): String =
         commandConfig?.confirmation?.question ?: "Подтверждаете?"
 
     override fun getConfirmationTimeout(commandConfig: CommandConfig): Int =
-        commandConfig.confirmation.timeoutSec ?: 5
+        commandConfig.confirmation?.timeoutSec ?: 5
 }

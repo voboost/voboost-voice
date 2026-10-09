@@ -9,8 +9,12 @@ data class CommandConfig(@SerializedName("id") val id: String,
                          @SerializedName("enabled") val enabled: Boolean,
                          @SerializedName("patterns") val patterns: List<String>,
                          @SerializedName("show_notification") val showNotification: Boolean = false,
-                         @SerializedName("confirmation") val confirmation: ConfirmationCommandConfig,
-                         @SerializedName("phrases") val phrases: CommandPhrases?) {
+                         // Gson не вызывает конструктор — при отсутствии в JSON поле будет null
+                         @SerializedName("confirmation") val confirmation: ConfirmationCommandConfig?,
+                         @SerializedName("phrases") val phrases: CommandPhrases?,
+                         // Декларативное действие. Если задано — выполняется ConfigActionHandler,
+                         // Kotlin-handler для команды не нужен
+                         @SerializedName("action") val action: ActionConfig? = null) {
     companion object {
         val Empty: CommandConfig = CommandConfig("",
                                                  false,
@@ -45,7 +49,9 @@ data class CommandPhrases(@SerializedName("success") val success: String,
                           @SerializedName("failure") val failure: String,
                           @SerializedName("confirmed") val confirmed: String? = null,
                           @SerializedName("cancelled") val cancelled: String? = null,
-                          @SerializedName("ambiguous") val ambiguous: String? = null) {
+                          @SerializedName("ambiguous") val ambiguous: String? = null,
+                          // Команда запрещена с места говорящего (allowed_zones)
+                          @SerializedName("zone_denied") val zoneDenied: String? = null) {
     companion object {
         val Empty: CommandPhrases = CommandPhrases("",
                                                    "",

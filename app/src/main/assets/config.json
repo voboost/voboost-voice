@@ -41,15 +41,42 @@
   "nlu": {
     "engine": "onnx",
     "antonyms": [
-      {"word": "открой", "opposite": "закрой"},
-      {"word": "закрой", "opposite": "открой"},
-      {"word": "подними", "opposite": "опусти"},
-      {"word": "опусти", "opposite": "подними"},
-      {"word": "включи", "opposite": "выключи"},
-      {"word": "выключи", "opposite": "включи"},
-      {"word": "отключи", "opposite": "включи"},
-      {"word": "повысь", "opposite": "понизь"},
-      {"word": "понизь", "opposite": "повысь"}
+      {
+        "word": "открой",
+        "opposite": "закрой"
+      },
+      {
+        "word": "закрой",
+        "opposite": "открой"
+      },
+      {
+        "word": "подними",
+        "opposite": "опусти"
+      },
+      {
+        "word": "опусти",
+        "opposite": "подними"
+      },
+      {
+        "word": "включи",
+        "opposite": "выключи"
+      },
+      {
+        "word": "выключи",
+        "opposite": "включи"
+      },
+      {
+        "word": "отключи",
+        "opposite": "включи"
+      },
+      {
+        "word": "повысь",
+        "opposite": "понизь"
+      },
+      {
+        "word": "понизь",
+        "opposite": "повысь"
+      }
     ],
     "penalty_for_antonyms": 0.5
   },
@@ -64,8 +91,29 @@
       "not_understood": "Я вас не понял",
       "not_understood_retry": "Не понял, повторите",
       "confirm_question": "Подтверждаете?",
-      "yes_patterns": ["да", "ага", "угу", "подтверждаю", "ок", "открывай", "давай", "конечно", "yes", "yeah"],
-      "no_patterns": ["нет", "не надо", "отмена", "отмени", "не", "отбой", "стоп", "no", "nah"],
+      "yes_patterns": [
+        "да",
+        "ага",
+        "угу",
+        "подтверждаю",
+        "ок",
+        "открывай",
+        "давай",
+        "конечно",
+        "yes",
+        "yeah"
+      ],
+      "no_patterns": [
+        "нет",
+        "не надо",
+        "отмена",
+        "отмени",
+        "не",
+        "отбой",
+        "стоп",
+        "no",
+        "nah"
+      ],
       "listening": "Слушаю",
       "cancel": "Отмена"
     }
@@ -76,7 +124,7 @@
       "enabled": true,
       "show_notification": false,
       "patterns": [
-		"зарядка",
+        "зарядка",
         "открой лючок зарядки",
         "открой порт зарядки",
         "открой разъем для зарядки",
@@ -91,8 +139,8 @@
         "покажи где зарядка",
         "где порт зарядки",
         "открой порт для подключения",
-		"хочу зарядится",
-		"нужно зарядится"
+        "хочу зарядится",
+        "нужно зарядится"
       ],
       "confirmation": {
         "required": false,
@@ -116,7 +164,16 @@
         "failure": "Не получилось открыть зарядку",
         "confirmed": "Открываю",
         "cancelled": "Отменено",
-        "ambiguous": "Открыть зарядку"
+        "ambiguous": "Открыть зарядку",
+        "zone_denied": "Это может сделать только водитель"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "IVI_CHRG_PORT_CAP",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
       }
     },
     {
@@ -124,14 +181,14 @@
       "enabled": true,
       "show_notification": false,
       "patterns": [
-	    "бензобак",
+        "бензобак",
         "открой бензобак",
         "открой крышку бензобака",
         "открой лючок бензобака",
         "открой горловину бака",
         "дай доступ к топливу",
         "хочу заправиться",
-		"нужно заправится",
+        "нужно заправится",
         "открой бак",
         "разблокируй крышку бака",
         "открой отсек для бензина",
@@ -147,7 +204,16 @@
       "phrases": {
         "success": "Открываю бак",
         "failure": "Не получилось открыть бак",
-        "ambiguous": "Открыть бак"
+        "ambiguous": "Открыть бак",
+        "zone_denied": "Это может сделать только водитель"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "IVI_FUEL_PORT_CAP",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
       }
     },
     {
@@ -168,7 +234,7 @@
         "режим для посещения мойки",
         "включи мойку",
         "переведи в режим мойки",
-		"на мойке",
+        "на мойке",
         "активируй мойку",
         "режим бесконтактной мойки",
         "быстро мойка"
@@ -180,6 +246,11 @@
         "success": "Включаю мойку",
         "failure": "Не получилось включить режим мойки",
         "ambiguous": "Режим мойки"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "CAR_CLEANING_MODE_SWITCH",
+        "value": 1
       }
     },
     {
@@ -212,6 +283,14 @@
         "success": "Включаю отдых",
         "failure": "Не получилось включить режим отдыха",
         "ambiguous": "Режим отдых"
+      },
+      "action": {
+        "type": "intent",
+        "intent_action": "com.qinggan.app.REST_MODE",
+        "component": "activity",
+        "extras": {
+          "key_rest_src": "src_voice"
+        }
       }
     },
     {
@@ -231,11 +310,9 @@
         "активируй детский режим",
         "активируй детский профиль",
         "режим для перевозки детей",
-        "заблокируй окна для ребенка",
         "безопасность для детей",
         "режим для малыша",
         "подготовь для перевозки детей",
-        "включи защиту от детей",
         "режим ребенок в машине",
         "ребенок в машине",
         "дети в машине"
@@ -247,6 +324,15 @@
         "success": "Включаю детский режим",
         "failure": "Не получилось включить детский режим",
         "ambiguous": "Режим ребенок"
+      },
+      "action": {
+        "type": "intent",
+        "intent_action": "com.qinggan.app.vehiclesetting.SELECT_MODE",
+        "package": "com.qinggan.app.vehiclesetting",
+        "component": "service",
+        "extras": {
+          "MODE_NAME": "呵护宝宝"
+        }
       }
     },
     {
@@ -279,6 +365,15 @@
         "success": "Включаю романтику",
         "failure": "Не получилось включить романтический режим",
         "ambiguous": "Режим романтика"
+      },
+      "action": {
+        "type": "intent",
+        "intent_action": "com.qinggan.app.vehiclesetting.SELECT_MODE",
+        "package": "com.qinggan.app.vehiclesetting",
+        "component": "service",
+        "extras": {
+          "MODE_NAME": "party"
+        }
       }
     },
     {
@@ -413,7 +508,6 @@
         "убавь жару",
         "уменьши нагрев",
         "мне слишком тепло",
-        "включи обдув посильнее",
         "стало жарко",
         "сделай холоднее",
         "понизь градус",
@@ -493,28 +587,43 @@
         "открой окно",
         "открыть окно",
         "опусти стекло",
-        "открой водительское окно",
         "раскрой боковое стекло",
         "опусти окно вниз",
-        "открой окно со стороны водителя",
-        "приоткрой окно",
         "открой одно окно",
-        "сделай окно открытым",
         "открой стекло",
-        "приподними окно",
-		"душно",
         "хочу проветрить",
-        "сделай окно открытым",
         "давай свежего воздуха",
-        "дай свежего воздуха"
+        "дай свежего воздуха",
+        "открой мое окно",
+        "опусти мое окно",
+        "сделай окно открытым"
       ],
       "confirmation": {
         "required": false
       },
       "phrases": {
-        "success": "Открываю",
+        "success": "Открываю окно",
         "failure": "Не получилось открыть",
         "ambiguous": "Открыть окно"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "value": 3,
+        "state": "DRIVER_WINDOW_CONTROL",
+        "zones": {
+          "front_left": {
+            "state": "DRIVER_WINDOW_CONTROL"
+          },
+          "front_right": {
+            "state": "PAS_WIDOW_CONTROL"
+          },
+          "second_left": {
+            "state": "LEFT_BACK_WINDOW_CONTROL"
+          },
+          "second_right": {
+            "state": "RIGHT_BACK_WINDOW_CONTROL"
+          }
+        }
       }
     },
     {
@@ -525,26 +634,46 @@
         "закрой окно",
         "закрыть окно",
         "подними стекло",
-        "закрой водительское окно",
         "закрой боковое стекло",
         "подними окно вверх",
-        "закрой окно со стороны водителя",
         "закрой одно окно",
         "сделай окно закрытым",
         "прикрой окно",
         "закрой стекло",
         "подними окно",
-		"дует в окно",
-        "дует их окно",
-        "холодно из окна"
+        "дует в окно",
+        "холодно из окна",
+        "дует из окна",
+        "приподними окно",
+        "закрой мое окно",
+        "подними мое окно"
       ],
       "confirmation": {
         "required": false
       },
       "phrases": {
-        "success": "Закрываю",
+        "success": "Закрываю окно",
         "failure": "Не получилось закрыть",
         "ambiguous": "Закрыть окно"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "value": 1,
+        "state": "DRIVER_WINDOW_CONTROL",
+        "zones": {
+          "front_left": {
+            "state": "DRIVER_WINDOW_CONTROL"
+          },
+          "front_right": {
+            "state": "PAS_WIDOW_CONTROL"
+          },
+          "second_left": {
+            "state": "LEFT_BACK_WINDOW_CONTROL"
+          },
+          "second_right": {
+            "state": "RIGHT_BACK_WINDOW_CONTROL"
+          }
+        }
       }
     },
     {
@@ -560,14 +689,10 @@
         "открой окна по кругу",
         "опусти все окна вниз",
         "сделай все окна открытыми",
-        "проветри весь салон",
         "открой все четыре окна",
         "распахни все стекла",
-        "открой все двери окна",
-		"проветри",
-		"сделай сквозняк",
-		"устрой сквозняк",
-        "давай проветрим машину"
+        "сделай сквозняк",
+        "устрой сквозняк"
       ],
       "confirmation": {
         "required": false
@@ -576,6 +701,27 @@
         "success": "Открываю",
         "failure": "Не получилось открыть",
         "ambiguous": "Открыть все окна"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_WINDOW_CONTROL",
+        "value": 3,
+        "zones": {
+          "second_left": {
+            "type": "bundle",
+            "vehicle": {
+              "ALL_REAR_WINDOW_CONTROL": 3,
+              "PAS_WIDOW_CONTROL": 3
+            }
+          },
+          "second_right": {
+            "type": "bundle",
+            "vehicle": {
+              "ALL_REAR_WINDOW_CONTROL": 3,
+              "PAS_WIDOW_CONTROL": 3
+            }
+          }
+        }
       }
     },
     {
@@ -595,7 +741,7 @@
         "прикрой все стекла",
         "закрой полностью все окна",
         "подними все окна",
-		"убери сквозняк",
+        "убери сквозняк",
         "хочу тишины в салоне"
       ],
       "confirmation": {
@@ -605,6 +751,27 @@
         "success": "Закрываю",
         "failure": "Не получилось закрыть",
         "ambiguous": "Закрыть все окна"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_WINDOW_CONTROL",
+        "value": 1,
+        "zones": {
+          "second_left": {
+            "type": "bundle",
+            "vehicle": {
+              "ALL_REAR_WINDOW_CONTROL": 1,
+              "PAS_WIDOW_CONTROL": 1
+            }
+          },
+          "second_right": {
+            "type": "bundle",
+            "vehicle": {
+              "ALL_REAR_WINDOW_CONTROL": 1,
+              "PAS_WIDOW_CONTROL": 1
+            }
+          }
+        }
       }
     },
     {
@@ -657,7 +824,7 @@
         "запусти комфорт-драйв",
         "активируй комфорт-драйв",
         "переключи на удобную езду",
-		"хорошая дорога",
+        "хорошая дорога",
         "комфортная дорога",
         "комфортная езда",
         "режим для комфорта",
@@ -689,9 +856,9 @@
         "поставь на спорт",
         "запусти спорт-драйв",
         "переключи на динамичную езду",
-		"погоняем",
-		"давай порвем",
-		"отвяжи коней",
+        "погоняем",
+        "давай порвем",
+        "отвяжи коней",
         "спортивный режим",
         "режим драйва",
         "активируй спорт-драйв",
@@ -724,7 +891,7 @@
         "поставь на оффроуд",
         "запусти режим для грязи",
         "переключи на внедорожье",
-		"плохая дорога",
+        "плохая дорога",
         "внедорожный режим",
         "режим для грунтовки",
         "переключи на грязь"
@@ -786,10 +953,10 @@
         "поставь на зимнюю дорогу",
         "запусти снежный режим",
         "переключи на скользкую дорогу",
-		"скользко",
-		"скользкая дорога",
-		"снежная дорога",
-		"гололед",
+        "скользко",
+        "скользкая дорога",
+        "снежная дорога",
+        "гололед",
         "зимний режим",
         "режим для гололеда",
         "активируй зимнюю дорогу",
@@ -911,6 +1078,1210 @@
         "success": "Режим сохранения",
         "failure": "Не выполнено",
         "ambiguous": "Режим сохранения"
+      }
+    },
+    {
+      "id": "window_vent",
+      "enabled": true,
+      "patterns": [
+        "приоткрой окно",
+        "приоткрой стекло",
+        "открой окно немного",
+        "открой окно чуть-чуть",
+        "окно на проветривание",
+        "сделай щель в окне",
+        "оставь щелку в окне",
+        "приспусти окно"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 6,
+        "state": "DRIVER_WINDOW_CONTROL",
+        "zones": {
+          "front_left": {
+            "state": "DRIVER_WINDOW_CONTROL"
+          },
+          "front_right": {
+            "state": "PAS_WIDOW_CONTROL"
+          },
+          "second_left": {
+            "state": "LEFT_BACK_WINDOW_CONTROL"
+          },
+          "second_right": {
+            "state": "RIGHT_BACK_WINDOW_CONTROL"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Приоткрываю окно",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_all_vent",
+      "enabled": true,
+      "patterns": [
+        "приоткрой все окна",
+        "проветри салон",
+        "проветри",
+        "проветри весь салон",
+        "давай проветрим машину",
+        "все окна на проветривание"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_WINDOW_CONTROL",
+        "value": 6,
+        "zones": {
+          "second_left": {
+            "type": "bundle",
+            "vehicle": {
+              "ALL_REAR_WINDOW_CONTROL": 6,
+              "PAS_WIDOW_CONTROL": 6
+            }
+          },
+          "second_right": {
+            "type": "bundle",
+            "vehicle": {
+              "ALL_REAR_WINDOW_CONTROL": 6,
+              "PAS_WIDOW_CONTROL": 6
+            }
+          }
+        }
+      },
+      "phrases": {
+        "success": "Приоткрываю окна",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_driver_open",
+      "enabled": true,
+      "patterns": [
+        "открой окно водителя",
+        "открой водительское окно",
+        "открой окно со стороны водителя"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "DRIVER_WINDOW_CONTROL",
+        "value": 3,
+        "allowed_zones": [
+          "front_left",
+          "front_right"
+        ]
+      },
+      "phrases": {
+        "success": "Открываю окно водителя",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Окно водителя можно открыть только с передних мест"
+      }
+    },
+    {
+      "id": "window_driver_close",
+      "enabled": true,
+      "patterns": [
+        "закрой окно водителя",
+        "закрой водительское окно",
+        "закрой окно со стороны водителя"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "DRIVER_WINDOW_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Закрываю окно водителя",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_passenger_open",
+      "enabled": true,
+      "patterns": [
+        "открой окно пассажира",
+        "открой пассажирское окно",
+        "открой переднее правое окно",
+        "опусти стекло пассажира"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "PAS_WIDOW_CONTROL",
+        "value": 3
+      },
+      "phrases": {
+        "success": "Открываю окно пассажира",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_passenger_close",
+      "enabled": true,
+      "patterns": [
+        "закрой окно пассажира",
+        "закрой пассажирское окно",
+        "закрой переднее правое окно",
+        "подними стекло пассажира"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "PAS_WIDOW_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Закрываю окно пассажира",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_front_open",
+      "enabled": true,
+      "patterns": [
+        "открой передние окна",
+        "опусти передние стекла",
+        "открой окна спереди"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_FRONT_WINDOW_CONTROL",
+        "value": 3
+      },
+      "phrases": {
+        "success": "Открываю передние окна",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_front_close",
+      "enabled": true,
+      "patterns": [
+        "закрой передние окна",
+        "подними передние стекла",
+        "закрой окна спереди"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_FRONT_WINDOW_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Закрываю передние окна",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_rear_open",
+      "enabled": true,
+      "patterns": [
+        "открой задние окна",
+        "опусти задние стекла",
+        "открой окна сзади"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_REAR_WINDOW_CONTROL",
+        "value": 3
+      },
+      "phrases": {
+        "success": "Открываю задние окна",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "window_rear_close",
+      "enabled": true,
+      "patterns": [
+        "закрой задние окна",
+        "подними задние стекла",
+        "закрой окна сзади"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "ALL_REAR_WINDOW_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Закрываю задние окна",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "sunroof_open",
+      "enabled": true,
+      "patterns": [
+        "открой люк",
+        "открой крышу",
+        "открой панорамную крышу"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "SunroofControl",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Открываю люк",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "sunroof_close",
+      "enabled": true,
+      "patterns": [
+        "закрой люк",
+        "закрой крышу",
+        "закрой панорамную крышу"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "SunroofControl",
+        "value": 2
+      },
+      "phrases": {
+        "success": "Закрываю люк",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "sunroof_tilt",
+      "enabled": true,
+      "patterns": [
+        "приоткрой люк",
+        "люк на проветривание",
+        "приподними люк"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "SunroofControl",
+        "value": 4
+      },
+      "phrases": {
+        "success": "Приоткрываю люк",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "sunshade_open",
+      "enabled": true,
+      "patterns": [
+        "открой шторку",
+        "открой шторку люка",
+        "открой шторку крыши",
+        "убери шторку"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "SunroofControl",
+        "value": 5
+      },
+      "phrases": {
+        "success": "Открываю шторку",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "sunshade_close",
+      "enabled": true,
+      "patterns": [
+        "закрой шторку",
+        "закрой шторку люка",
+        "закрой шторку крыши",
+        "задвинь шторку"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "SunroofControl",
+        "value": 6
+      },
+      "phrases": {
+        "success": "Закрываю шторку",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_recirc_on",
+      "enabled": true,
+      "patterns": [
+        "включи рециркуляцию",
+        "рециркуляция",
+        "внутренняя циркуляция",
+        "замкнутый цикл",
+        "закрой забор воздуха",
+        "воняет с улицы",
+        "не бери воздух с улицы"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_RECIRC_AIR",
+        "status": "getAirCirculationMode",
+        "target": 0
+      },
+      "phrases": {
+        "success": "Включаю рециркуляцию",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_recirc_off",
+      "enabled": true,
+      "patterns": [
+        "выключи рециркуляцию",
+        "внешняя циркуляция",
+        "забор воздуха с улицы",
+        "свежий воздух с улицы",
+        "бери воздух с улицы"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_RECIRC_AIR",
+        "status": "getAirCirculationMode",
+        "target": 1
+      },
+      "phrases": {
+        "success": "Включаю забор воздуха с улицы",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_blower_up",
+      "enabled": true,
+      "patterns": [
+        "дуй сильнее",
+        "сильнее обдув",
+        "увеличь обдув",
+        "прибавь вентилятор",
+        "включи обдув посильнее",
+        "увеличь скорость вентилятора"
+      ],
+      "action": {
+        "type": "ac_adjust",
+        "state": "AC_BLOWER",
+        "status": "getAirWindSpeed",
+        "delta": 1,
+        "min": 1,
+        "max": 8
+      },
+      "phrases": {
+        "success": "Усиливаю обдув",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_blower_down",
+      "enabled": true,
+      "patterns": [
+        "дуй слабее",
+        "слабее обдув",
+        "уменьши обдув",
+        "убавь вентилятор",
+        "уменьши скорость вентилятора",
+        "тише вентилятор"
+      ],
+      "action": {
+        "type": "ac_adjust",
+        "state": "AC_BLOWER",
+        "status": "getAirWindSpeed",
+        "delta": -1,
+        "min": 1,
+        "max": 8
+      },
+      "phrases": {
+        "success": "Уменьшаю обдув",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_blower_max",
+      "enabled": true,
+      "patterns": [
+        "обдув на максимум",
+        "вентилятор на максимум",
+        "максимальный обдув"
+      ],
+      "action": {
+        "type": "ac_state",
+        "state": "AC_BLOWER",
+        "value": 8
+      },
+      "phrases": {
+        "success": "Обдув на максимум",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_flow_face",
+      "enabled": true,
+      "patterns": [
+        "обдув в лицо",
+        "дуй в лицо",
+        "направь воздух в лицо"
+      ],
+      "action": {
+        "type": "ac_state",
+        "state": "AC_FLOW_MODE",
+        "value": 0
+      },
+      "phrases": {
+        "success": "Обдув в лицо",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_flow_feet",
+      "enabled": true,
+      "patterns": [
+        "обдув в ноги",
+        "дуй в ноги",
+        "направь воздух в ноги",
+        "грей ноги"
+      ],
+      "action": {
+        "type": "ac_state",
+        "state": "AC_FLOW_MODE",
+        "value": 2
+      },
+      "phrases": {
+        "success": "Обдув в ноги",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_flow_windshield",
+      "enabled": true,
+      "patterns": [
+        "обдув на лобовое",
+        "дуй на стекло",
+        "направь воздух на лобовое стекло"
+      ],
+      "action": {
+        "type": "ac_state",
+        "state": "AC_FLOW_MODE",
+        "value": 4
+      },
+      "phrases": {
+        "success": "Обдув на лобовое стекло",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_defrost_on",
+      "enabled": true,
+      "patterns": [
+        "включи обдув лобового стекла",
+        "запотело стекло",
+        "обдуй лобовое",
+        "включи антизапотевание",
+        "стекло потеет"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_FRONT_DEFROST_SWITCH",
+        "status": "getAirFrontWindowDefogger",
+        "target": 1
+      },
+      "phrases": {
+        "success": "Включаю обдув лобового стекла",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_defrost_off",
+      "enabled": true,
+      "patterns": [
+        "выключи обдув лобового стекла",
+        "выключи антизапотевание",
+        "хватит обдувать стекло"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_FRONT_DEFROST_SWITCH",
+        "status": "getAirFrontWindowDefogger",
+        "target": 0
+      },
+      "phrases": {
+        "success": "Выключаю обдув лобового стекла",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "rear_defrost_on",
+      "enabled": true,
+      "patterns": [
+        "включи обогрев заднего стекла",
+        "обогрей заднее стекло",
+        "включи обогрев зеркал"
+      ],
+      "action": {
+        "type": "ac_state",
+        "state": "AC_REAR_DEFROST_SWITCH",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Включаю обогрев заднего стекла",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "rear_defrost_off",
+      "enabled": true,
+      "patterns": [
+        "выключи обогрев заднего стекла",
+        "выключи обогрев зеркал"
+      ],
+      "action": {
+        "type": "ac_state",
+        "state": "AC_REAR_DEFROST_SWITCH",
+        "value": 0
+      },
+      "phrases": {
+        "success": "Выключаю обогрев заднего стекла",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_ionizer_on",
+      "enabled": true,
+      "patterns": [
+        "включи ионизатор",
+        "включи очистку воздуха",
+        "очисти воздух"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_ION_SWITCH",
+        "status": "getIons_switch",
+        "target": 1
+      },
+      "phrases": {
+        "success": "Включаю ионизатор",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ac_ionizer_off",
+      "enabled": true,
+      "patterns": [
+        "выключи ионизатор",
+        "выключи очистку воздуха"
+      ],
+      "action": {
+        "type": "ac_toggle",
+        "state": "AC_ION_SWITCH",
+        "status": "getIons_switch",
+        "target": 0
+      },
+      "phrases": {
+        "success": "Выключаю ионизатор",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "seat_heat_on",
+      "enabled": true,
+      "patterns": [
+        "включи подогрев сиденья",
+        "включи подогрев",
+        "погрей сиденье",
+        "подогрей сиденье",
+        "холодное сиденье",
+        "включи обогрев сиденья"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 3,
+        "state": "FRONT_SEAT_HEATING_COMMAND_LEFT",
+        "zones": {
+          "front_left": {
+            "state": "FRONT_SEAT_HEATING_COMMAND_LEFT"
+          },
+          "front_right": {
+            "state": "FRONT_SEAT_HEATING_COMMAND_RIGHT"
+          },
+          "second_left": {
+            "state": "REAR_SEAT_HEATING_COMMAND_LEFT"
+          },
+          "second_right": {
+            "state": "REAR_SEAT_HEATING_COMMAND_RIGHT"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Включаю подогрев сиденья",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "seat_heat_off",
+      "enabled": true,
+      "patterns": [
+        "выключи подогрев сиденья",
+        "выключи подогрев",
+        "выключи обогрев сиденья",
+        "хватит греть сиденье"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 1,
+        "state": "FRONT_SEAT_HEATING_SWITCH_LEFT",
+        "zones": {
+          "front_left": {
+            "state": "FRONT_SEAT_HEATING_SWITCH_LEFT"
+          },
+          "front_right": {
+            "state": "FRONT_SEAT_HEATING_SWITCH_RIGHT"
+          },
+          "second_left": {
+            "state": "REAR_SEAT_HEATING_SWITCH_LEFT"
+          },
+          "second_right": {
+            "state": "REAR_SEAT_HEATING_SWITCH_RIGHT"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Выключаю подогрев сиденья",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "seat_vent_on",
+      "enabled": true,
+      "patterns": [
+        "включи вентиляцию сиденья",
+        "включи вентиляцию",
+        "проветри сиденье",
+        "охлади сиденье",
+        "спина потеет"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 3,
+        "state": "FRONT_SEAT_VENTILATION_COMMAND_LEFT",
+        "zones": {
+          "front_left": {
+            "state": "FRONT_SEAT_VENTILATION_COMMAND_LEFT"
+          },
+          "front_right": {
+            "state": "FRONT_SEAT_VENTILATION_COMMAND_RIGHT"
+          },
+          "second_left": {
+            "state": "REAR_SEAT_VENTILATION_COMMAND_LEFT"
+          },
+          "second_right": {
+            "state": "REAR_SEAT_VENTILATION_COMMAND_RIGHT"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Включаю вентиляцию сиденья",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "seat_vent_off",
+      "enabled": true,
+      "patterns": [
+        "выключи вентиляцию сиденья",
+        "выключи вентиляцию"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 1,
+        "state": "FRONT_SEAT_VENTILATION_SWITCH_LEFT",
+        "zones": {
+          "front_left": {
+            "state": "FRONT_SEAT_VENTILATION_SWITCH_LEFT"
+          },
+          "front_right": {
+            "state": "FRONT_SEAT_VENTILATION_SWITCH_RIGHT"
+          },
+          "second_left": {
+            "state": "REAR_SEAT_VENTILATION_SWITCH_LEFT"
+          },
+          "second_right": {
+            "state": "REAR_SEAT_VENTILATION_SWITCH_RIGHT"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Выключаю вентиляцию сиденья",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "steering_heat_on",
+      "enabled": true,
+      "patterns": [
+        "включи подогрев руля",
+        "погрей руль",
+        "холодный руль",
+        "включи обогрев руля"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "STEER_WHEEL_HEAT_SWITCH",
+        "value": 2,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Включаю подогрев руля",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Подогрев руля включает водитель"
+      }
+    },
+    {
+      "id": "steering_heat_off",
+      "enabled": true,
+      "patterns": [
+        "выключи подогрев руля",
+        "выключи обогрев руля"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "STEER_WHEEL_HEAT_SWITCH",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Выключаю подогрев руля",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Подогрев руля выключает водитель"
+      }
+    },
+    {
+      "id": "trunk_open",
+      "enabled": true,
+      "patterns": [
+        "открой багажник",
+        "открой пятую дверь",
+        "открой крышку багажника"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "VEHICLE_TUNK_CONTROL",
+        "value": 2,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Открываю багажник",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Багажник может открыть только водитель"
+      }
+    },
+    {
+      "id": "trunk_close",
+      "enabled": true,
+      "patterns": [
+        "закрой багажник",
+        "закрой пятую дверь",
+        "закрой крышку багажника"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "VEHICLE_TUNK_CONTROL",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Закрываю багажник",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Багажник может закрыть только водитель"
+      }
+    },
+    {
+      "id": "doors_lock",
+      "enabled": true,
+      "patterns": [
+        "заблокируй двери",
+        "закрой двери на замок",
+        "закрой замки",
+        "запри машину"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "CENTRAL_LOCK_CONTROL",
+        "value": 2
+      },
+      "phrases": {
+        "success": "Блокирую двери",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "doors_unlock",
+      "enabled": true,
+      "patterns": [
+        "разблокируй двери",
+        "открой замки",
+        "открой двери"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "CENTRAL_LOCK_CONTROL",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Разблокирую двери",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "child_lock_on",
+      "enabled": true,
+      "patterns": [
+        "включи детский замок",
+        "заблокируй задние двери",
+        "включи защиту от детей"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "CHILD_LOCK_CONTROL",
+        "value": 1,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Включаю детский замок",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Детский замок включает водитель"
+      }
+    },
+    {
+      "id": "child_lock_off",
+      "enabled": true,
+      "patterns": [
+        "выключи детский замок",
+        "разблокируй задние двери",
+        "выключи защиту от детей"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "CHILD_LOCK_CONTROL",
+        "value": 2,
+        "allowed_zones": [
+          "front_left"
+        ]
+      },
+      "phrases": {
+        "success": "Выключаю детский замок",
+        "failure": "Не получилось выполнить",
+        "zone_denied": "Детский замок выключает водитель"
+      }
+    },
+    {
+      "id": "wireless_charging_on",
+      "enabled": true,
+      "patterns": [
+        "включи беспроводную зарядку",
+        "включи зарядку телефона"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "WCM_SWITCH",
+        "value": 2
+      },
+      "phrases": {
+        "success": "Включаю беспроводную зарядку",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "wireless_charging_off",
+      "enabled": true,
+      "patterns": [
+        "выключи беспроводную зарядку",
+        "выключи зарядку телефона"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "WCM_SWITCH",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Выключаю беспроводную зарядку",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "wash_mode_off",
+      "enabled": true,
+      "patterns": [
+        "выключи режим мойки",
+        "выйди из режима мойки",
+        "мойка закончена"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "CAR_CLEANING_MODE_SWITCH",
+        "value": 0
+      },
+      "phrases": {
+        "success": "Выключаю режим мойки",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ambient_light_on",
+      "enabled": true,
+      "patterns": [
+        "включи подсветку",
+        "включи подсветку салона",
+        "включи контурную подсветку",
+        "включи атмосферную подсветку"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "VEHICLE_AMBIENT_LIGHT_SWITCH",
+        "value": 2
+      },
+      "phrases": {
+        "success": "Включаю подсветку",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "ambient_light_off",
+      "enabled": true,
+      "patterns": [
+        "выключи подсветку",
+        "выключи подсветку салона",
+        "выключи контурную подсветку"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "state": "VEHICLE_AMBIENT_LIGHT_SWITCH",
+        "value": 1
+      },
+      "phrases": {
+        "success": "Выключаю подсветку",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "reading_lamp_on",
+      "enabled": true,
+      "patterns": [
+        "включи свет",
+        "включи лампу",
+        "включи лампу для чтения",
+        "включи свет в салоне",
+        "темно",
+        "посвети"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 2,
+        "state": "READ_LAMP_FL",
+        "zones": {
+          "front_left": {
+            "state": "READ_LAMP_FL"
+          },
+          "front_right": {
+            "state": "READ_LAMP_FR"
+          },
+          "second_left": {
+            "state": "READ_LAMP_RL"
+          },
+          "second_right": {
+            "state": "READ_LAMP_RR"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Включаю свет",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "reading_lamp_off",
+      "enabled": true,
+      "patterns": [
+        "выключи свет",
+        "выключи лампу",
+        "выключи лампу для чтения",
+        "выключи свет в салоне"
+      ],
+      "action": {
+        "type": "vehicle_state",
+        "value": 1,
+        "state": "READ_LAMP_FL",
+        "zones": {
+          "front_left": {
+            "state": "READ_LAMP_FL"
+          },
+          "front_right": {
+            "state": "READ_LAMP_FR"
+          },
+          "second_left": {
+            "state": "READ_LAMP_RL"
+          },
+          "second_right": {
+            "state": "READ_LAMP_RR"
+          }
+        }
+      },
+      "phrases": {
+        "success": "Выключаю свет",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "smoking_mode_on",
+      "enabled": true,
+      "patterns": [
+        "давай покурим",
+        "покурим",
+        "хочу покурить",
+        "перекур",
+        "режим курения",
+        "включи режим курения",
+        "можно покурить",
+        "я закурю",
+        "пора покурить",
+        "покурить бы"
+      ],
+      "phrases": {
+        "success": "Приоткрываю окно и включаю проветривание",
+        "failure": "Не получилось включить режим курения"
+      }
+    },
+    {
+      "id": "smoking_mode_off",
+      "enabled": true,
+      "patterns": [
+        "покурили",
+        "я покурил",
+        "закончил курить",
+        "выключи режим курения",
+        "перекур окончен",
+        "все покурил",
+        "накурились"
+      ],
+      "phrases": {
+        "success": "Закрываю окно и возвращаю климат",
+        "failure": "Не получилось выключить режим курения"
+      }
+    },
+    {
+      "id": "battery_level_query",
+      "enabled": true,
+      "patterns": [
+        "какой заряд",
+        "сколько заряда",
+        "какой заряд батареи",
+        "сколько процентов батареи",
+        "уровень заряда",
+        "сколько осталось заряда"
+      ],
+      "action": {
+        "type": "query",
+        "source": "vehicle_state",
+        "state": "BMS_SOC_DISPLAY",
+        "param": "soc"
+      },
+      "phrases": {
+        "success": "Заряд батареи {soc} {soc:процент,процента,процентов}",
+        "failure": "Не удалось узнать заряд"
+      }
+    },
+    {
+      "id": "outside_temp_query",
+      "enabled": true,
+      "patterns": [
+        "какая температура на улице",
+        "сколько градусов на улице",
+        "какая температура за бортом",
+        "холодно ли на улице",
+        "сколько за бортом"
+      ],
+      "action": {
+        "type": "query",
+        "source": "ac",
+        "status": "getAirTempOutCar",
+        "param": "temp"
+      },
+      "phrases": {
+        "success": "За бортом {temp} {temp:градус,градуса,градусов}",
+        "failure": "Не удалось узнать температуру"
+      }
+    },
+    {
+      "id": "inside_temp_query",
+      "enabled": true,
+      "patterns": [
+        "какая температура в салоне",
+        "сколько градусов в салоне",
+        "сколько градусов в машине"
+      ],
+      "action": {
+        "type": "query",
+        "source": "ac",
+        "status": "getAirTempInCar",
+        "param": "temp"
+      },
+      "phrases": {
+        "success": "В салоне {temp} {temp:градус,градуса,градусов}",
+        "failure": "Не удалось узнать температуру"
+      }
+    },
+    {
+      "id": "time_query",
+      "enabled": true,
+      "patterns": [
+        "сколько времени",
+        "который час",
+        "сколько сейчас времени",
+        "подскажи время"
+      ],
+      "action": {
+        "type": "query",
+        "source": "time"
+      },
+      "phrases": {
+        "success": "Сейчас {hours} {hours:час,часа,часов} {minutes} {minutes:минута,минуты,минут}",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "date_query",
+      "enabled": true,
+      "patterns": [
+        "какое сегодня число",
+        "какая сегодня дата",
+        "какое число"
+      ],
+      "action": {
+        "type": "query",
+        "source": "date"
+      },
+      "phrases": {
+        "success": "Сегодня {day} {month}",
+        "failure": "Не получилось выполнить"
+      }
+    },
+    {
+      "id": "help",
+      "enabled": true,
+      "patterns": [
+        "что ты умеешь",
+        "помощь",
+        "какие команды ты знаешь",
+        "что ты можешь"
+      ],
+      "action": {
+        "type": "say"
+      },
+      "phrases": {
+        "success": "Я управляю окнами, люком, климатом, подогревом сидений и руля, подсветкой, багажником и режимами движения. Могу сказать заряд батареи, время и температуру. А ещё скажите: давай покурим.",
+        "failure": "Не получилось выполнить"
       }
     }
   ]

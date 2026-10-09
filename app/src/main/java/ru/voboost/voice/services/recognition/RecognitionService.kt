@@ -150,7 +150,7 @@ class RecognitionService(private val audioSource: IAudioSource,
         val result = recognitionEngine.acceptWaveform(processingBuffer, 0, copied)
 
         if (result?.isFinal == true && result.text.isNotEmpty()) {
-            onRecognitionResult(result)
+            onRecognitionResult(result.copy(zone = currentZone))
             timeoutStart = System.currentTimeMillis()
             // После финального результата в режиме COMMAND — сбрасываем буфер
             if (mode == Mode.COMMAND) {

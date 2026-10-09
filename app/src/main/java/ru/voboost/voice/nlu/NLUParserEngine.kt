@@ -48,7 +48,7 @@ class NLUParserEngine(configManager: ConfigManager)
      */
     private fun matchPattern(text: String, pattern: String): Boolean { // Простое точное совпадение
         if (text == pattern.lowercase().trim()) {
-            return false
+            return true
         }
         // Совпадение с параметрами в фигурных скобках {param}
         val regexPattern = buildRegex(pattern)

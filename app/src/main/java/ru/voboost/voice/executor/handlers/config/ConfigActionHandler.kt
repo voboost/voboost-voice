@@ -1,0 +1,232 @@
+package ru.voboost.voice.executor.handlers.config
+
+import android.content.Context
+import android.content.Intent
+import android.util.Log
+import com.qinggan.canbus.AirCondition
+import com.qinggan.canbus.AirConditionState
+import com.qinggan.canbus.VehicleState
+import ru.voboost.voice.audio.MultiChannelAudioSource
+import ru.voboost.voice.config.ActionConfig
+import ru.voboost.voice.executor.CommandData
+import ru.voboost.voice.executor.handlers.CommandResult
+import ru.voboost.voice.executor.handlers.ICommandHandler
+import ru.voboost.voice.services.canbus.CanBusServiceManager
+import java.util.Calendar
+
+/**
+ * Выполняет декларативное действие из config.json (поле "action" команды).
+ * Описание типов и формата — см. [ActionConfig].
+ */
+class ConfigActionHandler(private val context: Context,
+                          private val canBusManager: CanBusServiceManager) : ICommandHandler {
+
+    companion object {
+        const val TAG = "ConfigActionHandler"
+        const val PARAM_REASON = "_reason"
+        const val REASON_ZONE_DENIED = "zone_denied"
+        private const val TOGGLE_RECHECK_DELAY_MS = 300L
+        private const val ZONE_DEFAULT_KEY = "default"
+        private val MONTHS = listOf("января", "февраля", "марта", "апреля", "мая", "июня", "июля",
+                                    "августа", "сентября", "октября", "ноября", "декабря")
+    }
+
+    override fun execute(commandData: CommandData): CommandResult {
+        val action = commandData.data.action ?: return ICommandHandler.NEGATIVE_RESULT
+        val zone = commandData.zone ?: MultiChannelAudioSource.ZONE_FRONT_LEFT
+        val params = mutableMapOf("_zone" to zone)
+        val result = try {
+            executeAction(action, zone, params)
+        }
+        catch (e: Exception) {
+            Log.e(TAG, "Action failed for '${commandData.data.id}'", e)
+            false
+        }
+        return CommandResult(result, params)
+    }
+
+    private fun executeAction(action: ActionConfig, zone: String, params: MutableMap<String, String>): Boolean {
+        if (action.allowedZones != null && zone !in action.allowedZones) {
+            Log.w(TAG, "Zone '$zone' is not allowed (allowed=${action.allowedZones})")
+            params[PARAM_REASON] = REASON_ZONE_DENIED
+            return false
+        }
+        // Переопределение по зоне: поля из zones[zone] заменяют поля базового действия
+        val zoneAction = action.zones?.let { it[zone] ?: it[ZONE_DEFAULT_KEY] }
+        val resolved = if (zoneAction != null) merge(action, zoneAction) else action
+
+        Log.d(TAG, "Execute type=${resolved.type}, state=${resolved.state}, value=${resolved.value}, zone=$zone")
+        return when (resolved.type) {
+            "vehicle_state" -> setVehicleState(resolved)
+            "ac_state" -> setAcState(resolved)
+            "ac_toggle" -> acToggle(resolved)
+            "ac_adjust" -> acAdjust(resolved)
+            "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
+            "intent" -> sendIntent(resolved)
+            "query" -> query(resolved, params)
+            "sequence" -> runSequence(resolved, zone, params)
+            "say" -> true // только ответ из phrases.success (например, "что ты умеешь")
+            else -> {
+                Log.e(TAG, "Unknown action type: ${resolved.type}")
+                false
+            }
+        }
+    }
+
+    private fun merge(base: ActionConfig, override: ActionConfig): ActionConfig = base.copy(
+        type = override.type ?: base.type,
+        state = override.state ?: base.state,
+        value = override.value ?: base.value,
+        status = override.status ?: base.status,
+        target = override.target ?: base.target,
+        delta = override.delta ?: base.delta,
+        air = override.air ?: base.air,
+        vehicle = override.vehicle ?: base.vehicle,
+        steps = override.steps ?: base.steps,
+        allowedZones = override.allowedZones ?: base.allowedZones,
+        zones = null)
+
+    // === CAN ===
+
+    private fun vehicleState(name: String?): VehicleState? =
+        name?.let { runCatching { VehicleState.valueOf(it) }.getOrNull() }
+            .also { if (it == null) Log.e(TAG, "Unknown VehicleState: $name") }
+
+    private fun acState(name: String?): AirConditionState? =
+        name?.let { runCatching { AirConditionState.valueOf(it) }.getOrNull() }
+            .also { if (it == null) Log.e(TAG, "Unknown AirConditionState: $name") }
+
+    private fun setVehicleState(action: ActionConfig): Boolean {
+        val state = vehicleState(action.state) ?: return false
+        val value = action.value ?: return false
+        return canBusManager.setVehicleState(state, value)
+    }
+
+    private fun setAcState(action: ActionConfig): Boolean {
+        val state = acState(action.state) ?: return false
+        val value = action.value ?: return false
+        return canBusManager.setAirConditionState(state, value)
+    }
+
+    /**
+     * Кнопочный сигнал климата: значение 1 — "нажатие", переключает состояние.
+     * Нажимаем, только если текущее состояние отличается от целевого.
+     */
+    private fun acToggle(action: ActionConfig): Boolean {
+        val state = acState(action.state) ?: return false
+        val target = action.target ?: return false
+        val current = readAcStatus(action.status) ?: return false
+        if (current == target) {
+            Log.d(TAG, "${action.state} already $target")
+            return true
+        }
+        if (!canBusManager.setAirConditionState(state, 1)) return false
+        // Штатный VehicleAir перепроверяет через 300 мс и нажимает ещё раз
+        Thread.sleep(TOGGLE_RECHECK_DELAY_MS)
+        if (readAcStatus(action.status) != target) {
+            Log.d(TAG, "${action.state} not yet $target, pressing again")
+            canBusManager.setAirConditionState(state, 1)
+        }
+        return true
+    }
+
+    private fun acAdjust(action: ActionConfig): Boolean {
+        val state = acState(action.state) ?: return false
+        val current = readAcStatus(action.status) ?: return false
+        val newValue = (current + (action.delta ?: 0)).coerceIn(action.min ?: Int.MIN_VALUE,
+                                                                 action.max ?: Int.MAX_VALUE)
+        Log.d(TAG, "${action.state}: $current -> $newValue")
+        return canBusManager.setAirConditionState(state, newValue)
+    }
+
+    /** Прочитать значение геттера AirCondition по имени, например "getAirCirculationMode" */
+    private fun readAcStatus(getter: String?): Int? {
+        if (getter == null) return null
+        val airCondition = canBusManager.getAirCondition() ?: return null
+        return try {
+            when (val value = AirCondition::class.java.getMethod(getter).invoke(airCondition)) {
+                is Number -> value.toInt()
+                else -> null
+            }
+        }
+        catch (e: Exception) {
+            Log.e(TAG, "Failed to read AirCondition.$getter", e)
+            null
+        }
+    }
+
+    // === Intent ===
+
+    private fun sendIntent(action: ActionConfig): Boolean {
+        val intent = Intent(action.intentAction ?: return false)
+        action.packageName?.let { intent.setPackage(it) }
+        action.extras?.forEach { (key, value) ->
+            when (value) {
+                is String -> intent.putExtra(key, value)
+                is Boolean -> intent.putExtra(key, value)
+                // Gson парсит все числа как Double
+                is Number -> if (value.toDouble() % 1.0 == 0.0) intent.putExtra(key, value.toInt())
+                             else intent.putExtra(key, value.toDouble())
+            }
+        }
+        when (action.component ?: "service") {
+            "service" -> context.startService(intent)
+            "activity" -> context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            "broadcast" -> context.sendBroadcast(intent)
+            else -> return false
+        }
+        Log.d(TAG, "Intent sent: ${action.intentAction} (${action.component})")
+        return true
+    }
+
+    // === Query ===
+
+    /**
+     * Прочитать значение в параметр ответа.
+     * source: "vehicle_state" (state), "ac" (status — геттер AirCondition),
+     *         "ambient_temperature", "time" (hours, minutes), "date" (day, month)
+     * scale — множитель для сырого значения (например 0.1)
+     */
+    private fun query(action: ActionConfig, params: MutableMap<String, String>): Boolean {
+        val param = action.param ?: "value"
+        val raw: Double = when (action.source) {
+            "vehicle_state" -> {
+                val state = vehicleState(action.state) ?: return false
+                canBusManager.getVehicleState(state).takeIf { it >= 0 }?.toDouble() ?: return false
+            }
+            "ac" -> readAcStatus(action.status)?.toDouble() ?: return false
+            "ambient_temperature" -> canBusManager.getAmbientTemperature()?.toDouble() ?: return false
+            "time" -> {
+                val now = Calendar.getInstance()
+                params["hours"] = now.get(Calendar.HOUR_OF_DAY).toString()
+                params["minutes"] = now.get(Calendar.MINUTE).toString()
+                return true
+            }
+            "date" -> {
+                val now = Calendar.getInstance()
+                params["day"] = now.get(Calendar.DAY_OF_MONTH).toString()
+                params["month"] = MONTHS[now.get(Calendar.MONTH)]
+                return true
+            }
+            else -> {
+                Log.e(TAG, "Unknown query source: ${action.source}")
+                return false
+            }
+        }
+        val value = raw * (action.scale ?: 1.0)
+        Log.d(TAG, "Query ${action.source}/${action.state ?: action.status}: raw=$raw -> $value")
+        params[param] = if (value % 1.0 == 0.0) value.toLong().toString() else "%.1f".format(value)
+        return true
+    }
+
+    // === Sequence ===
+
+    private fun runSequence(action: ActionConfig, zone: String, params: MutableMap<String, String>): Boolean {
+        var allOk = true
+        for (step in action.steps ?: emptyList()) {
+            allOk = executeAction(step, zone, params) && allOk
+            step.delayMs?.let { Thread.sleep(it) }
+        }
+        return allOk
+    }
+}

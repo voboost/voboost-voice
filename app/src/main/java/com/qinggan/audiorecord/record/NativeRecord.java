@@ -10,7 +10,8 @@ public class NativeRecord extends IRecord {
     private static final String TAG = "NativeRecord";
 
     private static native int registerRecordListener(IRecordListener listener);
-    private static native int setChannelNum(int channels);
+    // setChannelNum в libSpeechRecord4Mic.so НЕ зарегистрирован (RegisterNatives только для register/unRegister/start/stop),
+    // вызов приводит к UnsatisfiedLinkError. Библиотека всегда отдаёт 6 каналов: 4 микрофона + 2 опорных.
     private static native int startAudioRecord();
     private static native int stopAudioRecord();
     private static native int unRegisterRecordListener(IRecordListener listener);
@@ -36,10 +37,10 @@ public class NativeRecord extends IRecord {
     // ===== Library loading =====
     static {
         try {
-            //System.loadLibrary("SpeechRecord4Mic");
-            Log.i(TAG, "вњ… libSpeechRecord4Mic.so loaded successfully");
+            System.loadLibrary("SpeechRecord4Mic");
+            Log.i(TAG, "libSpeechRecord4Mic.so loaded successfully");
         } catch (UnsatisfiedLinkError e) {
-            Log.e(TAG, "вќЊ Failed to load libSpeechRecord4Mic.so: " + e.getMessage(), e);
+            Log.e(TAG, "Failed to load libSpeechRecord4Mic.so: " + e.getMessage(), e);
             throw e;
         }
     }
@@ -53,26 +54,33 @@ public class NativeRecord extends IRecord {
 
     @Override
     public void setChannelNumb(int i) {
-        int result = setChannelNum(i);
-        Log.d(TAG, "setChannelNum(" + i + ") = " + result);
+        // Не поддерживается библиотекой (см. комментарий к native-методам)
+        Log.d(TAG, "setChannelNumb(" + i + ") ignored, library always records 6 channels");
+    }
+
+    // Как в штатном QGSpeechService: native-регистрация слушателя — в момент добавления,
+    // onStart/onStop вызываются из Java (библиотека их не вызывает)
+    @Override
+    public void addRecordListener(IRecordListener listener) {
+        if (getRecordListeners().contains(listener)) return;
+        super.addRecordListener(listener);
+        int result = registerRecordListener(listener);
+        Log.d(TAG, "registerRecordListener() = " + result);
+    }
+
+    @Override
+    public void removeRecordListener(IRecordListener listener) {
+        if (!getRecordListeners().contains(listener)) return;
+        super.removeRecordListener(listener);
+        int result = unRegisterRecordListener(listener);
+        Log.d(TAG, "unRegisterRecordListener() = " + result);
     }
 
     @Override
     public void startRecord() {
-        java.util.ArrayList<IRecordListener> listeners = getRecordListeners();
-        if (listeners.isEmpty()) {
-            Log.w(TAG, "startRecord() called but no listeners registered");
-            return;
+        for (IRecordListener listener : new java.util.ArrayList<>(getRecordListeners())) {
+            listener.onStart();
         }
-
-        for (IRecordListener listener : listeners) {
-            int result = registerRecordListener(listener);
-            Log.d(TAG, "registerRecordListener() = " + result);
-            if (result != 0) {
-                Log.w(TAG, "registerRecordListener failed with code " + result);
-            }
-        }
-
         int startResult = startAudioRecord();
         Log.d(TAG, "startAudioRecord() = " + startResult);
     }
@@ -81,16 +89,15 @@ public class NativeRecord extends IRecord {
     public void stopRecord() {
         int result = stopAudioRecord();
         Log.d(TAG, "stopAudioRecord() = " + result);
+        for (IRecordListener listener : new java.util.ArrayList<>(getRecordListeners())) {
+            listener.onStop();
+        }
     }
 
     @Override
     public void release() {
-        for (IRecordListener listener : getRecordListeners()) {
-            try {
-                unRegisterRecordListener(listener);
-            } catch (Exception e) {
-                Log.w(TAG, "Failed to unregister listener", e);
-            }
+        for (IRecordListener listener : new java.util.ArrayList<>(getRecordListeners())) {
+            removeRecordListener(listener);
         }
         Log.d(TAG, "release() done");
     }
@@ -98,13 +105,7 @@ public class NativeRecord extends IRecord {
     // ===== Helper methods =====
 
     public boolean initialize(int channels) {
-        try {
-            setChannelNum(channels);
-            return true;
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to initialize", e);
-            return false;
-        }
+        return true;
     }
 
     public boolean initialize() {

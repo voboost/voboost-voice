@@ -17,7 +17,9 @@ import ru.voboost.voice.executor.CommandData
  * - ? IState Machine не знает о бизнес-логике
  */
 data class StateContext(var commandData: CommandData? = null,
-                        var attemptsCount: Int = 0)
+                        var attemptsCount: Int = 0,
+                        // Зона говорящего, определённая при активации (по ключевой фразе)
+                        var zone: String? = null)
 
 
 

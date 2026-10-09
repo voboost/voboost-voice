@@ -4,6 +4,7 @@ import android.util.Log
 import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.services.recognition.RecognitionService
 import ru.voboost.voice.executor.IVehicleCommandExecutor
+import ru.voboost.voice.executor.handlers.config.ConfigActionHandler
 import ru.voboost.voice.services.recognition.IRecognitionService
 import ru.voboost.voice.services.speech.ISpeechService
 import ru.voboost.voice.states.StateContext
@@ -31,6 +32,8 @@ class ExecutingCommandState(private val context: StateContext,
     : BaseState() {
     companion object {
         const val TAG = "ExecutingCommandState"
+        private const val ZONE_DENIED_PHRASE = "Эта команда недоступна с вашего места"
+        private val PLURAL_REGEX = Regex("\\{(\\w+):([^}]+)\\}")
     }
 
     override val isCancelling: AtomicBoolean = AtomicBoolean(true)
@@ -62,8 +65,14 @@ class ExecutingCommandState(private val context: StateContext,
         }
         else {
             Log.w(TAG, "Command execution failed")
-            val failurePhrase = commandData.data.phrases?.failure
-                                ?: configManager.getDefaultPhrase(ConfigManager.PhraseType.FAILURE) // Голос + Overlay (если включено)
+            val zoneDenied = commandResult.extractedParams[ConfigActionHandler.PARAM_REASON] ==
+                             ConfigActionHandler.REASON_ZONE_DENIED
+            val failurePhrase = if (zoneDenied) {
+                commandData.data.phrases?.zoneDenied ?: ZONE_DENIED_PHRASE
+            } else {
+                commandData.data.phrases?.failure
+                ?: configManager.getDefaultPhrase(ConfigManager.PhraseType.FAILURE)
+            } // Голос + Overlay (если включено)
             if (failurePhrase.isNotEmpty()) {
                 toastMessengerManager.show(failurePhrase)
                 speechService.enqueueAsync(failurePhrase)
@@ -77,15 +86,31 @@ class ExecutingCommandState(private val context: StateContext,
     override suspend fun canceled() {}
 
     /**
-     * Подставить параметры в фразу
+     * Подставить параметры в фразу.
+     * {key} — значение параметра;
+     * {key:процент,процента,процентов} — слово, согласованное с числом в параметре
      */
     private fun substituteParams(phrase: String, params: Map<String, String>): String {
-        var result = phrase
+        val withPlurals = PLURAL_REGEX.replace(phrase) { match ->
+            val number = params[match.groupValues[1]]?.toLongOrNull()
+            val forms = match.groupValues[2].split(',').map { it.trim() }
+            if (number == null || forms.size != 3) match.value else pluralForm(number, forms)
+        }
+        var result = withPlurals
         for ((key, value) in params) {
             result = result.replace("{$key}", value)
         }
         return result
     }
+
+    /** 1 процент, 2 процента, 5 процентов, 11 процентов, 21 процент */
+    private fun pluralForm(number: Long, forms: List<String>): String {
+        val n = kotlin.math.abs(number)
+        return when {
+            n % 100 in 11..14 -> forms[2]
+            n % 10 == 1L -> forms[0]
+            n % 10 in 2..4 -> forms[1]
+            else -> forms[2]
+        }
+    }
 }
-
-

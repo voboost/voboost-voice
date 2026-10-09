@@ -45,7 +45,9 @@ class ListeningCommandState(private val context: StateContext,
                 if (commandText.isNotEmpty()) {
                     Log.i(TAG,"Command received: '$commandText' (zone=$zone)") // Передаём контекст команд в NLU (если он есть)
                     val contextCmd = context.commandData?.contextCmd ?: emptyList()
+                    // Зона: приоритет у зоны ключевой фразы (длиннее и громче), иначе — зона команды
                     val recognizedCommand = nluEngine.parseCommand(commandText, contextCmd)
+                        ?.copy(zone = context.zone ?: zone)
                     context.commandData = recognizedCommand
 
                     if (recognizedCommand != null) { // Проверяем на неоднозначность

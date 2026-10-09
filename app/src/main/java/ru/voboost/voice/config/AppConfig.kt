@@ -14,7 +14,30 @@ data class AppConfig(@SerializedName("version") val version: String = "1.0",
                      @SerializedName("nlu") val nlu: NLUConfig = NLUConfig(),
                      @SerializedName("confirmation") val confirmation: ConfirmationConfig = ConfirmationConfig(),
                      @SerializedName("phrases") val phrases: DefaultPhrases = DefaultPhrases(),
+                     @SerializedName("audio") val audio: AudioConfig = AudioConfig(),
                      @SerializedName("commands") val commands: List<CommandConfig> = emptyList())
+
+/**
+ * Источник звука и определение зоны говорящего
+ *
+ * source: "android" — AudioRecord (моно, зона всегда front_left)
+ *         "multichannel" — libSpeechRecord4Mic.so: 6 каналов (4 микрофона + 2 опорных),
+ *                          зона — по громкости микрофонов
+ * mic_zones: зона для каждого из 4 микрофонных каналов (порядок каналов в потоке)
+ * mic_gains: калибровочные множители громкости каналов
+ * output_channel: канал для распознавания (0..3) или -1 — канал зоны говорящего
+ * speech_threshold_db: порог громкости (dBFS), выше которого кадр считается речью
+ * zone_window_ms: окно усреднения громкости для выбора зоны
+ */
+data class AudioConfig(@SerializedName("source") val source: String = "android",
+                       @SerializedName("mic_zones") val micZones: List<String> = listOf("front_left",
+                                                                                        "front_right",
+                                                                                        "second_left",
+                                                                                        "second_right"),
+                       @SerializedName("mic_gains") val micGains: List<Float> = listOf(1f, 1f, 1f, 1f),
+                       @SerializedName("output_channel") val outputChannel: Int = -1,
+                       @SerializedName("speech_threshold_db") val speechThresholdDb: Float = -40f,
+                       @SerializedName("zone_window_ms") val zoneWindowMs: Long = 2000)
 
 /**
  * Конфигурация активации

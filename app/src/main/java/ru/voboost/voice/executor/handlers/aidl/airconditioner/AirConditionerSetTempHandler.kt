@@ -26,7 +26,6 @@ class AirConditionerSetTempHandler(private val canBusManager: CanBusServiceManag
         private const val TAG = "AirConditionerCmd"
         private const val PARAM_NAME = "temp"
         private const val ZONE_NAME = "_zone"
-        private const val MIN_TEMP = 18
 
         // Оптимизированный словарь (только базовые числительные)
         private val RUSSIAN_NUMBERS = mapOf("ноль" to 0,
@@ -59,43 +58,47 @@ class AirConditionerSetTempHandler(private val canBusManager: CanBusServiceManag
             Log.w(TAG, "Not connected to CanBusService")
             return ICommandHandler.NEGATIVE_RESULT
         }
-        val parsParams = parsParams(commandData)
-        val temperature = parsParams[PARAM_NAME]?.toIntOrNull()
-        if (temperature == null || temperature < MIN_TEMP) {
+        val zone = commandData.zone ?: MultiChannelAudioSource.ZONE_FRONT_LEFT
+        val temperature = parseTemperature(commandData.phrase)
+        if (temperature == null ||
+            temperature < CanBusServiceManager.TEMP_MIN ||
+            temperature > CanBusServiceManager.TEMP_MAX) {
+            Log.w(TAG, "Temperature out of range or not found: '${commandData.phrase}' -> $temperature")
             return ICommandHandler.NEGATIVE_RESULT
         }
-        val zone = parsParams[ZONE_NAME]
-        Log.d(TAG, "Set temperature: $temperature°C (raw='$temperature', zone=$zone)")
+        Log.d(TAG, "Set temperature: $temperature°C (zone=$zone)")
 
         val result = canBusManager.setTemperatureByZone(zone, temperature)
-        return CommandResult(result, parsParams)
+        val params = mapOf(PARAM_NAME to formatTemperature(temperature), ZONE_NAME to zone)
+        return CommandResult(result, params)
     }
 
     /**
-     * Распознать число из текста (поддержка русских числительных)
-     * Также обрабатывает обычные цифры: "24" > 24
+     * Распознать температуру из текста: "22", "22.5", "двадцать два", "двадцать два с половиной".
+     * Округляется до шага 0.5
      */
-    private fun parsParams(commandData: CommandData): MutableMap<String, String> {
-        val params = mutableMapOf<String, String>()
-        params[ZONE_NAME] = commandData.zone ?: MultiChannelAudioSource.ZONE_FRONT_LEFT
-
-        val words = commandData.phrase.lowercase().trim().split(Regex("\\s+"))
-        var totalSum = 0
-
-        for (word in words) {
-            val digit = word.toIntOrNull()
-            if (digit != null) {
-                params[PARAM_NAME] = digit.toString()
-                return params
-            }
-            // Если это слово-число ("двадцать")
-            val value = RUSSIAN_NUMBERS[word]
-            if (value != null) {
-                totalSum += value
-            }
+    private fun parseTemperature(phrase: String): Float? {
+        val text = phrase.lowercase().trim()
+        Regex("(\\d+)(?:[.,](\\d))?").find(text)?.let { match ->
+            val whole = match.groupValues[1].toFloat()
+            val fraction = match.groupValues[2].toFloatOrNull()?.div(10f) ?: 0f
+            return roundToHalf(whole + fraction)
         }
 
-        params[PARAM_NAME] = totalSum.toString()
-        return params
+        var sum = 0
+        for (word in text.split(Regex("\\s+"))) {
+            RUSSIAN_NUMBERS[word]?.let { sum += it }
+        }
+        if (sum == 0) return null
+        val half = if (text.contains("половин")) 0.5f else 0f
+        return sum + half
+    }
+
+    private fun roundToHalf(value: Float): Float = Math.round(value * 2) / 2f
+
+    /** 22.0 -> "22", 22.5 -> "22 с половиной" (для TTS) */
+    private fun formatTemperature(value: Float): String {
+        val whole = value.toInt()
+        return if (value - whole >= 0.5f) "$whole с половиной" else "$whole"
     }
 }

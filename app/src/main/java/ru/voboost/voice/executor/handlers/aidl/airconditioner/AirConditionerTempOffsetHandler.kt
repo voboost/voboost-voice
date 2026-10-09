@@ -27,8 +27,6 @@ class AirConditionerTempOffsetHandler(private val canBusManager: CanBusServiceMa
 
     companion object {
         const val TAG = "AirConditionerTempOffset"
-        private const val TEMP_MIN = 16
-        private const val TEMP_MAX = 32
     }
 
     override fun execute(commandData: CommandData): CommandResult {
@@ -37,13 +35,19 @@ class AirConditionerTempOffsetHandler(private val canBusManager: CanBusServiceMa
             return ICommandHandler.NEGATIVE_RESULT
         }
 
-        val airCondition = canBusManager.getAirCondition()
-        val currentTemp = airCondition?.airLeftTemperature?.toInt() ?: 22
-
-        val newTemp = (currentTemp + offsetDelta).coerceIn(TEMP_MIN, TEMP_MAX)
-        val sign = if (offsetDelta > 0) "+" else ""
         val parsParams = parsParams(commandData)
         val zone = parsParams["_zone"]
+        val airCondition = canBusManager.getAirCondition()
+        // Берём температуру стороны говорящего (пассажир — правая)
+        val currentTemp = if (zone == MultiChannelAudioSource.ZONE_FRONT_RIGHT) {
+            airCondition?.airRightTemperature
+        } else {
+            airCondition?.airLeftTemperature
+        } ?: 22f
+
+        val newTemp = (currentTemp + offsetDelta).coerceIn(CanBusServiceManager.TEMP_MIN,
+                                                          CanBusServiceManager.TEMP_MAX)
+        val sign = if (offsetDelta > 0) "+" else ""
 
         Log.d(TAG, "Temp $sign${offsetDelta}: $currentTemp°C → $newTemp°C (zone=$zone)")
 

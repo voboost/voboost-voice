@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.os.Bundle
 import android.os.IBinder
 import android.os.RemoteException
 import android.util.Log
@@ -40,13 +41,14 @@ class CanBusServiceManager(private val context: Context) {
         const val VALUE_CLOSE = 2  // На этом авто 2=CLOSE (инвертировано)
         const val VALUE_OPEN = 1   // На этом авто 1=OPEN (проверено на бензобаке)
         const val VALUE_ACTIVE = 2
-        // Окна — разные значения для одного и всех окон
-        // ALL: 3=OPEN, 1=CLOSE (правильно)
-        // DRIVER: 97=CLOSE, 51=OPEN (инвертировано — проверено экспериментально)
-        const val VALUE_WINDOW_DRIVER_OPEN = 51
-        const val VALUE_WINDOW_DRIVER_CLOSE = 97
-        const val VALUE_WINDOW_ALL_OPEN = 3
-        const val VALUE_WINDOW_ALL_CLOSE = 1
+        // Окна (DFVehicleState.DRIVER_WINDOW_*): поле 3 бита, одинаково для всех окон и групп
+        const val WINDOW_CLOSE = 1
+        const val WINDOW_OPEN = 3
+        const val WINDOW_STOP = 5
+        const val WINDOW_VENT = 6
+        // Диапазон температуры климата (штатный VehicleAir: 155..305 в CAN-единицах)
+        const val TEMP_MIN = 15.5f
+        const val TEMP_MAX = 30.5f
     }
 
     // Состояние подключения
@@ -237,6 +239,20 @@ class CanBusServiceManager(private val context: Context) {
     }
 
     /**
+     * Температура за бортом (сырое значение CanBusService)
+     */
+    fun getAmbientTemperature(): Int? {
+        if (!ensureConnected()) return null
+
+        return try {
+            canBusService?.getAmbientTemperature()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get ambient temperature", e)
+            null
+        }
+    }
+
+    /**
      * Установить состояние кондиционера
      *
      * @param IState Состояние кондиционера (AirConditionState)
@@ -257,14 +273,33 @@ class CanBusServiceManager(private val context: Context) {
     }
 
     /**
+     * Отправить несколько значений одним вызовом (как штатный VehicleAir).
+     * Ключи — имена enum (AirConditionState.name / VehicleState.name), значения — int.
+     */
+    fun setBundleState(air: Map<String, Int>, vehicle: Map<String, Int>): Boolean {
+        if (!ensureConnected()) return false
+
+        val airBundle = Bundle().apply { air.forEach { (key, value) -> putInt(key, value) } }
+        val vehicleBundle = Bundle().apply { vehicle.forEach { (key, value) -> putInt(key, value) } }
+        return try {
+            val result = canBusService?.setVehicleAndAirConditionBundleState(airBundle, vehicleBundle)
+            Log.d(TAG, "setBundleState: air=$air, vehicle=$vehicle, result=$result")
+            true
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to set bundle state", e)
+            false
+        }
+    }
+
+    /**
      * Установить температуру по зоне говорящего
      * CAN-bus принимает температуру * 10 (Ivoka: (int)(10.0f * state))
-     * Например: 24°C > 240
+     * Например: 24°C > 240, 22.5°C > 225. Допустимый диапазон 15.5..30.5 с шагом 0.5
      */
-    fun setTemperatureByZone(zone: String?, temperature: Int): Boolean {
+    fun setTemperatureByZone(zone: String?, temperature: Float): Boolean {
         if (!ensureConnected()) return false
         // Ivoka умножает на 10 перед отправкой: (int)(10.0f * state)
-        val canValue = temperature * 10
+        val canValue = (temperature.coerceIn(TEMP_MIN, TEMP_MAX) * 10).toInt()
 
         return try {
             when (zone) {
@@ -340,14 +375,14 @@ class CanBusServiceManager(private val context: Context) {
      * Открыть все окна
      */
     fun openAllWindows(): Boolean {
-        return setVehicleState(VehicleState.ALL_WINDOW_CONTROL, VALUE_OPEN)
+        return setVehicleState(VehicleState.ALL_WINDOW_CONTROL, WINDOW_OPEN)
     }
 
     /**
      * Закрыть все окна
      */
     fun closeAllWindows(): Boolean {
-        return setVehicleState(VehicleState.ALL_WINDOW_CONTROL, VALUE_CLOSE)
+        return setVehicleState(VehicleState.ALL_WINDOW_CONTROL, WINDOW_CLOSE)
     }
 
     /**

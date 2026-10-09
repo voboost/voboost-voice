@@ -29,6 +29,9 @@ import android.content.pm.ServiceInfo
 import ru.voboost.voice.services.audiopolicy.AudioPolicyServiceManager
 import ru.voboost.voice.audio.IAudioSource
 import ru.voboost.voice.audio.AudioSourceFactory
+import ru.voboost.voice.audio.MultiChannelAudioSource
+import ru.voboost.voice.config.ExternalStoragePaths
+import java.io.File
 import ru.voboost.voice.audio.VolumeManager
 import ru.voboost.voice.services.canbus.handlers.TestCanBusServiceHandler
 import ru.voboost.voice.services.canbus.handlers.VoiceButtonHandler
@@ -58,7 +61,10 @@ class VoboostVoiceService : Service() {
         const val ACTION_CANCEL = "ru.voboost.voice.CANCEL"
         const val ACTION_ACTIVATE = "ru.voboost.voice.ACTIVATE"
         val ASR_ENGINE_TYPE = RecognitionEngine.VOSK
-        val AUDIO_SOURCE_TYPE = AudioSourceFactory.SourceType.ANDROID
+        // Отладка: adb shell am broadcast -a ru.voboost.voice.DUMP_AUDIO --ei seconds 10
+        const val ACTION_DUMP_AUDIO = "ru.voboost.voice.DUMP_AUDIO"
+        const val EXTRA_DUMP_SECONDS = "seconds"
+        private const val DEFAULT_DUMP_SECONDS = 10
     }
 
     // Компоненты системы
@@ -96,6 +102,19 @@ class VoboostVoiceService : Service() {
             if (intent.action == ACTION_CANCEL) {
                 Log.i(TAG, "Cancel request received from Frida")
             }
+        }
+    }
+
+    // Receiver для отладочной записи сырого 6-канального звука (только audio.source = multichannel)
+    private val dumpReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val source = audioSource as? MultiChannelAudioSource
+            if (source == null) {
+                Log.w(TAG, "Dump requires audio.source=multichannel, current: ${audioSource::class.simpleName}")
+                return
+            }
+            val seconds = intent.getIntExtra(EXTRA_DUMP_SECONDS, DEFAULT_DUMP_SECONDS)
+            source.startDump(File(ExternalStoragePaths.baseDir, "dump"), seconds)
         }
     }
 
@@ -147,7 +166,7 @@ class VoboostVoiceService : Service() {
         voceAnimationManager = VoceAnimationManager(this)
         soundEffectManager = SoundEffectManager(this)
         // IAudioSource - создаётся ОДИН раз и передаётся в движок распознавания
-        audioSource = AudioSourceFactory.create(this, AUDIO_SOURCE_TYPE)
+        audioSource = AudioSourceFactory.create(this, configManager.getConfig().audio)
         Log.i(TAG, "IAudioSource created: ${audioSource::class.simpleName}")
         // Volume Manager - управление громкостью
         volumeManager = VolumeManager(this)
@@ -207,6 +226,13 @@ class VoboostVoiceService : Service() {
             registerReceiver(cancelReceiver, filter)
         }
         Log.d(TAG, "CancelReceiver registered")
+        val dumpFilter = IntentFilter(ACTION_DUMP_AUDIO)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(dumpReceiver, dumpFilter, Context.RECEIVER_EXPORTED)
+        }
+        else {
+            registerReceiver(dumpReceiver, dumpFilter)
+        }
 
         // ? Запуск поллинга состояния телефона (до распознавания)
         phoneCallPoller.start()
@@ -259,6 +285,7 @@ class VoboostVoiceService : Service() {
 
         try {
             unregisterReceiver(cancelReceiver)
+            unregisterReceiver(dumpReceiver)
             Log.d(TAG, "CancelReceiver unregistered")
         }
         catch (e: Exception) {

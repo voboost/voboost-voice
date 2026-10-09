@@ -18,7 +18,7 @@ interface ICommandHandler {
 
     companion object {
        val NEGATIVE_RESULT = CommandResult(false)
-       val POSITIVE_RESULT = CommandResult(false)
+       val POSITIVE_RESULT = CommandResult(true)
     }
     /**
      * Выполнить команду

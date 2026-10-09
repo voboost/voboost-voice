@@ -1,0 +1,61 @@
+package ru.voboost.voice.config
+
+import com.google.gson.annotations.SerializedName
+
+/**
+ * Декларативное действие команды (поле "action" в config.json).
+ * Позволяет добавлять команды без написания Kotlin-handler'а.
+ *
+ * Типы (поле "type"):
+ *  - "vehicle_state" — setVehicleState(state, value)
+ *        {"type":"vehicle_state","state":"PAS_WIDOW_CONTROL","value":3}
+ *  - "ac_state"      — setAirConditionState(state, value)
+ *        {"type":"ac_state","state":"AC_FLOW_MODE","value":2}
+ *  - "ac_toggle"     — кнопочный сигнал климата: отправляет 1, только если
+ *                      текущее значение геттера AirCondition (status) != target.
+ *                      Через 300 мс перепроверяет и повторяет один раз (как штатный VehicleAir)
+ *        {"type":"ac_toggle","state":"AC_RECIRC_AIR","status":"getAirCirculationMode","target":1}
+ *  - "ac_adjust"     — относительное изменение: текущее (status) + delta, в пределах [min, max]
+ *        {"type":"ac_adjust","state":"AC_BLOWER","status":"getAirWindSpeed","delta":2,"min":1,"max":8}
+ *  - "bundle"        — setVehicleAndAirConditionBundleState(air, vehicle), ключи — имена enum
+ *        {"type":"bundle","air":{"AC_BLOWER":3},"vehicle":{"ALL_WINDOW_CONTROL":1}}
+ *  - "intent"        — startService / startActivity / sendBroadcast
+ *        {"type":"intent","intent_action":"...","package":"...","component":"service","extras":{"MODE_NAME":"..."}}
+ *  - "query"         — чтение значения в параметр ответа {param}, см. QueryAction
+ *        {"type":"query","source":"vehicle_state","state":"BMS_SOC_DISPLAY","param":"soc"}
+ *  - "sequence"      — последовательность шагов steps с паузой delay_ms после каждого
+ *  - "say"           — ничего не выполняет, только произносит phrases.success
+ *
+ * Общие поля для любого типа:
+ *  - "zones"         — переопределение действия по зоне говорящего
+ *                      (front_left, front_right, second_left, second_right).
+ *                      Ключ "default" — для зон, которых нет в списке.
+ *  - "allowed_zones" — команда разрешена только из этих зон (например, только водителю)
+ */
+data class ActionConfig(@SerializedName("type") val type: String? = null,
+                        @SerializedName("state") val state: String? = null,
+                        @SerializedName("value") val value: Int? = null,
+                        // ac_toggle / ac_adjust
+                        @SerializedName("status") val status: String? = null,
+                        @SerializedName("target") val target: Int? = null,
+                        @SerializedName("delta") val delta: Int? = null,
+                        @SerializedName("min") val min: Int? = null,
+                        @SerializedName("max") val max: Int? = null,
+                        // bundle
+                        @SerializedName("air") val air: Map<String, Int>? = null,
+                        @SerializedName("vehicle") val vehicle: Map<String, Int>? = null,
+                        // intent
+                        @SerializedName("intent_action") val intentAction: String? = null,
+                        @SerializedName("package") val packageName: String? = null,
+                        @SerializedName("component") val component: String? = null,
+                        @SerializedName("extras") val extras: Map<String, Any>? = null,
+                        // query
+                        @SerializedName("source") val source: String? = null,
+                        @SerializedName("param") val param: String? = null,
+                        @SerializedName("scale") val scale: Double? = null,
+                        // sequence
+                        @SerializedName("steps") val steps: List<ActionConfig>? = null,
+                        @SerializedName("delay_ms") val delayMs: Long? = null,
+                        // зоны
+                        @SerializedName("zones") val zones: Map<String, ActionConfig>? = null,
+                        @SerializedName("allowed_zones") val allowedZones: List<String>? = null)

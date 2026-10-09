@@ -15,42 +15,30 @@ import ru.voboost.voice.executor.handlers.aidl.drivingmode.IndividualDrivingMode
 import ru.voboost.voice.executor.handlers.aidl.drivingmode.OffRoadDrivingModeHandler
 import ru.voboost.voice.executor.handlers.aidl.drivingmode.SnowDrivingModeHandler
 import ru.voboost.voice.executor.handlers.aidl.drivingmode.SportDrivingModeHandler
-import ru.voboost.voice.executor.handlers.aidl.scuttle.ChargportOpenHandler
-import ru.voboost.voice.executor.handlers.aidl.scuttle.FuelTankOpenHandler
-import ru.voboost.voice.executor.handlers.aidl.smartmode.ChildSmartModeHandler
-import ru.voboost.voice.executor.handlers.aidl.smartmode.LeisureSmartModeHandler
-import ru.voboost.voice.executor.handlers.aidl.smartmode.RomanticSmartModeHandler
-import ru.voboost.voice.executor.handlers.aidl.smartmode.WashSmartModeHandler
+import ru.voboost.voice.executor.handlers.aidl.smoking.SmokingModeHandler
 import ru.voboost.voice.executor.handlers.aidl.socmode.ElectroSOCModeHandler
 import ru.voboost.voice.executor.handlers.aidl.socmode.HybridSOCModeHandler
 import ru.voboost.voice.executor.handlers.aidl.socmode.SaveSOCModeHandler
-import ru.voboost.voice.executor.handlers.aidl.window.WindowCloseAllHandler
-import ru.voboost.voice.executor.handlers.aidl.window.WindowCloseDriverHandler
-import ru.voboost.voice.executor.handlers.aidl.window.WindowOpenAllHandler
-import ru.voboost.voice.executor.handlers.aidl.window.WindowOpenDriverHandler
+import ru.voboost.voice.executor.handlers.config.ConfigActionHandler
 import ru.voboost.voice.executor.handlers.intent.phone.PhoneCallContactIntentHandler
 import ru.voboost.voice.executor.handlers.intent.phone.PhoneCallNumberIntentHandler
 
 /**
- * Универсальный исполнитель команд через реестр handlers
- * Может работать с любым набором handlers (AIDL, Intent, Shell, микс)
+ * Универсальный исполнитель команд.
  *
- * @param handlers Реестр команд: commandId > ICommandHandler
- * @param isConnectedChecker Функция проверки подключения
+ * Порядок выбора обработчика:
+ * 1. Kotlin-handler из реестра [handlers] — для нетиповой логики (звонки, температура, сценарии)
+ * 2. Декларативное действие "action" из config.json — [ConfigActionHandler]
  */
 class VehicleCommandExecutor(private val context: Context,
                              private val canBusManager: CanBusServiceManager)
     : IVehicleCommandExecutor {
 
+    private val smokingModeHandler = SmokingModeHandler(canBusManager)
+
+    private val configActionHandler = ConfigActionHandler(context, canBusManager)
+
     private val handlers: Map<String, ICommandHandler> = mapOf(
-
-        "window_open" to WindowOpenDriverHandler(canBusManager),
-        "window_close" to WindowCloseDriverHandler(canBusManager),
-        "window_all_open" to WindowOpenAllHandler(canBusManager),
-        "window_all_close" to WindowCloseAllHandler(canBusManager),
-
-        "charge_port_open" to ChargportOpenHandler(canBusManager),
-        "fuel_tank_open" to FuelTankOpenHandler(canBusManager),
 
         "ac_open" to AirConditionerOpenHandler(canBusManager),
         "ac_close" to AirConditionerCloseHandler(canBusManager),
@@ -72,40 +60,31 @@ class VehicleCommandExecutor(private val context: Context,
         "hybrid_soc_mode" to HybridSOCModeHandler(canBusManager),
         "save_soc_mode" to SaveSOCModeHandler(canBusManager),
 
-        //TODO: эти сценарии не работают
-        "wash_smart_mode" to WashSmartModeHandler(canBusManager),
-        "leisure_smart_mode" to LeisureSmartModeHandler(canBusManager),
-        "child_smart_mode" to ChildSmartModeHandler(canBusManager),
-        "romantic_smart_mode" to RomanticSmartModeHandler(canBusManager),
+        "smoking_mode_on" to smokingModeHandler.start,
+        "smoking_mode_off" to smokingModeHandler.stop,
                                                               )
 
     companion object {
         const val TAG = "VehicleCommandExec"
     }
 
-    override val executionMethod: String =
-            handlers.values.firstOrNull()?.let {it.javaClass.simpleName.replace("Handler", "")} ?: "Unknown"
+    override val executionMethod: String = "Mixed"
 
-    override fun executeByCommandId(commandData: CommandData)
-    : CommandResult {
-        if (!canBusManager.isConnected()) {
-            Log.w(TAG, "Not connected")
-            return CommandResult(false)
-        }
+    override fun executeByCommandId(commandData: CommandData): CommandResult {
+        val commandId = commandData.data.id
+        val handler = handlers[commandId]
+                      ?: configActionHandler.takeIf { commandData.data.action != null }
+                      ?: return CommandResult(false).also {
+                          Log.w(TAG, "No handler and no action for command: '$commandId'")
+                      }
 
-        val handler = handlers[commandData.data.id] ?: return CommandResult(false).also {
-            Log.w(TAG,"No handler for command: '${commandData.data.id}'")
-        }
-
-        Log.d(TAG, "Executing: commandId='$commandData.id', handler=${handler.javaClass.simpleName}")
+        Log.d(TAG, "Executing: commandId='$commandId', zone=${commandData.zone}, handler=${handler.javaClass.simpleName}")
         return try {
             handler.execute(commandData)
         }
         catch (e: Exception) {
-            Log.e(TAG, "Exception during command execution: $commandData.id", e)
+            Log.e(TAG, "Exception during command execution: $commandId", e)
             CommandResult(false)
         }
     }
 }
-
-

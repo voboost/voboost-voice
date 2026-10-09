@@ -38,6 +38,7 @@ class IdleState(private val context: StateContext,
         // Очищаем контекст в начале нового цикла распознавания
         context.commandData = null
         context.attemptsCount = 0
+        context.zone = null
         
         recognitionService.setMode(RecognitionService.Mode.KEYWORD)
 
@@ -45,6 +46,7 @@ class IdleState(private val context: StateContext,
                 as RecognitionServiceResult.KeywordDetected
 
         Log.i(TAG, "Keyword detected: '${result.text}' (zone=${result.zone})")
+        context.zone = result.zone
 
         onComplite(StateResult(StateType.ACTIVATED))
     }
