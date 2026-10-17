@@ -3154,6 +3154,6 @@
     ]
   },
   "recorder": {
-    "enabled": false
+    "enabled": true
   }
 }

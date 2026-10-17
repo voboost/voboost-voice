@@ -28,24 +28,35 @@ import java.util.concurrent.Executors
  *   время  STATE  ИМЯ  значение  speed=N
  *   время  RAW    538  0a 1b ...       — сырой кадр камеры MPC_state (0x21A) и 766, только при изменении
  *   время  DOOR / LIGHT / TPMS / BELT / REALITY  поля объекта
+ *   время  WARN   id  фраза  speed=N — озвученное предупреждение ([WarningsManager])
+ *
+ * Ротация: файл до MAX_FILE_BYTES, затем новый; хранятся последние MAX_FILES файлов.
+ * Файлы, writer и счётчик размера — только в потоке executor.
  */
 class CanEventRecorder : ICanBusServiceConnectionCallback {
 
     companion object {
         const val TAG = "CanEventRecorder"
         private const val SPEED_LOG_INTERVAL_MS = 1000L
+        private const val MAX_FILE_BYTES = 10L * 1024 * 1024
+        private const val MAX_FILES = 10
+        private const val FILE_PREFIX = "can_"
+        private const val FILE_SUFFIX = ".log"
     }
 
     private val executor = Executors.newSingleThreadExecutor()
     private var canBusManager: CanBusServiceManager? = null
     private var registered = false
-    @Volatile private var writer: BufferedWriter? = null
+    @Volatile private var recording = false
+    private var writer: BufferedWriter? = null
+    private var fileBytes = 0L
     @Volatile private var speed = 0
     private var lastSpeedLog = 0L
     private val lastRaw = HashMap<Int, String>()
     private val timeFormat = SimpleDateFormat("HH:mm:ss.SSS", Locale.US)
+    private val logDir: File get() = File(ExternalStoragePaths.baseDir, "canlog")
 
-    val isRecording: Boolean get() = writer != null
+    val isRecording: Boolean get() = recording
 
     private val listener = object : CanBusListener() {
         override fun onVehicleStateChanged(vehicle: VehicleState, state: Int) =
@@ -93,10 +104,9 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
 
     @Synchronized
     fun start() {
-        if (isRecording) return
-        val dir = File(ExternalStoragePaths.baseDir, "canlog").apply { mkdirs() }
-        val file = File(dir, "can_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())}.log")
-        writer = BufferedWriter(FileWriter(file))
+        if (recording) return
+        recording = true
+        executor.execute { openNewFile() }
         register()
         // текущие значения ключевых сигналов — точка отсчёта
         canBusManager?.let { m ->
@@ -105,20 +115,20 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
             m.getLightStatus()?.let { write("LIGHT\t${fields(it)}") }
             m.getTPMSInfo()?.let { write("TPMS\t${fields(it)}") }
         }
-        Log.i(TAG, "Recording to ${file.absolutePath}")
     }
 
     @Synchronized
     fun stop() {
-        val w = writer ?: return
-        writer = null
-        executor.execute {
-            runCatching { w.flush(); w.close() }
-        }
+        if (!recording) return
+        recording = false
+        executor.execute { closeFile() }
         if (registered) canBusManager?.unregisterCallback(listener)
         registered = false
         Log.i(TAG, "Recording stopped")
     }
+
+    /** Записать озвученное предупреждение (если идёт запись) */
+    fun noteWarning(ruleId: String, phrase: String) = write("WARN\t$ruleId\t$phrase\tspeed=$speed")
 
     private fun register() {
         if (registered) return
@@ -126,14 +136,48 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
     }
 
     private fun write(line: String) {
-        val w = writer ?: return
-        val stamped = "${timeFormat.format(Date())}\t$line"
+        if (!recording) return
+        val time = System.currentTimeMillis()
         executor.execute {
+            val w = writer ?: return@execute
+            val stamped = "${timeFormat.format(Date(time))}\t$line\n"
             runCatching {
                 w.write(stamped)
-                w.newLine()
                 w.flush()
-            }
+                fileBytes += stamped.toByteArray().size
+                if (fileBytes >= MAX_FILE_BYTES) openNewFile()
+            }.onFailure { Log.e(TAG, "Write error", it) }
+        }
+    }
+
+    // --- Только поток executor ---
+
+    private fun openNewFile() {
+        closeFile()
+        if (!recording) return
+        val dir = logDir.apply { mkdirs() }
+        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date())
+        val file = File(dir, "$FILE_PREFIX$stamp$FILE_SUFFIX")
+        writer = runCatching { BufferedWriter(FileWriter(file)) }
+            .onFailure { Log.e(TAG, "Open error: ${file.absolutePath}", it) }
+            .getOrNull()
+        fileBytes = 0
+        deleteOldFiles()
+        Log.i(TAG, "Recording to ${file.absolutePath}")
+    }
+
+    private fun closeFile() {
+        val w = writer ?: return
+        writer = null
+        runCatching { w.flush(); w.close() }
+    }
+
+    // Имена can_<время>.log сортируются по времени: оставляем последние MAX_FILES
+    private fun deleteOldFiles() {
+        val files = logDir.listFiles { f -> f.name.startsWith(FILE_PREFIX) && f.name.endsWith(FILE_SUFFIX) }
+            ?: return
+        files.sortedBy { it.name }.dropLast(MAX_FILES).forEach { f ->
+            if (f.delete()) Log.i(TAG, "Deleted old log ${f.name}")
         }
     }
 

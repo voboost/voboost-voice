@@ -188,7 +188,8 @@ class VoboostVoiceService : Service() {
         // Voice Button Handler - регистрация обработчика кнопки на руле
         voiceButtonHandler = VoiceButtonHandler(serviceScope, configManager)
         // TSR Speed Limit Handler — регистрируем через callback подключения
-        warningsManager = WarningsManager(serviceScope, configManager.getConfig().warnings, speechService)
+        warningsManager = WarningsManager(serviceScope, configManager.getConfig().warnings, speechService,
+                                          canEventRecorder)
         testCanBusServiceHandler = TestCanBusServiceHandler(speechService)
 
         canBusManager = CanBusServiceManager(this)

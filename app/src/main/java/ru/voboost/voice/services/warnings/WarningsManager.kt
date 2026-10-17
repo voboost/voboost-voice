@@ -23,7 +23,8 @@ import ru.voboost.voice.services.speech.SpeechService
  */
 class WarningsManager(private val scope: CoroutineScope,
                       config: WarningsConfig,
-                      private val speechService: ISpeechService)
+                      private val speechService: ISpeechService,
+                      private val recorder: CanEventRecorder? = null)
     : ICanBusServiceConnectionCallback {
 
     companion object {
@@ -101,6 +102,7 @@ class WarningsManager(private val scope: CoroutineScope,
 
     private fun speak(alert: WarningEngine.Alert) {
         Log.i(TAG, "Warning ${alert.ruleId}: ${alert.phrase}")
+        recorder?.noteWarning(alert.ruleId, alert.phrase)
         val priority = when (alert.priority) {
             "critical" -> SpeechService.PRIOR_CRITICAL
             "high" -> SpeechService.PRIOR_HIGH
