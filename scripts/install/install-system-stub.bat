@@ -21,7 +21,9 @@ REM ============================================================================
 setlocal
 set "ADB=d:\Projects\Android\MM\6.11.1\export\adb\adb.exe"
 set "SCRIPT_DIR=%~dp0"
-set "STUB_APK=%SCRIPT_DIR%stub\build\VoboostVoiceStub.apk"
+set "STUB_APK=%SCRIPT_DIR%stub\VoboostVoiceStub.apk"
+set "APP_APK=%SCRIPT_DIR%..\..\app\build\outputs\apk\debug\app-debug.apk"
+set "APKSIGNER=%LOCALAPPDATA%\Android\Sdk\build-tools\36.1.0\apksigner.bat"
 set "PRIVAPP_XML=%SCRIPT_DIR%stub\privapp-permissions-voboost.xml"
 set "STUB_DIR_DEVICE=/system/priv-app/VoboostVoice"
 set "PRIVAPP_DEVICE=/system/etc/permissions/privapp-permissions-voboost.xml"
@@ -32,9 +34,35 @@ echo  VoboostVoiceAssistant - Системная заглушка
 echo ========================================
 echo.
 
-echo [1/5] Сборка заглушки...
-call "%SCRIPT_DIR%stub\build-stub.bat"
-if errorlevel 1 goto error
+REM Готовая заглушка: stub\VoboostVoiceStub.apk. Пересобирать — только при изменении
+REM privileged-разрешений: stub\build-stub.bat, затем скопировать
+REM stub\build\VoboostVoiceStub.apk в stub\
+echo [1/5] Проверка подписи заглушки...
+if not exist "%STUB_APK%" (
+    echo [ERROR] Нет %STUB_APK% — соберите: stub\build-stub.bat
+    goto error
+)
+if not exist "%APP_APK%" (
+    echo [ERROR] Нет %APP_APK% — сначала соберите приложение: build-project.bat
+    goto error
+)
+REM Подпись заглушки должна совпадать с подписью приложения, иначе при загрузке
+REM система сочтёт установленное приложение несовместимым с системным пакетом
+for /f "tokens=2 delims=:" %%C in ('call "%APKSIGNER%" verify --print-certs "%STUB_APK%" ^| findstr /c:"SHA-256 digest"') do set "STUB_CERT=%%C"
+for /f "tokens=2 delims=:" %%C in ('call "%APKSIGNER%" verify --print-certs "%APP_APK%" ^| findstr /c:"SHA-256 digest"') do set "APP_CERT=%%C"
+if not defined STUB_CERT (
+    echo [ERROR] Не удалось прочитать подпись заглушки
+    goto error
+)
+if not "%STUB_CERT%"=="%APP_CERT%" (
+    echo [ERROR] Подпись заглушки не совпадает с подписью приложения:
+    echo   заглушка:   %STUB_CERT%
+    echo   приложение: %APP_CERT%
+    echo Пересоберите заглушку на этом ПК: stub\build-stub.bat
+    echo и скопируйте stub\build\VoboostVoiceStub.apk в stub\
+    goto error
+)
+echo   [OK] Подпись совпадает:%STUB_CERT%
 echo.
 
 echo [2/5] Root и запись в системный раздел...
