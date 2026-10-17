@@ -27,7 +27,8 @@ data class AppConfig(@SerializedName("version") val version: String = "1.0",
  *                          зона — по громкости микрофонов
  * mic_zones: зона для каждого из 4 микрофонных каналов (порядок каналов в потоке)
  * mic_gains: калибровочные множители громкости каналов
- * output_channel: канал для распознавания (0..3) или -1 — канал зоны говорящего
+ * output_channel: канал для распознавания (0..3), -1 — канал зоны говорящего, -2 — среднее всех микрофонов
+ * output_gain_db: усиление канала для распознавания (сырой поток HOTWORD без AGC очень тихий)
  * speech_threshold_db: порог громкости (dBFS), выше которого кадр считается речью
  * zone_window_ms: окно усреднения громкости для выбора зоны
  */
@@ -38,6 +39,7 @@ data class AudioConfig(@SerializedName("source") val source: String = "android",
                                                                                         "second_right"),
                        @SerializedName("mic_gains") val micGains: List<Float> = listOf(1f, 1f, 1f, 1f),
                        @SerializedName("output_channel") val outputChannel: Int = -1,
+                       @SerializedName("output_gain_db") val outputGainDb: Float = 0f,
                        @SerializedName("speech_threshold_db") val speechThresholdDb: Float = -40f,
                        @SerializedName("zone_window_ms") val zoneWindowMs: Long = 2000)
 

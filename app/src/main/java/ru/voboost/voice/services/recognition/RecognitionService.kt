@@ -52,13 +52,15 @@ class RecognitionService(private val audioSource: IAudioSource,
     private val audioBuffer: AudioBuffer
     private val processingBuffer: ByteArray // переиспользуемый буфер для engine
     private val isRunning = AtomicBoolean(false)
-    private var currentZone: String = MultiChannelAudioSource.ZONE_FRONT_LEFT
+    @Volatile private var currentZone: String = MultiChannelAudioSource.ZONE_FRONT_LEFT
+    // Конец фразы, обнаруженный в аудио-колбэке (зона говорящего); обрабатывается в recognitionLoop
+    @Volatile private var pendingPhraseEndZone: String? = null
     private var timeoutStart: Long = 0
     private var phraseStartedAt: Long = 0 // для отладки/метрик
 
     init {
         val bufferSize = (config.bufferSizeSec * config.sampleRate * (config.bitsPerSample / 8)).toInt()
-        audioBuffer = AudioBuffer(capacityBytes = bufferSize,
+        audioBuffer = AudioBuffer(requestedCapacityBytes = bufferSize,
                                   sampleRate = config.sampleRate,
                                   bitsPerSample = config.bitsPerSample,
                                   silenceThresholdDb = config.silenceThresholdDb,
@@ -81,11 +83,13 @@ class RecognitionService(private val audioSource: IAudioSource,
         recognitionJob = scope.launch {
             try {
                 Log.i(TAG, "Starting recognition")
+                // Колбэк источника (в т.ч. OpenSL-поток libSpeechRecord4Mic) — только буферизация:
+                // распознавание здесь блокирует поток записи (теряется звук) и гоняет Vosk из двух потоков
                 val listener = IAudioSource.Listener { data, bytesRead, zone ->
                     if (isRunning.get() && mode != Mode.MUTED) { // ?? Критический путь: НИКАКИХ аллокаций!
                         val phraseEnded = audioBuffer.put(data, 0, bytesRead)
-                        if (phraseEnded) { // Обнаружен конец фразы — форсируем обработку
-                            forceProcessCurrentPhrase(zone)
+                        if (phraseEnded) { // Обнаружен конец фразы — обработает recognitionLoop
+                            pendingPhraseEndZone = zone
                         }
                         currentZone = zone
                     }
@@ -127,13 +131,19 @@ class RecognitionService(private val audioSource: IAudioSource,
                 timeoutStart = System.currentTimeMillis()
                 continue
             }
-            // 2. Обработка накопленных данных (если есть)
-            if (audioBuffer.hasData(minBytes = config.sampleRate / 10)) { // минимум 100ms
+            // 2. Конец фразы — форсируем обработку
+            val phraseEndZone = pendingPhraseEndZone
+            if (phraseEndZone != null) {
+                pendingPhraseEndZone = null
+                forceProcessCurrentPhrase(phraseEndZone)
+            }
+            // 3. Обработка накопленных данных (если есть)
+            else if (audioBuffer.hasData(minBytes = config.sampleRate / 10)) { // минимум 100ms
                 processAvailableAudio()
             }
             delay(config.processingIntervalMs)
         }
-        // 3. Финальная обработка при остановке
+        // 4. Финальная обработка при остановке
         finalizeRecognition()
     }
 

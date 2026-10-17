@@ -281,6 +281,19 @@ class VoboostVoiceService : Service() {
         Log.d(TAG, "onStartCommand: action=${intent?.action}")
         startForeground(NOTIFICATION_ID, createNotification())
 
+        // intent == null — система перезапустила STICKY-сервис в фоне: без видимой Activity FGS не получает
+        // доступ к микрофону (getInputForAttr: recording not allowed). BootActivity даёт foreground context,
+        // MultiChannelAudioSource повторяет старт и успевает открыть запись. Нужен appop SYSTEM_ALERT_WINDOW=allow.
+        if (intent == null) {
+            try {
+                startActivity(Intent(this, BootActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                Log.i(TAG, "Restarted in background, BootActivity launched for microphone access")
+            }
+            catch (e: Exception) {
+                Log.e(TAG, "Failed to launch BootActivity after restart", e)
+            }
+        }
+
         when (intent?.action) {
             ACTION_ACTIVATE -> {
                 Log.i(TAG, "Activate request received from button")

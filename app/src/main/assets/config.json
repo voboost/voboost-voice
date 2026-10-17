@@ -1,6 +1,15 @@
 {
   "version": "1.0",
   "language": "ru",
+  "audio": {
+    "source": "multichannel",
+    "mic_zones": ["front_left", "front_right", "second_left", "second_right"],
+    "mic_gains": [1.0, 1.0, 1.0, 1.0],
+    "output_channel": -2,
+    "output_gain_db": 20,
+    "speech_threshold_db": -40,
+    "zone_window_ms": 2000
+  },
   "activation": {
     "keyword": "привет воях",
     "alternative_keywords": [

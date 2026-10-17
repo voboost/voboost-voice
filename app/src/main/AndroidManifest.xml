@@ -5,6 +5,12 @@
 
     <!-- ✅ Микрофон (обязательно) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Источник HOTWORD для libSpeechRecord4Mic (4 микрофона). signature|privileged: выдаётся только
+         privileged-приложению — заглушка в /system/priv-app + privapp-permissions (scripts/install/stub).
+         Все privileged-разрешения отсюда должны быть в заглушке и в privapp-permissions-voboost.xml,
+         иначе при ro.control_privapp_permissions=enforce система не загрузится. -->
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_HOTWORD"
+        tools:ignore="ProtectedPermissions" />
     <!-- ✅ Чтение контактов (для звонков по имени) -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- ✅ Доступ к контактам BluetoothPhone -->
@@ -70,6 +76,19 @@
             android:noHistory="true"
             android:exported="true"
             android:stateNotNeeded="true" />
+
+        <!-- ACTION_ASSIST: чтобы пакет подходил под роль ASSISTANT (см. AssistActivity) -->
+        <activity
+            android:name=".AssistActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <!-- ✅ Главный сервис -->
         <service

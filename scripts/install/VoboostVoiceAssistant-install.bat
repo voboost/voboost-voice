@@ -9,7 +9,7 @@ REM    2. Установка APK
 REM    3. Копирует модели (Vosk + Sherpa TTS)
 REM    4. Копирует NLU модель и токенайзер
 REM    5. Копирует config.json
-REM    6. Выдаёт разрешения
+REM    6. Выдаёт разрешения (роль ассистента, appops; CAPTURE_AUDIO_HOTWORD — после install-system-stub.bat)
 REM    7. Запускает сервис
 REM ============================================================================
 
@@ -61,7 +61,7 @@ echo.
 
 REM --- Шаг 4: Установка APK ---
 echo [4/6] Установка APK...
-adb install -g "%APK_PATH%"
+adb install -r -g "%APK_PATH%"
 if errorlevel 1 (
     echo [ERROR] Ошибка установки APK!
     pause
@@ -132,11 +132,12 @@ adb shell "pm grant %PKG% android.permission.READ_CONTACTS" >nul 2>&1
 adb shell "pm grant %PKG% android.permission.SYSTEM_ALERT_WINDOW" >nul 2>&1
 adb shell "pm grant %PKG% android.permission.FOREGROUND_SERVICE" >nul 2>&1
 echo   [OK] Разрешения выданы
+call "%~dp0post-install-grants.bat" adb
 
 REM Останавливаем и запускаем сервис
 adb shell "am force-stop %PKG%" >nul 2>&1
 timeout /t 2 /nobreak >nul
-adb shell "am start-foreground-service --user 0 -n %PKG%/.VoboostVoiceService"
+adb shell "am start -n %PKG%/.BootActivity"
 if errorlevel 1 (
     echo [WARN] Ошибка запуска — возможно нужно подождать ещё несколько секунд
 )

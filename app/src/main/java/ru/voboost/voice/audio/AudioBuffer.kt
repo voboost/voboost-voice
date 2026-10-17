@@ -2,7 +2,6 @@ package ru.voboost.voice.audio
 
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
-import kotlin.math.min
 
 /**
  * Фиксированный кольцевой буфер для аудио + детектор тишины.
@@ -10,10 +9,11 @@ import kotlin.math.min
  * Особенности:
  * - ❌ Нет аллокаций в hot path (фиксированный размер)
  * - ❌ Нет динамического расширения (предсказуемая память)
- * - ✅ Встроенный RMS-based silence detection
+ * - ✅ Встроенный детектор тишины: пик чанка выше max(порог, шум * NOISE_MARGIN);
+ *   уровень шума отслеживается (быстро вниз, медленно вверх) — для потоков без шумоподавления
  * - ✅ Thread-safe через ReentrantLock (быстрее synchronized для частых операций)
  */
-class AudioBuffer(val capacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kHz/16bit mono
+class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kHz/16bit mono
                   private val sampleRate: Int = 16000,
                   private val bitsPerSample: Int = 16,
                   // Параметры детектора тишины
@@ -22,9 +22,13 @@ class AudioBuffer(val capacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kH
                   private val rmsWindowSizeMs: Int = 50 ) { // окно для расчёта RMS
     companion object {
         const val TAG = "AudioBuffer"
+        private const val NOISE_MARGIN = 3.0   // речь — пик выше шума на ~10 дБ
+        private const val NOISE_RISE = 0.002   // скорость роста оценки шума за чанк (~8 с при чанках 16 мс)
         private val LOCK = ReentrantLock()
     }
 
+    // Ёмкость — степень двойки (индексы считаются маской capacityBytes - 1): 8 с = 256000 -> 262144
+    val capacityBytes: Int = Integer.highestOneBit(maxOf(requestedCapacityBytes, 2) - 1) shl 1
     private val buffer = ByteArray(capacityBytes)
     private var head: Int = 0 // откуда читать
     private var tail: Int = 0 // куда писать
@@ -36,8 +40,10 @@ class AudioBuffer(val capacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kH
     private val rmsWindowSamples: Int = (sampleRate * rmsWindowSizeMs) / 1000
 
     // Конверсия порога: dBFS → линейная амплитуда (для 16-bit PCM)
-    private val silenceThresholdLinear =
-            (Short.MAX_VALUE * Math.pow(10.0, silenceThresholdDb / 20.0)).toInt()
+    private var silenceThresholdLinear = thresholdLinear(silenceThresholdDb)
+    private var noiseFloor = -1.0 // пиковый уровень шума; < 0 — ещё не оценён
+
+    private fun thresholdLinear(db: Float) = (Short.MAX_VALUE * Math.pow(10.0, db / 20.0)).toInt()
 
     /**
      * Добавить аудио-данные. Возвращает true, если обнаружен конец фразы (тишина).
@@ -54,7 +60,11 @@ class AudioBuffer(val capacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kH
                 val toWrite = minOf(length - written, space)
                 System.arraycopy(data, offset + written, buffer, tail, toWrite)
                 tail = (tail + toWrite) and (capacityBytes - 1) // быстрый mod для степени двойки
-                size = min(size + toWrite, capacityBytes)
+                size += toWrite
+                if (size > capacityBytes) { // переполнение: самые старые данные перезаписаны
+                    size = capacityBytes
+                    head = tail
+                }
                 written += toWrite
             }
             // 2. Обновляем детектор тишины
@@ -72,29 +82,30 @@ class AudioBuffer(val capacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kH
     }
 
     /**
-     * Проверить, есть ли активность речи в чанке (RMS > порога)
+     * Проверить, есть ли активность речи в чанке: пик выше порога и выше уровня шума
      */
     private fun hasSpeechActivity(data: ByteArray, offset: Int, length: Int): Boolean {
         // Работаем только с 16-bit PCM (2 байта на сэмпл, little-endian)
         if (bitsPerSample != 16) return true // fallback
 
-        var speechDetected = false
+        var peak = 0
         val end = offset + length - 1
 
         var i = offset
         while (i < end) {
-            // Читаем 16-bit sample (little-endian)
-            val sample = (data[i].toInt() and 0xFF) or (data[i + 1].toInt() shl 8)
+            // Читаем 16-bit sample (little-endian, со знаком)
+            val sample = ((data[i].toInt() and 0xFF) or (data[i + 1].toInt() shl 8)).toShort().toInt()
             val amplitude = kotlin.math.abs(sample)
-
-            if (amplitude > silenceThresholdLinear) {
-                speechDetected = true
-                break
-            }
+            if (amplitude > peak) peak = amplitude
             i += 2
         }
 
-        return speechDetected
+        val threshold = maxOf(silenceThresholdLinear.toDouble(), noiseFloor * NOISE_MARGIN)
+        noiseFloor = when {
+            noiseFloor < 0 || peak < noiseFloor -> peak.toDouble()
+            else -> noiseFloor + (peak - noiseFloor) * NOISE_RISE
+        }
+        return peak > threshold
     }
 
     /**
@@ -165,8 +176,7 @@ class AudioBuffer(val capacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек @16kH
         try {
             thresholdDb?.let {
                 silenceThresholdDb = it
-                // Пересчитываем линейный порог
-                // (в реальном коде лучше сделать свойства с setter)
+                silenceThresholdLinear = thresholdLinear(it)
             }
             minDurationMs?.let { minSilenceDurationMs = it }
         } finally {

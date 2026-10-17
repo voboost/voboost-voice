@@ -1,5 +1,11 @@
 package ru.voboost.voice.audio
 
+import android.annotation.SuppressLint
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.SystemClock
 import android.util.Log
 import com.qinggan.audiorecord.record.NativeRecord
 import com.qinggan.audiorecord.record.api.IRecordListener
@@ -21,6 +27,12 @@ import kotlin.math.log10
  *
  * Слушателям отдаётся МОНО (Vosk ожидает 1 канал): канал микрофона зоны говорящего
  * (или фиксированный audio.output_channel). Зона — [EnergyZoneDetector].
+ *
+ * Библиотека пишет с источника HOTWORD (только он даёт все 4 микрофона) — нужен CAPTURE_AUDIO_HOTWORD,
+ * т.е. приложение должно быть privileged (заглушка в /system/priv-app, см. scripts/install/stub).
+ * Библиотека пропатчена (scripts/tools/patch_speech_record.py): выход вместо SIGSEGV при ошибке OpenSL ES.
+ * Native startAudioRecord() всегда возвращает 0, поэтому доступность источника проверяется
+ * пробным AudioRecord до старта, а отсутствие данных после старта — сторожем; при неудаче — повтор.
  */
 class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
@@ -33,9 +45,14 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         const val ZONE_ALL_LOCATION = "all_location"
         const val CHANNEL_COUNT = 6
         const val MIC_COUNT = 4
+        const val OUTPUT_ZONE = -1
+        const val OUTPUT_MIX = -2
         private const val BYTES_PER_SAMPLE = 2
         private const val FRAME_BYTES = CHANNEL_COUNT * BYTES_PER_SAMPLE
         private const val LEVEL_LOG_INTERVAL_MS = 1000L
+        private const val DATA_TIMEOUT_MS = 2000L
+        private const val RETRY_DELAY_MS = 3000L
+        private const val AUDIO_SOURCE_HOTWORD = 1999 // MediaRecorder.AudioSource.HOTWORD (@SystemApi)
     }
 
     private val listeners = CopyOnWriteArrayList<IAudioSource.Listener>()
@@ -47,6 +64,17 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
     @Volatile private var isRecording = false
     @Volatile private var isInitialized = false
+    @Volatile private var wantRecording = false
+    @Volatile private var lastDataMs = 0L
+
+    // Поток для повторных попыток старта и сторожа данных
+    private val controlThread = HandlerThread("MultiChannelAudio").apply { start() }
+    private val controlHandler = Handler(controlThread.looper)
+    private val retryStart = Runnable { startNative() }
+    private val dataWatchdog = Runnable { checkDataFlow() }
+
+    private val outputGain = Math.pow(10.0, config.outputGainDb / 20.0)
+    private val mixGains = DoubleArray(MIC_COUNT) { i -> config.micGains.getOrElse(i) { 1f } * outputGain / MIC_COUNT }
 
     // Переиспользуемые буферы (колбэк native-потока — без лишних аллокаций)
     private var monoBuffer = ByteArray(0)
@@ -54,6 +82,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
     // Отладочный дамп сырого 6-канального потока
     @Volatile private var dumpStream: FileOutputStream? = null
+    private var monoDumpStream: FileOutputStream? = null
     private var dumpBytesLeft = 0L
     private var dumpFile: File? = null
     private val dumpLevelSums = DoubleArray(CHANNEL_COUNT)
@@ -78,7 +107,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
             nativeRecord.addRecordListener(recordListener)
             isInitialized = true
             Log.i(TAG, "Initialized: micZones=${config.micZones}, gains=${config.micGains}, " +
-                       "outputChannel=${config.outputChannel}")
+                       "outputChannel=${config.outputChannel}, outputGainDb=${config.outputGainDb}")
             true
         }
         catch (e: Throwable) { // UnsatisfiedLinkError — библиотека не загрузилась
@@ -90,6 +119,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
     private fun handleOnData(data: ByteArray, length: Int) {
         val frames = length / FRAME_BYTES
         if (frames <= 0) return
+        lastDataMs = SystemClock.elapsedRealtime()
 
         writeDump(data, length)
 
@@ -106,18 +136,30 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         updateDumpLevels(frames)
 
         val zone = zoneDetector.currentZone
-        val channel = if (config.outputChannel in 0 until MIC_COUNT) config.outputChannel
-                      else zoneDetector.micIndexOf(zone)
+        val channel = when {
+            config.outputChannel in 0 until MIC_COUNT -> config.outputChannel
+            config.outputChannel == OUTPUT_MIX -> OUTPUT_MIX
+            else -> zoneDetector.micIndexOf(zone)
+        }
 
-        // Моно: выбранный микрофонный канал
+        // Моно: выбранный микрофонный канал или среднее микрофонов, с усилением
         val monoBytes = frames * BYTES_PER_SAMPLE
         if (monoBuffer.size < monoBytes) monoBuffer = ByteArray(monoBytes)
         for (frame in 0 until frames) {
-            val src = frame * FRAME_BYTES + channel * BYTES_PER_SAMPLE
+            val base = frame * FRAME_BYTES
+            val value = if (channel == OUTPUT_MIX) {
+                var sum = 0.0
+                for (ch in 0 until MIC_COUNT) sum += readSample(data, base + ch * BYTES_PER_SAMPLE) * mixGains[ch]
+                sum
+            }
+            else readSample(data, base + channel * BYTES_PER_SAMPLE) * outputGain
+            val sample = value.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
             val dst = frame * BYTES_PER_SAMPLE
-            monoBuffer[dst] = data[src]
-            monoBuffer[dst + 1] = data[src + 1]
+            monoBuffer[dst] = sample.toByte()
+            monoBuffer[dst + 1] = (sample shr 8).toByte()
         }
+
+        writeMonoDump(monoBytes)
 
         for (listener in listeners) {
             try {
@@ -134,17 +176,67 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
     override fun start() {
         if (!isInitialized && !initialize()) return
-        if (isRecording) return
-        nativeRecord.startRecord()
+        wantRecording = true
+        startNative()
     }
 
+    @Synchronized
+    private fun startNative() {
+        controlHandler.removeCallbacks(retryStart)
+        if (!wantRecording || isRecording) return
+        if (!isMicAvailable()) {
+            Log.w(TAG, "Microphone unavailable, retry in $RETRY_DELAY_MS ms")
+            controlHandler.postDelayed(retryStart, RETRY_DELAY_MS)
+            return
+        }
+        lastDataMs = 0L
+        nativeRecord.startRecord()
+        controlHandler.removeCallbacks(dataWatchdog)
+        controlHandler.postDelayed(dataWatchdog, DATA_TIMEOUT_MS)
+    }
+
+    @Synchronized
+    private fun checkDataFlow() {
+        if (!wantRecording || !isRecording || lastDataMs != 0L) return
+        Log.w(TAG, "No audio data after start, restarting in $RETRY_DELAY_MS ms")
+        nativeRecord.stopRecord()
+        controlHandler.postDelayed(retryStart, RETRY_DELAY_MS)
+    }
+
+    // Пробный AudioRecord с тем же источником, что у библиотеки: если система не даёт микрофон
+    // (нет CAPTURE_AUDIO_HOTWORD, сервис в фоне), не вызываем native-старт
+    @SuppressLint("MissingPermission")
+    private fun isMicAvailable(): Boolean {
+        val minBuffer = AudioRecord.getMinBufferSize(IAudioSource.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
+                                                     AudioFormat.ENCODING_PCM_16BIT)
+        val probe = try {
+            AudioRecord(AUDIO_SOURCE_HOTWORD, IAudioSource.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT, minBuffer)
+        }
+        catch (e: Exception) {
+            Log.w(TAG, "Probe AudioRecord failed", e)
+            return false
+        }
+        return try {
+            probe.state == AudioRecord.STATE_INITIALIZED
+        }
+        finally {
+            probe.release()
+        }
+    }
+
+    @Synchronized
     override fun stop() {
+        wantRecording = false
+        controlHandler.removeCallbacks(retryStart)
+        controlHandler.removeCallbacks(dataWatchdog)
         if (!isRecording) return
         nativeRecord.stopRecord()
     }
 
     override fun release() {
         stop()
+        controlThread.quitSafely()
         stopDump()
         try {
             nativeRecord.release()
@@ -169,7 +261,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
     /**
      * Записать [seconds] секунд сырого 6-канального потока в [dir]
-     * (файл raw6ch_<время>.pcm: s16le, 16000 Гц, 6 каналов).
+     * (файл raw6ch_<время>.pcm: s16le, 16000 Гц, 6 каналов; рядом mono_<время>.pcm — поток для распознавания).
      * Раз в секунду в лог пишется громкость каждого канала (dBFS).
      */
     @Synchronized
@@ -183,7 +275,14 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         dumpLevelSums.fill(0.0)
         dumpLevelFrames = 0
         dumpLastLogMs = System.currentTimeMillis()
-        dumpStream = FileOutputStream(file)
+        dumpStream = try {
+            monoDumpStream = FileOutputStream(File(dir, "mono_$stamp.pcm"))
+            FileOutputStream(file)
+        }
+        catch (e: Exception) {
+            Log.e(TAG, "Dump open error: ${file.absolutePath}", e)
+            return
+        }
         Log.i(TAG, "Dump started: ${file.absolutePath} ($seconds s), recording=$isRecording")
     }
 
@@ -193,6 +292,8 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         dumpStream = null
         try {
             stream.close()
+            monoDumpStream?.close()
+            monoDumpStream = null
         }
         catch (e: Exception) {
             Log.w(TAG, "Dump close error", e)
@@ -211,6 +312,17 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         catch (e: Exception) {
             Log.e(TAG, "Dump write error", e)
             stopDump()
+        }
+    }
+
+    // Моно-поток, уходящий в распознавание (mono_<время>.pcm: s16le, 16000 Гц)
+    private fun writeMonoDump(monoBytes: Int) {
+        if (dumpStream == null) return
+        try {
+            monoDumpStream?.write(monoBuffer, 0, monoBytes)
+        }
+        catch (e: Exception) {
+            Log.e(TAG, "Mono dump write error", e)
         }
     }
 
