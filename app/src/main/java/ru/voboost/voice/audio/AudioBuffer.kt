@@ -24,6 +24,10 @@ class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек 
         const val TAG = "AudioBuffer"
         private const val NOISE_MARGIN = 3.0   // речь — пик выше шума на ~10 дБ
         private const val NOISE_RISE = 0.002   // скорость роста оценки шума за чанк (~8 с при чанках 16 мс)
+        // Речь — устойчивая громкость: счётчик +1 за громкий чанк, -1 за тихий; речь от SPEECH_ONSET (~64 мс).
+        // Одиночные всплески шума салона (несколько в секунду) речью не считаются и не продлевают фразу
+        private const val SPEECH_ONSET = 4
+        private const val ACTIVITY_MAX = 8
         private val LOCK = ReentrantLock()
     }
 
@@ -42,6 +46,7 @@ class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек 
     // Конверсия порога: dBFS → линейная амплитуда (для 16-bit PCM)
     private var silenceThresholdLinear = thresholdLinear(silenceThresholdDb)
     private var noiseFloor = -1.0 // пиковый уровень шума; < 0 — ещё не оценён
+    private var activity = 0 // счётчик громких чанков (см. SPEECH_ONSET)
 
     private fun thresholdLinear(db: Float) = (Short.MAX_VALUE * Math.pow(10.0, db / 20.0)).toInt()
 
@@ -69,7 +74,9 @@ class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек 
             }
             // 2. Обновляем детектор тишины
             val now = System.currentTimeMillis()
-            if (hasSpeechActivity(data, offset, length)) {
+            activity = if (hasSpeechActivity(data, offset, length)) minOf(activity + 1, ACTIVITY_MAX)
+                       else maxOf(activity - 1, 0)
+            if (activity >= SPEECH_ONSET) {
                 lastSpeechTimeMs = now
             }
             // 3. Проверяем, не прошла ли тишина дольше порога
@@ -105,6 +112,9 @@ class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек 
             noiseFloor < 0 || peak < noiseFloor -> peak.toDouble()
             else -> noiseFloor + (peak - noiseFloor) * NOISE_RISE
         }
+        statChunks++
+        if (peak > statPeakMax) statPeakMax = peak
+        if (peak > threshold) statSpeechChunks++
         return peak > threshold
     }
 
@@ -140,6 +150,43 @@ class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек 
         }
     }
 
+    // Отладка детектора: чанки, из них с речью, максимальный пик
+    private var statChunks = 0
+    private var statSpeechChunks = 0
+    private var statPeakMax = 0
+
+    /**
+     * Статистика детектора с прошлого вызова (для лога)
+     */
+    fun takeStats(): String = LOCK.withLock {
+        val text = "speech chunks $statSpeechChunks/$statChunks, peak max $statPeakMax, " +
+            "noise ${noiseFloor.toInt()}, threshold ${maxOf(silenceThresholdLinear.toDouble(), noiseFloor * NOISE_MARGIN).toInt()}"
+        statChunks = 0
+        statSpeechChunks = 0
+        statPeakMax = 0
+        text
+    }
+
+    /**
+     * Была ли речь с последнего сброса
+     */
+    fun hasSpeech(): Boolean = LOCK.withLock { lastSpeechTimeMs > 0 }
+
+    /**
+     * Оставить только последние [bytes] байт (остальное отбросить): предзапись перед началом речи.
+     * Возвращает число отброшенных байт
+     */
+    fun keepLast(bytes: Int): Int {
+        LOCK.withLock {
+            val keep = bytes and 1.inv() // целые 16-bit сэмплы
+            if (size <= keep) return 0
+            val dropped = size - keep
+            head = (head + dropped) and (capacityBytes - 1)
+            size = keep
+            return dropped
+        }
+    }
+
     /**
      * Быстрая проверка: есть ли данные для обработки
      */
@@ -160,6 +207,7 @@ class AudioBuffer(requestedCapacityBytes: Int = 256 * 1024, // 256KB ~ 8 сек 
             tail = 0
             size = 0
             lastSpeechTimeMs = 0
+            activity = 0
             rmsSum = 0
             rmsCount = 0
         } finally {

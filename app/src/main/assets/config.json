@@ -18,7 +18,9 @@
       "вобуст",
       "голосовой помощник"
     ],
-    "button_keycode": 16
+    "button_keycode": 16,
+    "button_only": false,
+    "keyword_full_asr": false
   },
   "speech": {
     "offline": {

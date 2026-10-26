@@ -1,5 +1,6 @@
 package ru.voboost.voice.services.recognition
 
+import android.os.SystemClock
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -25,15 +26,23 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Фраза считается законченной, когда:
  * 1. Обнаружена тишина дольше [minSilenceDurationMs], ИЛИ
  * 2. Истёк таймаут (страховка)
+ *
+ * Ожидание ключевой фразы: в распознаватель идёт только речь (с предзаписью [KEYWORD_PREROLL_MS]),
+ * тишина и ровный шум отбрасываются. [keywordListening] = false (режим «только кнопка»): в KEYWORD
+ * микрофон выключен, слушаем только команду после кнопки.
  */
 class RecognitionService(private val audioSource: IAudioSource,
                          private val recognitionEngine: IRecognitionEngine,
                          private val keywordChecker: NLUKeyword,
-                         private val config: RecognizerServiceConfig = RecognizerServiceConfig.Default)
+                         private val config: RecognizerServiceConfig = RecognizerServiceConfig.Default,
+                         private val keywordListening: Boolean = true)
     : IRecognitionService {
 
     companion object {
         const val TAG = "RecognitionService"
+        // Звук перед первым громким чанком: начало первого слова тише порога
+        private const val KEYWORD_PREROLL_MS = 500
+        private const val KEYWORD_STATS_INTERVAL_MS = 30_000L
     }
 
     enum class Mode {
@@ -68,7 +77,13 @@ class RecognitionService(private val audioSource: IAudioSource,
                                   rmsWindowSizeMs = config.rmsWindowSizeMs)
         // Выделяем буфер для передачи в engine ОДИН РАЗ
         processingBuffer = ByteArray(bufferSize.coerceAtMost(32 * 1024))
+        recognitionEngine.setKeywordMode(mode == Mode.KEYWORD)
     }
+
+    private val keywordPrerollBytes = config.sampleRate * (config.bitsPerSample / 8) * KEYWORD_PREROLL_MS / 1000
+
+    // Микрофон пишет, только когда слушаем: команду или ключевую фразу (не при TTS и не в режиме «только кнопка»)
+    private fun listens(m: Mode): Boolean = m == Mode.COMMAND || (m == Mode.KEYWORD && keywordListening)
 
     override fun start() {
         if (recognitionJob?.isActive == true) {
@@ -86,9 +101,12 @@ class RecognitionService(private val audioSource: IAudioSource,
                 // Колбэк источника (в т.ч. OpenSL-поток libSpeechRecord4Mic) — только буферизация:
                 // распознавание здесь блокирует поток записи (теряется звук) и гоняет Vosk из двух потоков
                 val listener = IAudioSource.Listener { data, bytesRead, zone ->
-                    if (isRunning.get() && mode != Mode.MUTED) { // ?? Критический путь: НИКАКИХ аллокаций!
+                    val current = mode
+                    if (isRunning.get() && listens(current)) { // ?? Критический путь: НИКАКИХ аллокаций!
                         val phraseEnded = audioBuffer.put(data, 0, bytesRead)
-                        if (phraseEnded) { // Обнаружен конец фразы — обработает recognitionLoop
+                        // Обнаружен конец фразы — обработает recognitionLoop; при ожидании ключевой фразы
+                        // только после речи (одна тишина в распознаватель не идёт)
+                        if (phraseEnded && (current != Mode.KEYWORD || audioBuffer.hasSpeech())) {
                             pendingPhraseEndZone = zone
                         }
                         currentZone = zone
@@ -96,7 +114,7 @@ class RecognitionService(private val audioSource: IAudioSource,
                 }
 
                 audioSource.addListener(listener)
-                audioSource.start()
+                if (listens(mode)) audioSource.start()
 
                 try {
                     recognitionLoop()
@@ -121,7 +139,7 @@ class RecognitionService(private val audioSource: IAudioSource,
      */
     private suspend fun recognitionLoop() {
         while (isRunning.get()) {
-            if (mode == Mode.MUTED) {
+            if (!listens(mode)) {
                 delay(config.processingIntervalMs)
                 continue
             }
@@ -137,14 +155,35 @@ class RecognitionService(private val audioSource: IAudioSource,
                 pendingPhraseEndZone = null
                 forceProcessCurrentPhrase(phraseEndZone)
             }
-            // 3. Обработка накопленных данных (если есть)
+            // 3. Ожидание ключевой фразы без речи: держим только предзапись, распознаватель простаивает
+            else if (mode == Mode.KEYWORD && !audioBuffer.hasSpeech()) {
+                keywordDroppedBytes += audioBuffer.keepLast(keywordPrerollBytes)
+            }
+            // 4. Обработка накопленных данных (если есть)
             else if (audioBuffer.hasData(minBytes = config.sampleRate / 10)) { // минимум 100ms
                 processAvailableAudio()
             }
+            logKeywordStats()
             delay(config.processingIntervalMs)
         }
-        // 4. Финальная обработка при остановке
+        // 5. Финальная обработка при остановке
         finalizeRecognition()
+    }
+
+    // Доля звука, ушедшего в распознаватель при ожидании ключевой фразы (остальное отброшено как тишина)
+    private var keywordFedBytes = 0L
+    private var keywordDroppedBytes = 0L
+    private var keywordStatsAt = 0L
+
+    private fun logKeywordStats() {
+        val now = SystemClock.elapsedRealtime()
+        if (now - keywordStatsAt < KEYWORD_STATS_INTERVAL_MS) return
+        keywordStatsAt = now
+        val total = keywordFedBytes + keywordDroppedBytes
+        val stats = audioBuffer.takeStats()
+        if (total > 0) Log.d(TAG, "Keyword: ${keywordFedBytes * 100 / total}% of audio recognized ($stats)")
+        keywordFedBytes = 0
+        keywordDroppedBytes = 0
     }
 
     /**
@@ -156,6 +195,7 @@ class RecognitionService(private val audioSource: IAudioSource,
         // Берём данные в переиспользуемый буфер
         val copied = audioBuffer.take(processingBuffer, maxSize = available)
         if (copied == 0) return
+        if (mode == Mode.KEYWORD) keywordFedBytes += copied
         // Отправляем в engine
         val result = recognitionEngine.acceptWaveform(processingBuffer, 0, copied)
 
@@ -173,16 +213,26 @@ class RecognitionService(private val audioSource: IAudioSource,
      * Форсировать обработку текущей фразы (при обнаружении тишины)
      */
     private fun forceProcessCurrentPhrase(zone: String) {
+        val keywordPhrase = mode == Mode.KEYWORD
+        var finalReceived = false
         // Обрабатываем всё, что есть в буфере
         while (audioBuffer.hasData()) {
             val copied = audioBuffer.take(processingBuffer)
             if (copied == 0) break
+            if (keywordPhrase) keywordFedBytes += copied
 
             val result = recognitionEngine.acceptWaveform(processingBuffer, 0, copied)
             if (result?.isFinal == true && result.text.isNotEmpty()) {
+                finalReceived = true
                 onRecognitionResult(result.copy(zone = zone))
                 break // одна фраза — один финальный результат
             }
+        }
+        // Ожидание ключевой фразы: тишина после фразы в распознаватель не идёт, сам он фразу не закончит —
+        // забираем итог (декодер начинает следующую фразу с чистого состояния)
+        if (keywordPhrase && !finalReceived && mode == Mode.KEYWORD) {
+            val result = recognitionEngine.getFinalResult()
+            if (result != null && result.text.isNotEmpty()) onRecognitionResult(result.copy(zone = zone))
         }
         // Сбрасываем буфер после обработки фразы
         audioBuffer.reset()
@@ -248,22 +298,16 @@ class RecognitionService(private val audioSource: IAudioSource,
     }
 
     override fun setMode(newMode: Mode) {
-        if(newMode != mode)
+        if(listens(newMode))
         {
-            if(newMode == Mode.MUTED)
+            if(!audioSource.isRecording())
             {
-                if(audioSource.isRecording())
-                {
-                    audioSource.stop()
-                }
+                audioSource.start()
             }
-            else
-            {
-                if(!audioSource.isRecording())
-                {
-                    audioSource.start()
-                }
-            }
+        }
+        else if(audioSource.isRecording())
+        {
+            audioSource.stop()
         }
 
         val old = mode
@@ -272,6 +316,7 @@ class RecognitionService(private val audioSource: IAudioSource,
 
         // Сброс при смене режима
         audioBuffer.reset()
+        recognitionEngine.setKeywordMode(newMode == Mode.KEYWORD)
         recognitionEngine.reset()
         timeoutStart = System.currentTimeMillis()
         phraseStartedAt = if (newMode != Mode.MUTED) System.currentTimeMillis() else 0

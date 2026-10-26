@@ -51,6 +51,10 @@ data class ActivationConfig(
     @SerializedName("alternative_keywords") val alternativeKeywords: List<String> = listOf("окей вобуст",
                                                                                            "привет вобуст"),
     @SerializedName("button_keycode") val buttonKeycode: Int = 16,
+    // Только кнопка: в простое микрофон и распознавание выключены (ключевая фраза не слушается)
+    @SerializedName("button_only") val buttonOnly: Boolean = false,
+    // Ключевая фраза полным распознаванием вместо грамматики из фраз: дороже по CPU
+    @SerializedName("keyword_full_asr") val keywordFullAsr: Boolean = false,
                            )
 
 /**

@@ -7,6 +7,7 @@ import ru.voboost.voice.audio.IAudioSource
 import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.engine.sherpa.SherpaModelLoader
 import ru.voboost.voice.engine.sherpa.SherpaRecognitionEngine
+import ru.voboost.voice.engine.vosk.KeywordGrammar
 import ru.voboost.voice.engine.vosk.VoskModelLoader
 import ru.voboost.voice.engine.vosk.VoskRecognitionEngine
 import ru.voboost.voice.nlu.NLUKeyword
@@ -32,6 +33,7 @@ object RecognitionServiceFactory {
                audioSource: IAudioSource,
                configManager: ConfigManager): IRecognitionService {
         val keywordChecker = NLUKeyword(configManager)
+        val activation = configManager.getConfig().activation
 
         val recognitionEngine = when (engine) {
             RecognitionEngine.VOSK -> {
@@ -42,7 +44,15 @@ object RecognitionServiceFactory {
                     throw IllegalArgumentException("Expected Vosk Model, got ${model::class.simpleName}")
                 }
                 val recognizer = Recognizer(model, 16000f)
-                VoskRecognitionEngine(recognizer)
+                // Ключевая фраза — распознаватель с грамматикой на той же модели (не нужен в режиме «только кнопка»)
+                val keywordRecognizer =
+                    if (activation.buttonOnly || activation.keywordFullAsr) null
+                    else {
+                        val grammar = KeywordGrammar.build(listOf(activation.keyword) + activation.alternativeKeywords)
+                        Log.i(TAG, "Keyword grammar: $grammar")
+                        Recognizer(model, 16000f, grammar)
+                    }
+                VoskRecognitionEngine(recognizer, keywordRecognizer)
             }
 
             RecognitionEngine.SHERPA -> {
@@ -57,6 +67,7 @@ object RecognitionServiceFactory {
         }
         return RecognitionService(audioSource = audioSource,
                                   recognitionEngine = recognitionEngine,
-                                  keywordChecker = keywordChecker)
+                                  keywordChecker = keywordChecker,
+                                  keywordListening = !activation.buttonOnly)
     }
 }

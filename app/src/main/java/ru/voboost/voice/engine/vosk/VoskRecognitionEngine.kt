@@ -14,13 +14,20 @@ import org.vosk.Recognizer
  *
  * НЕ управляет состоянием, НЕ работает с IAudioSource
  * Только PCM > Text
+ *
+ * [keywordRecognizer] — распознаватель с грамматикой из ключевых фраз для ожидания активации:
+ * декодер в разы легче полного, полный [commandRecognizer] работает только для команд
  */
-class VoskRecognitionEngine(private val recognizer: Recognizer)
+class VoskRecognitionEngine(private val commandRecognizer: Recognizer,
+                            private val keywordRecognizer: Recognizer? = null)
     : IRecognitionEngine {
 
     companion object {
         const val TAG = "VoskStream"
     }
+
+    // Активный распознаватель; меняется только под recognizerLock
+    private var recognizer: Recognizer = commandRecognizer
 
     @Volatile
     private var needsRecreation = false
@@ -106,12 +113,25 @@ class VoskRecognitionEngine(private val recognizer: Recognizer)
     }
 
     /**
+     * Ожидание ключевой фразы: распознаватель с грамматикой (если есть), иначе полный
+     */
+    override fun setKeywordMode(enabled: Boolean) {
+        synchronized(recognizerLock) {
+            val next = if (enabled) keywordRecognizer ?: commandRecognizer else commandRecognizer
+            if (next === recognizer) return
+            recognizer = next
+            needsRecreation = true // новый распознаватель начинает с чистого состояния
+        }
+    }
+
+    /**
      * Освободить ресурсы
      */
     override fun release() {
         synchronized(recognizerLock) {
             try {
-                recognizer.close()
+                commandRecognizer.close()
+                keywordRecognizer?.close()
             }
             catch (e: Exception) {
                 Log.e(TAG, "Error releasing recognizer", e)

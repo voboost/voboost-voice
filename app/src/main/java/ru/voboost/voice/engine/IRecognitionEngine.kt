@@ -8,4 +8,6 @@ interface IRecognitionEngine {
     fun getFinalResult(): RecognitionEngineResult?
     fun reset()
     fun release()
+    // Ожидание ключевой фразы: движок может взять облегчённый распознаватель
+    fun setKeywordMode(enabled: Boolean) {}
 }
