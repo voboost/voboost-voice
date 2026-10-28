@@ -26,7 +26,12 @@ data class StateContext(var commandData: CommandData? = null,
                         // Фраза для повтора (null — "Не понял, повторите")
                         var retryPhrase: ConfigManager.PhraseType? = null,
                         // Ожидание следующей команды после ответа (без ключевой фразы)
-                        var followUp: Boolean = false)
+                        var followUp: Boolean = false,
+                        // Предложение ассистента (StateMachine.suggest): свой вопрос и ответ обратно
+                        var suggestion: Suggestion? = null) {
+
+    class Suggestion(val question: String, val onAnswer: (Boolean) -> Unit)
+}
 
 
 

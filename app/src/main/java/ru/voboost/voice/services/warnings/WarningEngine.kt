@@ -12,16 +12,19 @@ import ru.voboost.voice.config.WarningsConfig
  * Правило срабатывает, когда условие держится [WarningRule.delayMs]; повторно — только после того,
  * как условие пропало и вернулось (или через repeat_sec, если задан), и не чаще cooldown_sec.
  * Правило с [WarningRule.from] срабатывает только на переходе from -> values.
+ * Значение, побывавшее между тиками (импульс 0,1 с, например AC_PoorOUTAirQuality), тоже считается.
+ * Правило с [WarningRule.suggest] после отказа ([decline]) молчит decline_cooldown_sec.
  */
 class WarningEngine(config: WarningsConfig) {
 
-    data class Alert(val ruleId: String, val phrase: String, val priority: String)
+    data class Alert(val ruleId: String, val phrase: String, val priority: String, val suggest: String? = null)
 
     private class Track {
         var since = NONE         // с какого момента условие выполняется
         var armed = true         // можно срабатывать (условие пропадало)
         var lastFired = Long.MIN_VALUE / 2
         var transitionAt = NONE  // момент перехода from -> values
+        var declinedUntil = NONE // предложение отклонено — молчим до этого момента
     }
 
     private val rules = if (config.enabled) {
@@ -29,6 +32,8 @@ class WarningEngine(config: WarningsConfig) {
     } else emptyList()
 
     private val states = HashMap<String, Int>()
+    private val pulses = HashMap<String, MutableSet<Int>>() // значения между тиками
+    private val ac = HashMap<String, Int>()
     private val doors = HashMap<String, Int>()
     private val tpms = HashMap<String, Float>()
     private val tracks = HashMap<String, Track>()
@@ -43,6 +48,7 @@ class WarningEngine(config: WarningsConfig) {
         val prev = states[name]
         states[name] = value
         if (prev == value) return
+        pulses.getOrPut(name) { HashSet() } += value
         for (rule in rules) {
             if (rule.type == "state" && rule.state == name && rule.from != null &&
                 prev != null && prev in rule.from && value in rule.values) {
@@ -53,6 +59,20 @@ class WarningEngine(config: WarningsConfig) {
 
     fun onSpeed(value: Int) {
         speed = value
+    }
+
+    fun onAc(values: Map<String, Int>) {
+        ac.putAll(values)
+    }
+
+    /** Срабатывание правила [ruleId] без условий — для проверки фразы и предложения (adb TEST_WARNING) */
+    fun alertFor(ruleId: String): Alert? =
+        rules.firstOrNull { it.id == ruleId }?.let { Alert(it.id, it.phrase, it.priority, it.suggest) }
+
+    /** Предложение правила [ruleId] отклонено: не предлагать decline_cooldown_sec */
+    fun decline(ruleId: String, now: Long) {
+        val rule = rules.firstOrNull { it.id == ruleId } ?: return
+        track(ruleId).declinedUntil = now + rule.declineCooldownSec * 1000L
     }
 
     fun onDoors(values: Map<String, Int>) {
@@ -83,12 +103,15 @@ class WarningEngine(config: WarningsConfig) {
                 }
             }
         }
+        pulses.clear()
         return alerts
     }
 
     private fun evaluateState(rule: WarningRule, now: Long): Alert? {
         val name = rule.state ?: return null
-        val value = states[name] ?: return null
+        val current = states[name] ?: return null
+        // импульс между тиками: значение из values успело прийти и уйти
+        val value = pulses[name]?.firstOrNull { it in rule.values } ?: current
         val matches = value in rule.values && commonConditions(rule)
         val phrase = rule.phrases?.get(value.toString()) ?: rule.phrase
         if (rule.from == null) return level(rule, rule.id, matches, now, phrase, value)
@@ -123,15 +146,17 @@ class WarningEngine(config: WarningsConfig) {
 
     private fun fire(rule: WarningRule, track: Track, now: Long, phrase: String, value: Int?): Alert? {
         if (now - track.lastFired < rule.cooldownSec * 1000L) return null
+        if (track.declinedUntil != NONE && now < track.declinedUntil) return null
         track.lastFired = now
         track.armed = false
         if (phrase.isBlank()) return null
         val text = phrase.replace("{value}", value?.toString() ?: "").replace("{speed}", speed.toString())
-        return Alert(rule.id, text, rule.priority)
+        return Alert(rule.id, text, rule.priority, rule.suggest)
     }
 
     private fun commonConditions(rule: WarningRule): Boolean {
         if (speed < rule.minSpeed) return false
+        if (rule.requiresAc?.all { (field, allowed) -> ac[field]?.let { it in allowed } ?: false } == false) return false
         return rule.requires?.all { (state, allowed) -> states[state]?.let { it in allowed } ?: false } ?: true
     }
 

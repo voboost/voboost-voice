@@ -68,6 +68,8 @@ class VoboostVoiceService : Service() {
         const val ACTION_DUMP_AUDIO = "ru.voboost.voice.DUMP_AUDIO"
         const val EXTRA_DUMP_SECONDS = "seconds"
         const val EXTRA_DUMP_LABEL = "label"
+        // Отладка правила предупреждений: adb shell am broadcast -a ru.voboost.voice.TEST_WARNING --es rule <id>
+        const val ACTION_TEST_WARNING = "ru.voboost.voice.TEST_WARNING"
         private const val DEFAULT_DUMP_SECONDS = 10
         // Самописец CAN: adb shell am broadcast -a ru.voboost.voice.CAN_RECORD --ez on true
         const val ACTION_CAN_RECORD = "ru.voboost.voice.CAN_RECORD"
@@ -120,6 +122,12 @@ class VoboostVoiceService : Service() {
     private val canRecordReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.getBooleanExtra(EXTRA_CAN_RECORD_ON, true)) canEventRecorder.start() else canEventRecorder.stop()
+        }
+    }
+
+    private val testWarningReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            intent.getStringExtra("rule")?.let { warningsManager?.trigger(it) }
         }
     }
 
@@ -233,6 +241,7 @@ class VoboostVoiceService : Service() {
                                     phraseLog = phraseLog)
         Log.i(TAG, "State Machine initialized")
         voiceButtonHandler?.stateMachine = stateMachine
+        warningsManager?.suggester = { commandId, question, onAnswer -> stateMachine.suggest(commandId, question, onAnswer) }
 
         canBusManager.connect()
         if (configManager.getConfig().recorder.enabled) canEventRecorder.start()
@@ -266,6 +275,13 @@ class VoboostVoiceService : Service() {
         }
         else {
             registerReceiver(dumpReceiver, dumpFilter)
+        }
+        val testWarningFilter = IntentFilter(ACTION_TEST_WARNING)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(testWarningReceiver, testWarningFilter, Context.RECEIVER_EXPORTED)
+        }
+        else {
+            registerReceiver(testWarningReceiver, testWarningFilter)
         }
 
         // ? Запуск поллинга состояния телефона (до распознавания)
@@ -333,6 +349,7 @@ class VoboostVoiceService : Service() {
         try {
             unregisterReceiver(cancelReceiver)
             unregisterReceiver(dumpReceiver)
+            unregisterReceiver(testWarningReceiver)
             unregisterReceiver(canRecordReceiver)
             Log.d(TAG, "CancelReceiver unregistered")
         }

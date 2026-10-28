@@ -38,9 +38,11 @@ class ConfirmationState(private val context: StateContext,
         }
         Log.i(TAG, "Entering CONFIRMATION IState for: ${commandData.data.id}")
         recognitionService.setMode(RecognitionService.Mode.COMMAND)
-        // Спрашиваем подтверждение
+        // Спрашиваем подтверждение; предложение ассистента — со своим вопросом, ответ уходит обратно
+        val suggestion = context.suggestion
+        context.suggestion = null
         val config = configManager.getCommandById(commandData.data.id)
-        val question = nluEngine.getConfirmationQuestion(config)
+        val question = suggestion?.question ?: nluEngine.getConfirmationQuestion(config)
         if (question.isNotEmpty()) {
             speechService.enqueueAsync(question)
         }
@@ -56,19 +58,23 @@ class ConfirmationState(private val context: StateContext,
                 val answer = result.text.lowercase().trim()
                 if (nluEngine.isConfirmationYes(answer, config)) {
                     Log.i(TAG, "Confirmation: YES")
+                    suggestion?.onAnswer?.invoke(true)
                     onComplite(StateResult(StateType.EXECUTING_COMMAND))
                 }
                 else {
                     Log.i(TAG, "Confirmation: NO")
+                    suggestion?.onAnswer?.invoke(false)
                     onComplite(StateResult(StateType.IDLE))
                 }
             }
             is RecognitionServiceResult.Timeout -> {
                 Log.w(TAG, "Confirmation timeout")
+                suggestion?.onAnswer?.invoke(false)
                 onComplite(StateResult(StateType.IDLE))
             }
             is RecognitionServiceResult.Error -> {
                 Log.e(TAG, "Confirmation error: ${result.message}")
+                suggestion?.onAnswer?.invoke(false)
                 onComplite(StateResult(StateType.COMMAND_ERROR))
             }
             else -> {

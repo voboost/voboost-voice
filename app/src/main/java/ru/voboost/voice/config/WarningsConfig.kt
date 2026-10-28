@@ -24,8 +24,13 @@ data class WarningsConfig(@SerializedName("enabled") val enabled: Boolean = true
  * (например, включённый в настройках переключатель), [delay_ms] — условие должно держаться
  * (защита от дребезга), [cooldown_sec] — не чаще, [repeat_sec] — повторять, пока условие держится.
  *
+ * [requires_ac] — поля климата (AirCondition, имена как в самописце CAN: "airCirculationMode": [1]).
+ *
  * Фраза: [phrase] или [phrases] по значению ("2": "..."); подстановки {value}, {speed}.
  * priority: "critical" | "high" | "normal" | "low"
+ *
+ * Предложение действия: [suggest] — id команды; фраза становится вопросом "да/нет" (если ассистент свободен),
+ * "да" — команда выполняется; "нет" или молчание — правило молчит [decline_cooldown_sec].
  */
 data class WarningRule(@SerializedName("id") val id: String = "",
                        @SerializedName("enabled") val enabled: Boolean = true,
@@ -35,6 +40,7 @@ data class WarningRule(@SerializedName("id") val id: String = "",
                        @SerializedName("values") val values: List<Int> = emptyList(),
                        @SerializedName("from") val from: List<Int>? = null,
                        @SerializedName("requires") val requires: Map<String, List<Int>>? = null,
+                       @SerializedName("requires_ac") val requiresAc: Map<String, List<Int>>? = null,
                        @SerializedName("fields") val fields: Map<String, String>? = null,
                        @SerializedName("threshold") val threshold: Float? = null,
                        @SerializedName("min_speed") val minSpeed: Int = 0,
@@ -43,7 +49,9 @@ data class WarningRule(@SerializedName("id") val id: String = "",
                        @SerializedName("repeat_sec") val repeatSec: Int = 0,
                        @SerializedName("priority") val priority: String = "high",
                        @SerializedName("phrase") val phrase: String = "",
-                       @SerializedName("phrases") val phrases: Map<String, String>? = null)
+                       @SerializedName("phrases") val phrases: Map<String, String>? = null,
+                       @SerializedName("suggest") val suggest: String? = null,
+                       @SerializedName("decline_cooldown_sec") val declineCooldownSec: Int = 3600)
 
 /**
  * Самописец CAN-событий для исследования (знаки, светофоры, смысл значений).

@@ -3018,6 +3018,29 @@
     "disabled_groups": [],
     "rules": [
       {
+        "id": "poor_outside_air_recirc",
+        "enabled": true,
+        "group": "suggest",
+        "type": "state",
+        "state": "AC_PoorOUTAirQuality",
+        "values": [
+          1
+        ],
+        "requires_ac": {
+          "airSWStatus": [
+            1
+          ],
+          "airCirculationMode": [
+            1
+          ]
+        },
+        "min_speed": 5,
+        "cooldown_sec": 600,
+        "decline_cooldown_sec": 3600,
+        "suggest": "ac_recirc_on",
+        "phrase": "Воздух снаружи загрязнён. Включить рециркуляцию?"
+      },
+      {
         "id": "speed_over_limit",
         "enabled": true,
         "group": "speed",

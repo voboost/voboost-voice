@@ -2,6 +2,7 @@ package ru.voboost.voice.services.warnings
 
 import android.os.SystemClock
 import android.util.Log
+import com.qinggan.canbus.AirCondition
 import com.qinggan.canbus.CanBusListener
 import com.qinggan.canbus.DoorStatus
 import com.qinggan.canbus.TPMSInfo
@@ -37,6 +38,12 @@ class WarningsManager(private val scope: CoroutineScope,
     private var registered = false
     private var tickJob: Job? = null
 
+    /**
+     * Предложение действия (правило с suggest): (команда, вопрос, ответ) -> прозвучало ли (ассистент свободен).
+     * Задаёт сервис — StateMachine.suggest.
+     */
+    var suggester: ((commandId: String, question: String, onAnswer: (Boolean) -> Unit) -> Boolean)? = null
+
     private val listener = object : CanBusListener() {
         override fun onVehicleStateChanged(vehicle: VehicleState, state: Int) {
             synchronized(engine) { engine.onState(vehicle.name, state, now()) }
@@ -52,6 +59,10 @@ class WarningsManager(private val scope: CoroutineScope,
 
         override fun onTPMSInfoChange(tpmsInfo: TPMSInfo) {
             synchronized(engine) { engine.onTpms(tires(tpmsInfo)) }
+        }
+
+        override fun onAirConditionChanged(airCondition: AirCondition) {
+            synchronized(engine) { engine.onAc(intFields(airCondition)) }
         }
     }
 
@@ -77,6 +88,12 @@ class WarningsManager(private val scope: CoroutineScope,
 
     override fun handlerConnectionFailed(canBusServiceManager: CanBusServiceManager, error: String) {}
 
+    /** Отладка: озвучить/предложить правило [ruleId] без проверки условий */
+    fun trigger(ruleId: String) {
+        val alert = synchronized(engine) { engine.alertFor(ruleId) }
+        if (alert == null) Log.w(TAG, "No rule: $ruleId") else speak(alert)
+    }
+
     fun release() {
         tickJob?.cancel()
         tickJob = null
@@ -97,12 +114,21 @@ class WarningsManager(private val scope: CoroutineScope,
             }
             manager.getDoorStatus()?.let { engine.onDoors(doors(it)) }
             manager.getTPMSInfo()?.let { engine.onTpms(tires(it)) }
+            manager.getAirCondition()?.let { engine.onAc(intFields(it)) }
         }
     }
 
     private fun speak(alert: WarningEngine.Alert) {
         Log.i(TAG, "Warning ${alert.ruleId}: ${alert.phrase}")
         recorder?.noteWarning(alert.ruleId, alert.phrase)
+        alert.suggest?.let { commandId ->
+            val asked = suggester?.invoke(commandId, alert.phrase) { accepted ->
+                Log.i(TAG, "Suggestion ${alert.ruleId}: ${if (accepted) "accepted" else "declined"}")
+                if (!accepted) synchronized(engine) { engine.decline(alert.ruleId, now()) }
+            } ?: false
+            if (!asked) Log.i(TAG, "Suggestion ${alert.ruleId} skipped: assistant busy")
+            return
+        }
         val priority = when (alert.priority) {
             "critical" -> SpeechService.PRIOR_CRITICAL
             "high" -> SpeechService.PRIOR_HIGH
@@ -120,6 +146,15 @@ class WarningsManager(private val scope: CoroutineScope,
     private fun tires(info: TPMSInfo): Map<String, Float> = mapOf(
         "fl" to info.mLeftFrontTirePressureValue, "fr" to info.mRightFrontTirePressureValue,
         "rl" to info.mLeftRearTirePressureValue, "rr" to info.mRightRearTirePressureValue)
+
+    // Числовые поля AirCondition по именам (как в самописце CAN): "airCirculationMode" -> 1
+    private fun intFields(obj: Any): Map<String, Int> =
+        obj.javaClass.declaredFields
+            .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) && it.type == Int::class.javaPrimitiveType }
+            .associate { f ->
+                f.isAccessible = true
+                f.name to f.getInt(obj)
+            }
 
     private fun now() = SystemClock.elapsedRealtime()
 }

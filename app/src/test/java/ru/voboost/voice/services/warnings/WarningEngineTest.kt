@@ -75,4 +75,46 @@ class WarningEngineTest {
         assertEquals(1, alerts.size)
         assertTrue(alerts[0].phrase.startsWith("Низкое давление в переднем левом колесе: 1"))
     }
+
+    private val poorAir = WarningRule(id = "air", group = "suggest", state = "AC_PoorOUTAirQuality", values = listOf(1),
+                                      requiresAc = mapOf("airCirculationMode" to listOf(1)), minSpeed = 5,
+                                      cooldownSec = 600, declineCooldownSec = 3600, suggest = "ac_recirc_on",
+                                      phrase = "Воздух снаружи загрязнён. Включить рециркуляцию?")
+
+    @Test
+    fun pulseBetweenTicksFiresSuggestion() {
+        val e = engine(poorAir)
+        e.onSpeed(40)
+        e.onAc(mapOf("airCirculationMode" to 1))
+        e.onState("AC_PoorOUTAirQuality", 0, 0)
+        assertTrue(e.tick(500).isEmpty())
+        e.onState("AC_PoorOUTAirQuality", 1, 600)  // импульс 0,1 с — между тиками
+        e.onState("AC_PoorOUTAirQuality", 0, 700)
+        val alerts = e.tick(1_000)
+        assertEquals(listOf("ac_recirc_on"), alerts.map { it.suggest })
+        assertTrue("импульс учтён один раз", e.tick(1_500).isEmpty())
+    }
+
+    @Test
+    fun suggestionNeedsAcStateAndRespectsDecline() {
+        val e = engine(poorAir)
+        e.onSpeed(40)
+        e.onAc(mapOf("airCirculationMode" to 0))   // рециркуляция уже включена
+        e.onState("AC_PoorOUTAirQuality", 1, 0)
+        assertTrue(e.tick(100).isEmpty())
+        e.onState("AC_PoorOUTAirQuality", 0, 200)
+        e.tick(300)
+        e.onAc(mapOf("airCirculationMode" to 1))
+        e.onState("AC_PoorOUTAirQuality", 1, 1_000)
+        assertEquals(1, e.tick(1_100).size)
+        e.decline("air", 1_200)
+        e.onState("AC_PoorOUTAirQuality", 0, 1_300)
+        e.tick(1_400)
+        e.onState("AC_PoorOUTAirQuality", 1, 700_000)  // после cooldown, но в пределах отказа
+        assertTrue("после 'нет' молчим час", e.tick(700_100).isEmpty())
+        e.onState("AC_PoorOUTAirQuality", 0, 700_200)
+        e.tick(700_300)
+        e.onState("AC_PoorOUTAirQuality", 1, 3_700_000)
+        assertEquals(1, e.tick(3_700_100).size)
+    }
 }

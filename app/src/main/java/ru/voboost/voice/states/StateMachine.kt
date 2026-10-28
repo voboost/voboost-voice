@@ -5,6 +5,7 @@ import kotlinx.coroutines.*
 import ru.voboost.voice.SoundEffectManager
 import ru.voboost.voice.audio.VolumeManager
 import ru.voboost.voice.config.ConfigManager
+import ru.voboost.voice.executor.CommandData
 import ru.voboost.voice.executor.IVehicleCommandExecutor
 import ru.voboost.voice.nlu.INLUEngine
 import ru.voboost.voice.services.logging.PhraseLog
@@ -43,7 +44,7 @@ class StateMachine(private val scope: CoroutineScope,
                    voceAnimationManager: VoceAnimationManager,
                    volumeManager: VolumeManager,
                    speechService: ISpeechService,
-                   configManager: ConfigManager,
+                   private val configManager: ConfigManager,
                    nluEngine: INLUEngine,
                    vehicleCommandExecutor: IVehicleCommandExecutor,
                    soundEffectManager: SoundEffectManager,
@@ -57,10 +58,9 @@ class StateMachine(private val scope: CoroutineScope,
     private var mainJob: Job? = null
     @Volatile private var currentState: IState? = null
     @Volatile private var executionJob: Job? = null
+    private val stateContext = StateContext()
 
     init {
-        val stateContext = StateContext()
-
         states[StateType.IDLE] = IdleState(stateContext,
                                            recognitionService,
                                            voceAnimationManager,
@@ -198,6 +198,27 @@ class StateMachine(private val scope: CoroutineScope,
                 transitionTo(StateType.IDLE)
             }
         }
+    }
+
+    /**
+     * Ассистент сам предлагает команду [commandId] вопросом [question] ("да/нет" — ConfirmationState).
+     * Только когда ассистент свободен (ждёт ключевую фразу); иначе false — предложение не прозвучало.
+     * [onAnswer] — true: согласились (команда выполняется), false: отказ или молчание.
+     */
+    fun suggest(commandId: String, question: String, onAnswer: (Boolean) -> Unit): Boolean {
+        if (currentState !== states[StateType.IDLE]) return false
+        val command = configManager.getCommandById(commandId) ?: run {
+            Log.e(TAG, "Suggest: unknown command $commandId")
+            return false
+        }
+        Log.i(TAG, "Suggest $commandId: $question")
+        scope.launch {
+            if (currentState !== states[StateType.IDLE]) return@launch onAnswer(false)
+            stateContext.commandData = CommandData(command, phrase = question)
+            stateContext.suggestion = StateContext.Suggestion(question, onAnswer)
+            transitionTo(StateType.CONFIRMATION)
+        }
+        return true
     }
 
     /**
