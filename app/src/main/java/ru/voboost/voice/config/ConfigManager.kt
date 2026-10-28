@@ -20,6 +20,7 @@ class ConfigManager private constructor(private val context: Context) {
     companion object {
         const val TAG = "ConfigManager"
         private const val ASSET_CONFIG = "config.json"
+        private const val SCENARIOS_FILE = "scenarios.json"
 
         @SuppressLint("StaticFieldLeak")
         @Volatile
@@ -44,10 +45,39 @@ class ConfigManager private constructor(private val context: Context) {
 
         val loadedConfig = loadConfigFile() ?: loadAssetConfig()
         if (loadedConfig != null) {
-            config = loadedConfig
-            return loadedConfig
+            // Сценарии первыми: при совпадении точных шаблонов побеждает первая команда, фраза сценария важнее
+            val withScenarios = loadedConfig.copy(commands = loadScenarios(loadedConfig.commands) + loadedConfig.commands)
+            config = withScenarios
+            return withScenarios
         }
         return createDefaultConfig()
+    }
+
+    /**
+     * Сценарии из scenarios.json (карта -> APK) как команды. Пропускаются: выключенные, с id существующей
+     * команды; шаги со ссылкой на неизвестную команду — только предупреждение в лог.
+     */
+    private fun loadScenarios(commands: List<CommandConfig>): List<CommandConfig> {
+        val file = try {
+            gson.fromJson(readResource(SCENARIOS_FILE), ScenariosFile::class.java)
+        }
+        catch (e: Exception) {
+            Log.w(TAG, "No scenarios loaded: ${e.message}")
+            return emptyList()
+        }
+        val ids = commands.map { it.id }.toSet()
+        val result = file.scenarios.filter { it.enabled }.mapNotNull { scenario ->
+            if (scenario.id.isBlank() || scenario.id in ids) {
+                Log.e(TAG, "Scenario skipped: id '${scenario.id}' is empty or used by a command")
+                return@mapNotNull null
+            }
+            scenario.steps.mapNotNull { it.command }.filter { it !in ids }.forEach {
+                Log.w(TAG, "Scenario '${scenario.id}': unknown command '$it'")
+            }
+            scenario.toCommand()
+        }
+        Log.i(TAG, "Scenarios loaded: ${result.map { it.id }}")
+        return result
     }
 
     private fun loadAssetConfig(): AppConfig? = try {

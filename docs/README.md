@@ -262,6 +262,7 @@ scripts/install/copy-config-to-sdcard.bat
 Типы действий описаны в `app/src/main/java/ru/voboost/voice/config/ActionConfig.kt`.
 Ограничения (место говорящего, передача, скорость, сигналы машины, переспрос) —
 [SETUP/COMMAND_RESTRICTIONS.md](SETUP/COMMAND_RESTRICTIONS.md).
+Несколько действий одной фразой — сценарии в `scenarios.json`, см. [SETUP/SCENARIOS.md](SETUP/SCENARIOS.md).
 
 ### API ключи (опционально)
 

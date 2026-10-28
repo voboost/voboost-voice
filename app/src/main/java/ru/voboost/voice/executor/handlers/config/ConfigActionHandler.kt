@@ -20,7 +20,10 @@ import java.util.Calendar
  * Описание типов и формата — см. [ActionConfig].
  */
 class ConfigActionHandler(private val context: Context,
-                          private val canBusManager: CanBusServiceManager) : ICommandHandler {
+                          private val canBusManager: CanBusServiceManager,
+                          // Выполнение другой команды по id (тип "command", шаги сценариев): id, зона, параметры
+                          private val commandRunner: (String, String, Map<String, String>) -> Boolean =
+                              { _, _, _ -> false }) : ICommandHandler {
 
     private val mediaPlayback = MediaPlayback(context)
 
@@ -66,7 +69,9 @@ class ConfigActionHandler(private val context: Context,
         if (!checkRestrictions(resolved, zone, params)) return false
 
         Log.d(TAG, "Execute type=${resolved.type}, state=${resolved.state}, value=${resolved.value}, zone=$zone")
-        return when (resolved.type) {
+        val type = resolved.type ?: if (resolved.command != null) "command" else null
+        return when (type) {
+            "command" -> runCommand(resolved, zone)
             "vehicle_state" -> setVehicleState(resolved, phraseParams)
             "ac_state" -> setAcState(resolved, phraseParams)
             "ac_toggle" -> acToggle(resolved)
@@ -141,6 +146,13 @@ class ConfigActionHandler(private val context: Context,
             if (value !in allowed) return "$name=$value, allowed=$allowed"
         }
         return null
+    }
+
+    // === Другая команда ===
+
+    private fun runCommand(action: ActionConfig, zone: String): Boolean {
+        val id = action.command ?: return false.also { Log.e(TAG, "command step without id") }
+        return commandRunner(id, action.zone ?: zone, action.params ?: emptyMap())
     }
 
     // === Музыка ===
@@ -363,7 +375,15 @@ class ConfigActionHandler(private val context: Context,
                             phraseParams: Map<String, String>): Boolean {
         var allOk = true
         for (step in action.steps ?: emptyList()) {
-            allOk = executeAction(step, zone, params, phraseParams) && allOk
+            if (step.optional == true) {
+                // Причина отказа необязательного шага не должна попасть в ответ
+                if (!executeAction(step, zone, mutableMapOf(), phraseParams)) {
+                    Log.i(TAG, "Optional step skipped: ${step.command ?: step.type}")
+                }
+            }
+            else {
+                allOk = executeAction(step, zone, params, phraseParams) && allOk
+            }
             step.delayMs?.let { Thread.sleep(it) }
         }
         return allOk

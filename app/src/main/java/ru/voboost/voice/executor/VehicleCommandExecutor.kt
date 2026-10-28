@@ -44,7 +44,10 @@ class VehicleCommandExecutor(private val context: Context,
 
     private val smokingModeHandler = SmokingModeHandler(canBusManager)
 
-    private val configActionHandler = ConfigActionHandler(context, canBusManager)
+    private val configActionHandler = ConfigActionHandler(context, canBusManager, ::runNested)
+
+    // Глубина вложенных команд (сценарий -> команда -> ...): защита от зацикливания в конфиге
+    private val nestingDepth = ThreadLocal.withInitial { 0 }
 
     private val handlers: Map<String, ICommandHandler> = mapOf(
 
@@ -74,6 +77,7 @@ class VehicleCommandExecutor(private val context: Context,
 
     companion object {
         const val TAG = "VehicleCommandExec"
+        private const val MAX_NESTING = 3
     }
 
     override val executionMethod: String = "Mixed"
@@ -90,6 +94,24 @@ class VehicleCommandExecutor(private val context: Context,
 
     override fun isAllowed(commandData: CommandData): Boolean =
         handlers[commandData.data.id] != null || configActionHandler.isAllowed(commandData)
+
+    /** Команда как шаг сценария: без записи в историю отмены, ответ говорит сценарий */
+    private fun runNested(id: String, zone: String, params: Map<String, String>): Boolean {
+        val command = configManager.getCommandById(id)
+                      ?: return false.also { Log.e(TAG, "Nested command not found: '$id'") }
+        val depth = nestingDepth.get()
+        if (depth >= MAX_NESTING) {
+            Log.e(TAG, "Nested command depth exceeded at '$id'")
+            return false
+        }
+        nestingDepth.set(depth + 1)
+        try {
+            return execute(CommandData(data = command, phrase = "", zone = zone, params = params)).result
+        }
+        finally {
+            nestingDepth.set(depth)
+        }
+    }
 
     private fun execute(commandData: CommandData): CommandResult {
         val commandId = commandData.data.id

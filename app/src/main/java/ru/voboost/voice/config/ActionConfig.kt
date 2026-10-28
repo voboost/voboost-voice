@@ -35,7 +35,11 @@ import com.google.gson.annotations.SerializedName
  *  - "media_play"    — включить плеер (переключить источник): подключение к его MediaBrowserService и play()
  *        {"type":"media_play","package":"ru.yandex.music",
  *         "media_service":"ru.yandex.music.common.media.mediabrowser.MusicBrowserService"}
- *  - "sequence"      — последовательность шагов steps с паузой delay_ms после каждого
+ *  - "command"       — выполнить другую команду по id (тип можно не указывать, если задан command);
+ *                      zone — для какого места (по умолчанию место говорящего), params — параметры команды
+ *        {"command":"seat_heat_on","zone":"front_right"}
+ *  - "sequence"      — последовательность шагов steps с паузой delay_ms после каждого;
+ *                      optional у шага — его неудача не делает последовательность неудачной
  *  - "say"           — ничего не выполняет, только произносит phrases.success
  *
  * query source: vehicle_state, ac, ambient_temperature, time, date,
@@ -83,9 +87,14 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // media_key / media_play (package — общее с intent)
                         @SerializedName("key") val key: String? = null,
                         @SerializedName("media_service") val mediaService: String? = null,
+                        // command
+                        @SerializedName("command") val command: String? = null,
+                        @SerializedName("zone") val zone: String? = null,
+                        @SerializedName("params") val params: Map<String, String>? = null,
                         // sequence
                         @SerializedName("steps") val steps: List<ActionConfig>? = null,
                         @SerializedName("delay_ms") val delayMs: Long? = null,
+                        @SerializedName("optional") val optional: Boolean? = null,
                         // зоны
                         @SerializedName("zones") val zones: Map<String, ActionConfig>? = null,
                         @SerializedName("allowed_zones") val allowedZones: List<String>? = null,
