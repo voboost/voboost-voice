@@ -278,14 +278,16 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
     /**
      * Записать [seconds] секунд сырого 6-канального потока в [dir]
-     * (файл raw6ch_<время>.pcm: s16le, 16000 Гц, 6 каналов; рядом mono_<время>.pcm — поток для распознавания).
+     * (файл raw6ch_<время>[_label].pcm: s16le, 16000 Гц, 6 каналов; рядом mono_… — поток для распознавания).
+     * [label] — метка в имени файла (место при калибровке зоны: front_left, …), только буквы, цифры и _.
      * Раз в секунду в лог пишется громкость каждого канала (dBFS).
      */
     @Synchronized
-    fun startDump(dir: File, seconds: Int) {
+    fun startDump(dir: File, seconds: Int, label: String? = null) {
         stopDump()
         dir.mkdirs()
-        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+        val suffix = label?.filter { it.isLetterOrDigit() || it == '_' }?.takeIf { it.isNotEmpty() }?.let { "_$it" } ?: ""
+        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + suffix
         val file = File(dir, "raw6ch_$stamp.pcm")
         dumpFile = file
         dumpBytesLeft = seconds.toLong() * IAudioSource.SAMPLE_RATE * FRAME_BYTES

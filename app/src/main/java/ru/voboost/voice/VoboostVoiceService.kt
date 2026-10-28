@@ -63,9 +63,11 @@ class VoboostVoiceService : Service() {
         const val ACTION_CANCEL = "ru.voboost.voice.CANCEL"
         const val ACTION_ACTIVATE = "ru.voboost.voice.ACTIVATE"
         val ASR_ENGINE_TYPE = RecognitionEngine.VOSK
-        // Отладка: adb shell am broadcast -a ru.voboost.voice.DUMP_AUDIO --ei seconds 10
+        // Отладка: adb shell am broadcast -a ru.voboost.voice.DUMP_AUDIO --ei seconds 10 [--es label front_left]
+        // (голосом — команда audio_dump в config.json)
         const val ACTION_DUMP_AUDIO = "ru.voboost.voice.DUMP_AUDIO"
         const val EXTRA_DUMP_SECONDS = "seconds"
+        const val EXTRA_DUMP_LABEL = "label"
         private const val DEFAULT_DUMP_SECONDS = 10
         // Самописец CAN: adb shell am broadcast -a ru.voboost.voice.CAN_RECORD --ez on true
         const val ACTION_CAN_RECORD = "ru.voboost.voice.CAN_RECORD"
@@ -129,7 +131,7 @@ class VoboostVoiceService : Service() {
                 return
             }
             val seconds = intent.getIntExtra(EXTRA_DUMP_SECONDS, DEFAULT_DUMP_SECONDS)
-            source.startDump(File(ExternalStoragePaths.baseDir, "dump"), seconds)
+            source.startDump(File(ExternalStoragePaths.baseDir, "dump"), seconds, intent.getStringExtra(EXTRA_DUMP_LABEL))
         }
     }
 

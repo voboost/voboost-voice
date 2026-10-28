@@ -2984,6 +2984,31 @@
         "success": "Включаю музыку с телефона",
         "failure": "Не получилось включить музыку с телефона. Телефон подключён?"
       }
+    },
+    {
+      "id": "audio_dump",
+      "enabled": true,
+      "patterns": [
+        "запиши звук",
+        "запиши шум",
+        "сделай запись звука",
+        "запиши звук в салоне",
+        "запиши шум в салоне"
+      ],
+      "action": {
+        "type": "intent",
+        "intent_action": "ru.voboost.voice.DUMP_AUDIO",
+        "package": "ru.voboost.voice",
+        "component": "broadcast",
+        "extras": {
+          "seconds": 20,
+          "label": "drive"
+        }
+      },
+      "phrases": {
+        "success": "Записываю звук",
+        "failure": "Не получилось записать звук"
+      }
     }
   ],
   "warnings": {
