@@ -2,36 +2,33 @@ package ru.voboost.voice.services.warnings
 
 import android.os.Bundle
 import android.util.Log
+import com.qinggan.canbus.AirCondition
 import com.qinggan.canbus.CanBusListener
 import com.qinggan.canbus.DoorStatus
+import com.qinggan.canbus.GearState
 import com.qinggan.canbus.LightStatus
 import com.qinggan.canbus.RealityWarningInfo
 import com.qinggan.canbus.SeatBelt
 import com.qinggan.canbus.TPMSInfo
 import com.qinggan.canbus.VehicleState
-import ru.voboost.voice.config.ExternalStoragePaths
+import com.qinggan.canbus.WindowStatus
 import ru.voboost.voice.services.canbus.CanBusServiceManager
 import ru.voboost.voice.services.canbus.ICanBusServiceConnectionCallback
-import java.io.BufferedWriter
-import java.io.File
-import java.io.FileWriter
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.concurrent.Executors
+import ru.voboost.voice.services.logging.RotatingLogFile
 
 /**
  * Самописец CAN-событий для исследования: какие сигналы и значения приходят в поездке
- * (знаки ограничения скорости, светофоры, ACC/ICA, DMS, ремни, двери, шины).
+ * (знаки ограничения скорости, светофоры, ACC/ICA, DMS, ремни, двери, шины, климат).
  *
  * Пишет в /storage/emulated/0/Android/data/ru.voboost.voice/files/canlog/can_<время>.log строки:
  *   время  STATE  ИМЯ  значение  speed=N
  *   время  RAW    538  0a 1b ...       — сырой кадр камеры MPC_state (0x21A) и 766, только при изменении
  *   время  DOOR / LIGHT / TPMS / BELT / REALITY  поля объекта
+ *   время  AC / WINDOW  поля объекта — только при изменении (климат: рециркуляция, качество воздуха)
+ *   время  GEAR  Parking / Drive / ...;  RAIN  уровень дождя
  *   время  WARN   id  фраза  speed=N — озвученное предупреждение ([WarningsManager])
  *
- * Ротация: файл до MAX_FILE_BYTES, затем новый; хранятся последние MAX_FILES файлов.
- * Файлы, writer и счётчик размера — только в потоке executor.
+ * Ротация: файл до MAX_FILE_BYTES, затем новый; хранятся последние MAX_FILES файлов ([RotatingLogFile]).
  */
 class CanEventRecorder : ICanBusServiceConnectionCallback {
 
@@ -40,21 +37,17 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
         private const val SPEED_LOG_INTERVAL_MS = 1000L
         private const val MAX_FILE_BYTES = 10L * 1024 * 1024
         private const val MAX_FILES = 10
-        private const val FILE_PREFIX = "can_"
-        private const val FILE_SUFFIX = ".log"
     }
 
-    private val executor = Executors.newSingleThreadExecutor()
+    private val log = RotatingLogFile("canlog", "can_", MAX_FILE_BYTES, MAX_FILES, TAG)
     private var canBusManager: CanBusServiceManager? = null
     private var registered = false
     @Volatile private var recording = false
-    private var writer: BufferedWriter? = null
-    private var fileBytes = 0L
     @Volatile private var speed = 0
     private var lastSpeedLog = 0L
     private val lastRaw = HashMap<Int, String>()
-    private val timeFormat = SimpleDateFormat("HH:mm:ss.SSS", Locale.US)
-    private val logDir: File get() = File(ExternalStoragePaths.baseDir, "canlog")
+    // Последняя записанная строка по типу события: климат и окна приходят часто и без изменений
+    private val lastFields = HashMap<String, String>()
 
     val isRecording: Boolean get() = recording
 
@@ -88,6 +81,10 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
         override fun onRealityWarningInfoChange(realityWarningInfo: RealityWarningInfo) =
             write("REALITY\t${fields(realityWarningInfo)}")
         override fun onRealityWarningInfoChanged(key: Int, value: Int) = write("REALITY_KV\t$key\t$value")
+        override fun onAirConditionChanged(airCondition: AirCondition) = writeIfChanged("AC", fields(airCondition))
+        override fun onWindowsStatusChanged(state: WindowStatus) = writeIfChanged("WINDOW", fields(state))
+        override fun onGearStatusChanged(gear: GearState) = write("GEAR\t${gear.name}\tspeed=$speed")
+        override fun onRainFallLevelChanged(rainfallLevel: Int) = write("RAIN\t$rainfallLevel\tspeed=$speed")
     }
 
     override fun handlerConnected(canBusServiceManager: CanBusServiceManager) {
@@ -106,7 +103,8 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
     fun start() {
         if (recording) return
         recording = true
-        executor.execute { openNewFile() }
+        synchronized(lastFields) { lastFields.clear() }
+        log.open()
         register()
         // текущие значения ключевых сигналов — точка отсчёта
         canBusManager?.let { m ->
@@ -114,6 +112,9 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
             m.getDoorStatus()?.let { write("DOOR\t${fields(it)}") }
             m.getLightStatus()?.let { write("LIGHT\t${fields(it)}") }
             m.getTPMSInfo()?.let { write("TPMS\t${fields(it)}") }
+            m.getGearStatus()?.let { write("GEAR\t${it.name}") }
+            m.getAirCondition()?.let { writeIfChanged("AC", fields(it)) }
+            m.getWindowStatus()?.let { writeIfChanged("WINDOW", fields(it)) }
         }
     }
 
@@ -121,7 +122,7 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
     fun stop() {
         if (!recording) return
         recording = false
-        executor.execute { closeFile() }
+        log.close()
         if (registered) canBusManager?.unregisterCallback(listener)
         registered = false
         Log.i(TAG, "Recording stopped")
@@ -136,49 +137,15 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
     }
 
     private fun write(line: String) {
-        if (!recording) return
-        val time = System.currentTimeMillis()
-        executor.execute {
-            val w = writer ?: return@execute
-            val stamped = "${timeFormat.format(Date(time))}\t$line\n"
-            runCatching {
-                w.write(stamped)
-                w.flush()
-                fileBytes += stamped.toByteArray().size
-                if (fileBytes >= MAX_FILE_BYTES) openNewFile()
-            }.onFailure { Log.e(TAG, "Write error", it) }
+        if (recording) log.write(line)
+    }
+
+    private fun writeIfChanged(type: String, fields: String) {
+        synchronized(lastFields) {
+            if (lastFields[type] == fields) return
+            lastFields[type] = fields
         }
-    }
-
-    // --- Только поток executor ---
-
-    private fun openNewFile() {
-        closeFile()
-        if (!recording) return
-        val dir = logDir.apply { mkdirs() }
-        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date())
-        val file = File(dir, "$FILE_PREFIX$stamp$FILE_SUFFIX")
-        writer = runCatching { BufferedWriter(FileWriter(file)) }
-            .onFailure { Log.e(TAG, "Open error: ${file.absolutePath}", it) }
-            .getOrNull()
-        fileBytes = 0
-        deleteOldFiles()
-        Log.i(TAG, "Recording to ${file.absolutePath}")
-    }
-
-    private fun closeFile() {
-        val w = writer ?: return
-        writer = null
-        runCatching { w.flush(); w.close() }
-    }
-
-    // Имена can_<время>.log сортируются по времени: оставляем последние MAX_FILES
-    private fun deleteOldFiles() {
-        val files = logDir.listFiles { f -> f.name.startsWith(FILE_PREFIX) && f.name.endsWith(FILE_SUFFIX) }
-            ?: return
-        files.sortedBy { it.name }.dropLast(MAX_FILES).forEach { f ->
-            if (f.delete()) Log.i(TAG, "Deleted old log ${f.name}")
-        }
+        write("$type\t$fields")
     }
 
     /** Все поля объекта CanBus в виде "имя=значение" */

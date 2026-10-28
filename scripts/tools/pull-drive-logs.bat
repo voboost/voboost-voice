@@ -5,7 +5,8 @@ REM  Снятие логов поездки (без перезагрузки м�
 REM ============================================================================
 REM  Забирает в logs\drive_<дата_время>\:
 REM    canlog\         — самописец CAN (config.json "recorder": enabled=true):
-REM                      STATE/SPEED/RAW/... и WARN — озвученные предупреждения
+REM                      STATE/SPEED/RAW/AC/GEAR/... и WARN — озвученные предупреждения
+REM    phraselog\      — распознанные команды и статус NLU ("recorder": phrases=true)
 REM    logcat_main.txt — то, что осталось в кольцевом буфере logcat (минуты)
 REM    logcat_crash.txt
 REM    warnings.txt    — строки WarningsManager/CanEventRecorder из logcat
@@ -21,15 +22,19 @@ for /f "delims=" %%T in ('powershell -NoProfile -Command "Get-Date -Format yyyyM
 set "OUT=%~dp0..\..\logs\drive_%STAMP%"
 mkdir "%OUT%" 2>nul
 
-echo [1/3] Root...
+echo [1/4] Root...
 %ADB% root >nul 2>&1
 %ADB% wait-for-device
 
-echo [2/3] Самописец CAN...
+echo [2/4] Самописец CAN...
 %ADB% pull %DEVICE_DIR%/canlog "%OUT%"
 if errorlevel 1 echo   [WARN] Нет canlog — самописец выключен? config.json: "recorder": { "enabled": true }
 
-echo [3/3] logcat...
+echo [3/4] Лог фраз...
+%ADB% pull %DEVICE_DIR%/phraselog "%OUT%"
+if errorlevel 1 echo   [WARN] Нет phraselog — config.json: "recorder": { "phrases": true }
+
+echo [4/4] logcat...
 %ADB% logcat -d -v threadtime > "%OUT%\logcat_main.txt"
 %ADB% logcat -d -b crash -v threadtime > "%OUT%\logcat_crash.txt"
 findstr /c:"WarningsManager" /c:"CanEventRecorder" "%OUT%\logcat_main.txt" > "%OUT%\warnings.txt"

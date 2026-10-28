@@ -7,6 +7,7 @@ import ru.voboost.voice.audio.VolumeManager
 import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.executor.IVehicleCommandExecutor
 import ru.voboost.voice.nlu.INLUEngine
+import ru.voboost.voice.services.logging.PhraseLog
 import ru.voboost.voice.services.recognition.IRecognitionService
 import ru.voboost.voice.services.speech.ISpeechService
 import ru.voboost.voice.states.state.ActivatedState
@@ -46,7 +47,8 @@ class StateMachine(private val scope: CoroutineScope,
                    nluEngine: INLUEngine,
                    vehicleCommandExecutor: IVehicleCommandExecutor,
                    soundEffectManager: SoundEffectManager,
-                   toastMessengerManager: ToastMessengerManager) {
+                   toastMessengerManager: ToastMessengerManager,
+                   phraseLog: PhraseLog) {
     companion object {
         const val TAG = "StateMachine"
     }
@@ -74,7 +76,8 @@ class StateMachine(private val scope: CoroutineScope,
                                                                     recognitionService,
                                                                     configManager,
                                                                     nluEngine,
-                                                                    vehicleCommandExecutor)
+                                                                    vehicleCommandExecutor,
+                                                                    phraseLog)
 
         states[StateType.CONFIRMATION] = ConfirmationState(stateContext,
                                                            recognitionService,

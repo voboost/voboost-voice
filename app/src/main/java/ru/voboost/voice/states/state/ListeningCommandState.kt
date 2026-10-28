@@ -1,6 +1,7 @@
 package ru.voboost.voice.states.state
 
 import android.util.Log
+import ru.voboost.voice.services.logging.PhraseLog
 import ru.voboost.voice.services.recognition.RecognitionService
 import ru.voboost.voice.services.recognition.RecognitionServiceResult
 import kotlinx.coroutines.flow.first
@@ -24,7 +25,8 @@ class ListeningCommandState(private val context: StateContext,
                             private var recognitionService: IRecognitionService,
                             private var configManager: ConfigManager,
                             private var nluEngine: INLUEngine,
-                            private val vehicleCommandExecutor: IVehicleCommandExecutor)
+                            private val vehicleCommandExecutor: IVehicleCommandExecutor,
+                            private val phraseLog: PhraseLog)
     : BaseState() {
 
     companion object {
@@ -54,6 +56,7 @@ class ListeningCommandState(private val context: StateContext,
                     val nlu = nluEngine.parseCommands(commandText, contextCmd)
                     // Зона из фразы ("пассажиру") важнее зоны говорящего
                     val commands = nlu.commands.map { it.copy(zone = it.zone ?: commandZone) }
+                    phraseLog.note(nlu.status.name, commandZone, commandText, commands.map { it.data.id })
                     Log.i(TAG, "NLU: ${nlu.status} ${commands.map { it.data.id }}")
 
                     when (nlu.status) {

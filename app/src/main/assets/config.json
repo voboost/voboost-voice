@@ -3209,6 +3209,7 @@
     ]
   },
   "recorder": {
-    "enabled": true
+    "enabled": true,
+    "phrases": true
   }
 }

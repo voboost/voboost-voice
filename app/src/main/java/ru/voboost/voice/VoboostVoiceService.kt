@@ -17,6 +17,7 @@ import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import ru.voboost.voice.config.ConfigManager
+import ru.voboost.voice.services.logging.PhraseLog
 import ru.voboost.voice.services.speech.SpeechServiceFactory
 import ru.voboost.voice.ui.VoceAnimationManager
 import ru.voboost.voice.services.canbus.CanBusServiceManager
@@ -91,6 +92,7 @@ class VoboostVoiceService : Service() {
     private var warningsManager: WarningsManager? = null
     // Самописец CAN-событий для исследования сигналов
     private val canEventRecorder = CanEventRecorder()
+    private val phraseLog = PhraseLog()
     private var testCanBusServiceHandler: TestCanBusServiceHandler? = null
     // Phone Call Poller - поллинг состояния телефона через AudioPolicyManager
     private lateinit var phoneCallPoller: PhoneCallPoller
@@ -225,12 +227,14 @@ class VoboostVoiceService : Service() {
                                     configManager = configManager,
                                     nluEngine = nluEngine,
                                     vehicleCommandExecutor = vehicleCommandExecutor,
-                                    toastMessengerManager = toastMessengerManager)
+                                    toastMessengerManager = toastMessengerManager,
+                                    phraseLog = phraseLog)
         Log.i(TAG, "State Machine initialized")
         voiceButtonHandler?.stateMachine = stateMachine
 
         canBusManager.connect()
         if (configManager.getConfig().recorder.enabled) canEventRecorder.start()
+        if (configManager.getConfig().recorder.phrases) phraseLog.start()
         audioPolicyManager.connect()
 
         // Регистрируем receiver
@@ -354,6 +358,7 @@ class VoboostVoiceService : Service() {
         warningsManager = null
         canBusManager.unregisterConnectionCallback(canEventRecorder)
         canEventRecorder.stop()
+        phraseLog.stop()
         // Останавливаем Phone Call Poller
         phoneCallPoller.stop()
         Log.d(TAG, "PhoneCallPoller stopped")
