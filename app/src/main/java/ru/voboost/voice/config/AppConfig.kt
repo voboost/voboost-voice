@@ -31,6 +31,7 @@ data class AppConfig(@SerializedName("version") val version: String = "1.0",
  * output_gain_db: усиление канала для распознавания (сырой поток HOTWORD без AGC очень тихий)
  * speech_threshold_db: порог громкости (dBFS), выше которого кадр считается речью
  * zone_window_ms: окно усреднения громкости для выбора зоны
+ * apm: обработка WebRTC (только multichannel), см. [ApmConfig]
  */
 data class AudioConfig(@SerializedName("source") val source: String = "android",
                        @SerializedName("mic_zones") val micZones: List<String> = listOf("front_left",
@@ -41,7 +42,21 @@ data class AudioConfig(@SerializedName("source") val source: String = "android",
                        @SerializedName("output_channel") val outputChannel: Int = -1,
                        @SerializedName("output_gain_db") val outputGainDb: Float = 0f,
                        @SerializedName("speech_threshold_db") val speechThresholdDb: Float = -40f,
-                       @SerializedName("zone_window_ms") val zoneWindowMs: Long = 2000)
+                       @SerializedName("zone_window_ms") val zoneWindowMs: Long = 2000,
+                       @SerializedName("apm") val apm: ApmConfig = ApmConfig())
+
+/**
+ * WebRTC Audio Processing для многоканального источника
+ *
+ * enabled: включить обработку (output_gain_db тогда применяется после неё, с ограничителем)
+ * echo_cancel: AEC3 по опорным каналам ch4/ch5 (сигнал динамиков)
+ * noise_suppression: -1 — выкл, 0..3 — слабое, умеренное, сильное, очень сильное
+ * high_pass: фильтр низких частот (гул двигателя и дороги)
+ */
+data class ApmConfig(@SerializedName("enabled") val enabled: Boolean = false,
+                     @SerializedName("echo_cancel") val echoCancel: Boolean = true,
+                     @SerializedName("noise_suppression") val noiseSuppression: Int = 2,
+                     @SerializedName("high_pass") val highPass: Boolean = true)
 
 /**
  * Конфигурация активации

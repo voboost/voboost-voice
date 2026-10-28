@@ -27,6 +27,7 @@ import kotlin.math.log10
  *
  * Слушателям отдаётся МОНО (Vosk ожидает 1 канал): канал микрофона зоны говорящего
  * (или фиксированный audio.output_channel). Зона — [EnergyZoneDetector].
+ * При audio.apm.enabled моно проходит [WebRtcApm]: AEC по ch4/ch5, шумоподавление, усиление output_gain_db.
  *
  * Библиотека пишет с источника HOTWORD (только он даёт все 4 микрофона) — нужен CAPTURE_AUDIO_HOTWORD,
  * т.е. приложение должно быть privileged (заглушка в /system/priv-app, см. scripts/install/stub).
@@ -50,6 +51,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         private const val BYTES_PER_SAMPLE = 2
         private const val FRAME_BYTES = CHANNEL_COUNT * BYTES_PER_SAMPLE
         private const val LEVEL_LOG_INTERVAL_MS = 1000L
+        private const val APM_STATS_INTERVAL_MS = 10_000L
         private const val DATA_TIMEOUT_MS = 2000L
         private const val RETRY_DELAY_MS = 3000L
         private const val AUDIO_SOURCE_HOTWORD = 1999 // MediaRecorder.AudioSource.HOTWORD (@SystemApi)
@@ -73,7 +75,10 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
     private val retryStart = Runnable { startNative() }
     private val dataWatchdog = Runnable { checkDataFlow() }
 
-    private val outputGain = Math.pow(10.0, config.outputGainDb / 20.0)
+    // С APM усиление делает он сам (после обработки, с ограничителем), сюда идёт сырой сигнал
+    private var apm: WebRtcApm? = null
+    private var apmStatsLastMs = 0L
+    private val outputGain = if (config.apm.enabled) 1.0 else Math.pow(10.0, config.outputGainDb / 20.0)
     private val mixGains = DoubleArray(MIC_COUNT) { i -> config.micGains.getOrElse(i) { 1f } * outputGain / MIC_COUNT }
 
     // Переиспользуемые буферы (колбэк native-потока — без лишних аллокаций)
@@ -105,9 +110,11 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         if (isInitialized) return true
         return try {
             nativeRecord.addRecordListener(recordListener)
+            if (config.apm.enabled) apm = WebRtcApm.create(config.apm, IAudioSource.SAMPLE_RATE, config.outputGainDb)
             isInitialized = true
             Log.i(TAG, "Initialized: micZones=${config.micZones}, gains=${config.micGains}, " +
-                       "outputChannel=${config.outputChannel}, outputGainDb=${config.outputGainDb}")
+                       "outputChannel=${config.outputChannel}, outputGainDb=${config.outputGainDb}, " +
+                       "apm=${if (apm != null) config.apm else "off"}")
             true
         }
         catch (e: Throwable) { // UnsatisfiedLinkError — библиотека не загрузилась
@@ -157,6 +164,14 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
             val dst = frame * BYTES_PER_SAMPLE
             monoBuffer[dst] = sample.toByte()
             monoBuffer[dst + 1] = (sample shr 8).toByte()
+        }
+
+        apm?.let { processor ->
+            processor.process(data, frames, monoBuffer)
+            if (lastDataMs - apmStatsLastMs >= APM_STATS_INTERVAL_MS) {
+                apmStatsLastMs = lastDataMs
+                Log.i(TAG, "APM: ${processor.statsLine()}")
+            }
         }
 
         writeMonoDump(monoBytes)
@@ -244,6 +259,8 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         catch (e: Throwable) {
             Log.e(TAG, "Error releasing", e)
         }
+        apm?.release()
+        apm = null
         isInitialized = false
     }
 

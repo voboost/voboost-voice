@@ -253,6 +253,13 @@ adb shell dumpsys media.audio_flinger | findstr 7CF      :: дорожка HOTWO
 
 **Решение 2026-10-26:** отложено. Сейчас звук идёт в распознавание сырым: HOTWORD-поток + 20 dB, среднее 4 микрофонов.
 
+**2026-10-28: AEC + шумодав в приложении (не проверено на машине).** `webrtc-audio-processing` 2.1 собран в
+`libvoboost_apm.so` (`scripts/native/webrtc-apm/build.sh`), класс `WebRtcApm`, настройки `audio.apm` в `config.json`.
+Цепочка: среднее микрофонов → HPF → AEC3 по ch4/ch5 → NS → усиление `output_gain_db` с ограничителем.
+Проверка: в логе `MultiChannelAudioSource: APM: ERL=… ERLE=…` раз в 10 с; при музыке ERLE заметно > 0 —
+значит ch4/ch5 действительно сигнал динамиков. Сравнение: дамп `DUMP_AUDIO` (mono — уже обработанный)
+или `audio.apm.enabled=false`. Зона и луч — следующий этап.
+
 ### Что не так в поездке
 
 - Команды распознаются плохо в шуме, высокий (женский) голос почти не воспринимается.
