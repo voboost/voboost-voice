@@ -21,6 +21,12 @@ interface IVehicleCommandExecutor {
     fun executeByCommandId(commandData: CommandData): CommandResult
 
     /**
+     * Проходит ли команда ограничения (requires, allowed_zones) — проверка до переспроса.
+     * false — команду незачем подтверждать: при выполнении она будет отклонена с фразой отказа
+     */
+    fun isAllowed(commandData: CommandData): Boolean = true
+
+    /**
      * Название метода выполнения (для логирования)
      */
     val executionMethod: String

@@ -247,15 +247,21 @@ scripts/install/copy-config-to-sdcard.bat
     "открой порт зарядки"
   ],
   "action": {
-    "target": "Chargport",
-    "classify": 35,
-    "command": 1
+    "requires": { "gear": ["Parking"], "phrase": "Зарядку можно открыть только на паркинге" },
+    "type": "vehicle_state",
+    "state": "IVI_CHRG_PORT_CAP",
+    "value": 1,
+    "allowed_zones": ["front_left"]
   },
   "phrases": {
     "success": "Открываю лючок зарядки"
   }
 }
 ```
+
+Типы действий описаны в `app/src/main/java/ru/voboost/voice/config/ActionConfig.kt`.
+Ограничения (место говорящего, передача, скорость, сигналы машины, переспрос) —
+[SETUP/COMMAND_RESTRICTIONS.md](SETUP/COMMAND_RESTRICTIONS.md).
 
 ### API ключи (опционально)
 

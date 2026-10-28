@@ -48,23 +48,20 @@ class ConfigActionHandler(private val context: Context,
         return CommandResult(result, params)
     }
 
+    /**
+     * Проверка ограничений без выполнения (до переспроса): requires, затем allowed_zones.
+     * Шаги последовательности не проверяются — только верхний уровень действия.
+     */
+    fun isAllowed(commandData: CommandData): Boolean {
+        val action = commandData.data.action ?: return true
+        val zone = commandData.zone ?: MultiChannelAudioSource.ZONE_FRONT_LEFT
+        return checkRestrictions(resolve(action, zone), zone, mutableMapOf())
+    }
+
     private fun executeAction(action: ActionConfig, zone: String, params: MutableMap<String, String>,
                               phraseParams: Map<String, String> = emptyMap()): Boolean {
-        if (action.allowedZones != null && zone !in action.allowedZones) {
-            Log.w(TAG, "Zone '$zone' is not allowed (allowed=${action.allowedZones})")
-            params[PARAM_REASON] = REASON_ZONE_DENIED
-            return false
-        }
-        action.requires?.let { requires ->
-            val failed = failedRequirement(requires) ?: return@let
-            Log.w(TAG, "Requirement not met: $failed")
-            params[PARAM_REASON] = REASON_REQUIRES_DENIED
-            requires.phrase?.let { params[PARAM_DENIED_PHRASE] = it }
-            return false
-        }
-        // Переопределение по зоне: поля из zones[zone] заменяют поля базового действия
-        val zoneAction = action.zones?.let { it[zone] ?: it[ZONE_DEFAULT_KEY] }
-        val resolved = if (zoneAction != null) merge(action, zoneAction) else action
+        val resolved = resolve(action, zone)
+        if (!checkRestrictions(resolved, zone, params)) return false
 
         Log.d(TAG, "Execute type=${resolved.type}, state=${resolved.state}, value=${resolved.value}, zone=$zone")
         return when (resolved.type) {
@@ -83,6 +80,29 @@ class ConfigActionHandler(private val context: Context,
                 false
             }
         }
+    }
+
+    // Переопределение по зоне: поля из zones[zone] заменяют поля базового действия
+    private fun resolve(action: ActionConfig, zone: String): ActionConfig {
+        val zoneAction = action.zones?.let { it[zone] ?: it[ZONE_DEFAULT_KEY] }
+        return if (zoneAction != null) merge(action, zoneAction) else action
+    }
+
+    /** Сначала состояние машины (requires), затем место говорящего (allowed_zones); причина отказа — в params */
+    private fun checkRestrictions(action: ActionConfig, zone: String, params: MutableMap<String, String>): Boolean {
+        action.requires?.let { requires ->
+            val failed = failedRequirement(requires) ?: return@let
+            Log.w(TAG, "Requirement not met: $failed")
+            params[PARAM_REASON] = REASON_REQUIRES_DENIED
+            requires.phrase?.let { params[PARAM_DENIED_PHRASE] = it }
+            return false
+        }
+        if (action.allowedZones != null && zone !in action.allowedZones) {
+            Log.w(TAG, "Zone '$zone' is not allowed (allowed=${action.allowedZones})")
+            params[PARAM_REASON] = REASON_ZONE_DENIED
+            return false
+        }
+        return true
     }
 
     private fun merge(base: ActionConfig, override: ActionConfig): ActionConfig = base.copy(

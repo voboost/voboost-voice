@@ -73,7 +73,8 @@ class StateMachine(private val scope: CoroutineScope,
         states[StateType.LISTENING_COMMAND] = ListeningCommandState(stateContext,
                                                                     recognitionService,
                                                                     configManager,
-                                                                    nluEngine)
+                                                                    nluEngine,
+                                                                    vehicleCommandExecutor)
 
         states[StateType.CONFIRMATION] = ConfirmationState(stateContext,
                                                            recognitionService,

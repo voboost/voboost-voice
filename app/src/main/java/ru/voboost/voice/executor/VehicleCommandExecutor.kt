@@ -88,6 +88,9 @@ class VehicleCommandExecutor(private val context: Context,
         return result
     }
 
+    override fun isAllowed(commandData: CommandData): Boolean =
+        handlers[commandData.data.id] != null || configActionHandler.isAllowed(commandData)
+
     private fun execute(commandData: CommandData): CommandResult {
         val commandId = commandData.data.id
         val handler = handlers[commandId]

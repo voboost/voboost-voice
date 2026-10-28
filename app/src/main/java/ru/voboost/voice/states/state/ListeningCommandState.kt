@@ -5,6 +5,7 @@ import ru.voboost.voice.services.recognition.RecognitionService
 import ru.voboost.voice.services.recognition.RecognitionServiceResult
 import kotlinx.coroutines.flow.first
 import ru.voboost.voice.config.ConfigManager
+import ru.voboost.voice.executor.IVehicleCommandExecutor
 import ru.voboost.voice.nlu.INLUEngine
 import ru.voboost.voice.nlu.NluResult
 import ru.voboost.voice.services.recognition.IRecognitionService
@@ -22,7 +23,8 @@ import ru.voboost.voice.states.StateType
 class ListeningCommandState(private val context: StateContext,
                             private var recognitionService: IRecognitionService,
                             private var configManager: ConfigManager,
-                            private var nluEngine: INLUEngine)
+                            private var nluEngine: INLUEngine,
+                            private val vehicleCommandExecutor: IVehicleCommandExecutor)
     : BaseState() {
 
     companion object {
@@ -60,7 +62,10 @@ class ListeningCommandState(private val context: StateContext,
                             context.pendingCommands.clear()
                             context.pendingCommands.addAll(commands.drop(1))
                             val first = commands.first().data
-                            if (configManager.getCommandById(first.id)?.confirmation?.required == true) {
+                            // Переспрос только для команды, которую сейчас можно выполнить;
+                            // иначе сразу в выполнение — там отказ с фразой (паркинг, место говорящего)
+                            if (configManager.getCommandById(first.id)?.confirmation?.required == true &&
+                                vehicleCommandExecutor.isAllowed(commands.first())) {
                                 Log.i(TAG, "Confirmation required for: ${first.id}")
                                 onComplite(StateResult(StateType.CONFIRMATION))
                             }
