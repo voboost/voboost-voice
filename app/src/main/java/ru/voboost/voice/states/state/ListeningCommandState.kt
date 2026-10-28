@@ -5,6 +5,8 @@ import ru.voboost.voice.services.logging.PhraseLog
 import ru.voboost.voice.services.recognition.RecognitionService
 import ru.voboost.voice.services.recognition.RecognitionServiceResult
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import ru.voboost.voice.audio.VolumeManager
 import ru.voboost.voice.config.ConfigManager
 import ru.voboost.voice.executor.IVehicleCommandExecutor
 import ru.voboost.voice.nlu.INLUEngine
@@ -26,7 +28,8 @@ class ListeningCommandState(private val context: StateContext,
                             private var configManager: ConfigManager,
                             private var nluEngine: INLUEngine,
                             private val vehicleCommandExecutor: IVehicleCommandExecutor,
-                            private val phraseLog: PhraseLog)
+                            private val phraseLog: PhraseLog,
+                            private val volumeManager: VolumeManager)
     : BaseState() {
 
     companion object {
@@ -35,11 +38,23 @@ class ListeningCommandState(private val context: StateContext,
 
     override suspend fun entering() {
         Log.i(TAG, "Waiting for command...")
+        // Ожидание после ответа: короткое, и всё, кроме распознанной команды, молча завершает диалог
+        val followUp = context.followUp
+        context.followUp = false
+        val activation = configManager.getConfig().activation
+        // Без приглушения в ожидании музыка играет как обычно (проверка: справляются ли AEC и шумодав)
+        val unducked = followUp && !activation.followUpDuck
+        if (unducked) volumeManager.restoreMedia()
         recognitionService.setMode(RecognitionService.Mode.COMMAND) // Ждём результат
-        val result = recognitionService.results.first {
-            it is RecognitionServiceResult.CommandReceived ||
-            it is RecognitionServiceResult.Timeout ||
-            it is RecognitionServiceResult.Error
+        val result = if (followUp) {
+            withTimeoutOrNull(activation.followUpMs) { awaitResult() }
+        }
+        else awaitResult()
+
+        if (followUp && !isCommand(result)) {
+            Log.i(TAG, "No follow-up command (${result?.javaClass?.simpleName ?: "timeout"})")
+            onComplite(StateResult(StateType.IDLE))
+            return
         }
 
         when (result) {
@@ -56,8 +71,16 @@ class ListeningCommandState(private val context: StateContext,
                     val nlu = nluEngine.parseCommands(commandText, contextCmd)
                     // Зона из фразы ("пассажиру") важнее зоны говорящего
                     val commands = nlu.commands.map { it.copy(zone = it.zone ?: commandZone) }
-                    phraseLog.note(nlu.status.name, commandZone, commandText, commands.map { it.data.id })
+                    phraseLog.note(nlu.status.name + if (followUp) "_FOLLOW_UP" else "", commandZone, commandText,
+                                   commands.map { it.data.id })
                     Log.i(TAG, "NLU: ${nlu.status} ${commands.map { it.data.id }}")
+                    // Разговор в салоне после ответа — не команда: без "не понял" и "отменено"
+                    if (followUp && nlu.status != NluResult.Status.OK && nlu.status != NluResult.Status.AMBIGUOUS) {
+                        onComplite(StateResult(StateType.IDLE))
+                        return
+                    }
+                    // Ответ на команду из ожидания — снова приглушённо, как после ключевой фразы
+                    if (unducked) volumeManager.duckMedia(targetVolume = 1)
 
                     when (nlu.status) {
                         NluResult.Status.OK -> {
@@ -123,6 +146,15 @@ class ListeningCommandState(private val context: StateContext,
             }
         }
     }
+
+    private suspend fun awaitResult(): RecognitionServiceResult = recognitionService.results.first {
+        it is RecognitionServiceResult.CommandReceived ||
+        it is RecognitionServiceResult.Timeout ||
+        it is RecognitionServiceResult.Error
+    }
+
+    private fun isCommand(result: RecognitionServiceResult?): Boolean =
+        result is RecognitionServiceResult.CommandReceived && result.text.isNotEmpty()
 
     private fun retryOrFail(commandText: String) {
         Log.w(TAG, "Unrecognized command: '$commandText'")

@@ -1456,5 +1456,195 @@
     "commands": []
    }
   ]
+ },
+ {
+  "name": "seat_pass",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "и пассажиру тоже",
+    "pause_sec": 4,
+    "commands": [
+     "seat_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "seat_pass2",
+  "turns": [
+   {
+    "text": "включи подогрев",
+    "pause_sec": 0,
+    "commands": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "а пассажиру",
+    "pause_sec": 4,
+    "commands": [
+     "seat_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "warmer",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще теплее",
+    "pause_sec": 4,
+    "commands": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "warmer2",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 4,
+    "commands": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "next_more",
+  "turns": [
+   {
+    "text": "следующий трек",
+    "pause_sec": 0,
+    "commands": [
+     "media_next"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 4,
+    "commands": [
+     "media_next"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "next_more2",
+  "turns": [
+   {
+    "text": "следующий трек",
+    "pause_sec": 0,
+    "commands": [
+     "media_next"
+    ]
+   },
+   {
+    "text": "и еще один",
+    "pause_sec": 4,
+    "commands": [
+     "media_next"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "vent_rear",
+  "turns": [
+   {
+    "text": "включи вентиляцию сидений",
+    "pause_sec": 0,
+    "commands": [
+     "seat_vent_on"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 4,
+    "commands": [
+     "seat_vent_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "blower",
+  "turns": [
+   {
+    "text": "сделай обдув сильнее",
+    "pause_sec": 0,
+    "commands": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "еще сильнее",
+    "pause_sec": 4,
+    "commands": [
+     "ac_blower_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "temp_then_one",
+  "turns": [
+   {
+    "text": "поставь двадцать два градуса",
+    "pause_sec": 0,
+    "commands": [
+     "ac_set_temp"
+    ]
+   },
+   {
+    "text": "еще один",
+    "pause_sec": 4,
+    "commands": [
+     "ac_set_temp"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "next_more3",
+  "turns": [
+   {
+    "text": "следующий трек",
+    "pause_sec": 0,
+    "commands": [
+     "media_next"
+    ]
+   },
+   {
+    "text": "еще разочек",
+    "pause_sec": 4,
+    "commands": [
+     "media_next"
+    ]
+   }
+  ]
  }
 ]

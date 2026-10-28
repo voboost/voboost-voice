@@ -9,7 +9,9 @@ REM ============================================================================
 set "ADB_PATH=D:\Projects\Android\MM\6.11.1\export\adb"
 set "PKG=ru.voboost.voice"
 set "OUT_DIR=/storage/emulated/0/Android/data/%PKG%/files"
-set "CONFIG_SRC=D:\Projects\Android\MM\6.11.1\export\VoboostVoiceAssistant\app\src\main\assets\config.json"
+REM Свой файл: copy-config-to-sdcard.bat путь\к\config.json (по умолчанию — config.json из репозитория)
+set "CONFIG_SRC=%~dp0..\..\app\src\main\assets\config.json"
+if not "%~1"=="" set "CONFIG_SRC=%~1"
 set "PATH=%ADB_PATH%;%PATH%"
 
 echo.

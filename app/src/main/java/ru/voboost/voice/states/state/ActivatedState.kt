@@ -39,6 +39,7 @@ class ActivatedState(private val context: StateContext,
     override suspend fun entering() {
         Log.i(TAG, "Entering state")
         context.attemptsCount = 0
+        context.followUp = false
         // ОТКЛЮЧИТЬ распознавание пока TTS говорит (чтобы не было ЭХО)
         recognitionService.setMode(RecognitionService.Mode.MUTED)
         // Звук начала распознавания

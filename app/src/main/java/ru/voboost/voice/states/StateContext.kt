@@ -24,7 +24,9 @@ data class StateContext(var commandData: CommandData? = null,
                         // Следующие команды из той же фразы ("закрой окно и включи обдув")
                         val pendingCommands: ArrayDeque<CommandData> = ArrayDeque(),
                         // Фраза для повтора (null — "Не понял, повторите")
-                        var retryPhrase: ConfigManager.PhraseType? = null)
+                        var retryPhrase: ConfigManager.PhraseType? = null,
+                        // Ожидание следующей команды после ответа (без ключевой фразы)
+                        var followUp: Boolean = false)
 
 
 

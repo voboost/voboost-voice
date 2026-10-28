@@ -26,7 +26,9 @@
     ],
     "button_keycode": 16,
     "button_only": false,
-    "keyword_full_asr": false
+    "keyword_full_asr": false,
+    "follow_up_ms": 6000,
+    "follow_up_duck": true
   },
   "speech": {
     "offline": {

@@ -77,7 +77,8 @@ class StateMachine(private val scope: CoroutineScope,
                                                                     configManager,
                                                                     nluEngine,
                                                                     vehicleCommandExecutor,
-                                                                    phraseLog)
+                                                                    phraseLog,
+                                                                    volumeManager)
 
         states[StateType.CONFIRMATION] = ConfirmationState(stateContext,
                                                            recognitionService,

@@ -41,6 +41,7 @@ class IdleState(private val context: StateContext,
         context.zone = null
         context.pendingCommands.clear()
         context.retryPhrase = null
+        context.followUp = false
         
         recognitionService.setMode(RecognitionService.Mode.KEYWORD)
 

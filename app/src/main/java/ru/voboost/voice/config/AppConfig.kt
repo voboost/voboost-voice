@@ -70,6 +70,11 @@ data class ActivationConfig(
     @SerializedName("button_only") val buttonOnly: Boolean = false,
     // Ключевая фраза полным распознаванием вместо грамматики из фраз: дороже по CPU
     @SerializedName("keyword_full_asr") val keywordFullAsr: Boolean = false,
+    // Ожидание следующей команды без ключевой фразы после ответа, мс (0 — выключено);
+    // в нём принимается только распознанная команда, остальное молча завершает диалог
+    @SerializedName("follow_up_ms") val followUpMs: Long = 6000,
+    // Приглушать музыку в ожидании; false — громкость возвращается, а ожидание есть и после команд музыки
+    @SerializedName("follow_up_duck") val followUpDuck: Boolean = true,
                            )
 
 /**
