@@ -8,6 +8,7 @@ REM    canlog\         — самописец CAN (config.json "recorder": enabl
 REM                      STATE/SPEED/RAW/AC/GEAR/... и WARN — озвученные предупреждения
 REM    dump\           — дампы звука ("запиши звук" / DUMP_AUDIO), если были
 REM    phraselog\      — распознанные команды и статус NLU ("recorder": phrases=true)
+REM    phraseaudio\    — звук каждой фразы из phraselog, 8 с ("recorder": phrase_audio=true)
 REM    logcat_main.txt — то, что осталось в кольцевом буфере logcat (минуты)
 REM    logcat_crash.txt
 REM    warnings.txt    — строки WarningsManager/CanEventRecorder из logcat
@@ -38,6 +39,8 @@ if errorlevel 1 echo   [WARN] Нет phraselog — config.json: "recorder": { "p
 echo [4/5] Дампы звука...
 %ADB% pull %DEVICE_DIR%/dump "%OUT%" >nul 2>&1
 if errorlevel 1 echo   Дампов нет
+%ADB% pull %DEVICE_DIR%/phraseaudio "%OUT%" >nul 2>&1
+if errorlevel 1 echo   Звука фраз нет
 
 echo [5/5] logcat...
 %ADB% logcat -d -v threadtime > "%OUT%\logcat_main.txt"

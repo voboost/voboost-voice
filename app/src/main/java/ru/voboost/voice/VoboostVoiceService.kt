@@ -237,6 +237,11 @@ class VoboostVoiceService : Service() {
         canBusManager.connect()
         if (configManager.getConfig().recorder.enabled) canEventRecorder.start()
         if (configManager.getConfig().recorder.phrases) phraseLog.start()
+        val phraseAudioSource = audioSource as? MultiChannelAudioSource
+        if (configManager.getConfig().recorder.phraseAudio && phraseAudioSource != null) {
+            val phraseAudioDir = File(ExternalStoragePaths.baseDir, "phraseaudio")
+            phraseLog.onNote = { status -> phraseAudioSource.saveRecent(phraseAudioDir, status) }
+        }
         audioPolicyManager.connect()
 
         // Регистрируем receiver

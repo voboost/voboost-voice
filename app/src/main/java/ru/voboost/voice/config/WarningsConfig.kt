@@ -51,6 +51,8 @@ data class WarningRule(@SerializedName("id") val id: String = "",
  *   adb shell am broadcast -a ru.voboost.voice.CAN_RECORD --ez on true
  *
  * phrases: лог распознанных команд и статуса NLU (files/phraselog/, см. PhraseLog)
+ * phrase_audio: к каждой строке лога фраз — звук последних 8 с (files/phraseaudio/, только audio.source=multichannel)
  */
 data class RecorderConfig(@SerializedName("enabled") val enabled: Boolean = false,
-                          @SerializedName("phrases") val phrases: Boolean = true)
+                          @SerializedName("phrases") val phrases: Boolean = true,
+                          @SerializedName("phrase_audio") val phraseAudio: Boolean = true)

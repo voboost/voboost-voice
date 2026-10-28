@@ -55,14 +55,23 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         private const val DATA_TIMEOUT_MS = 2000L
         private const val RETRY_DELAY_MS = 3000L
         private const val AUDIO_SOURCE_HOTWORD = 1999 // MediaRecorder.AudioSource.HOTWORD (@SystemApi)
+        private const val HISTORY_SECONDS = 8 // ключевая фраза + команда
+        private const val MAX_PHRASE_AUDIO = 100 // фраз в папке (~1,8 МБ каждая), старые удаляются
     }
 
     private val listeners = CopyOnWriteArrayList<IAudioSource.Listener>()
     private val nativeRecord = NativeRecord.getInstance()
     private val zoneDetector = EnergyZoneDetector(config.micZones.take(MIC_COUNT),
                                                   config.micGains,
-                                                  config.speechThresholdDb,
+                                                  config.speechMarginDb,
+                                                  config.zoneHysteresisDb,
                                                   config.zoneWindowMs)
+    // Время прихода надёжнее громкости (не зависит от поворота головы); не уверен — зона по громкости
+    private val tdoa = if (config.zoneTdoaMinLead > 0) {
+        TdoaZoneEstimator(config.micZones.take(MIC_COUNT), config.zoneTdoaMinLead, config.zoneWindowMs,
+                          IAudioSource.SAMPLE_RATE)
+    }
+    else null
 
     @Volatile private var isRecording = false
     @Volatile private var isInitialized = false
@@ -93,6 +102,9 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
     private val dumpLevelSums = DoubleArray(CHANNEL_COUNT)
     private var dumpLevelFrames = 0
     private var dumpLastLogMs = 0L
+
+    // Звук последних секунд — для сохранения фраз из лога фраз (saveRecent)
+    private val history = AudioHistory(HISTORY_SECONDS, IAudioSource.SAMPLE_RATE, FRAME_BYTES, BYTES_PER_SAMPLE)
 
     private val recordListener = object : IRecordListener {
         override fun onData(data: ByteArray, length: Int) = handleOnData(data, length)
@@ -129,6 +141,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         lastDataMs = SystemClock.elapsedRealtime()
 
         writeDump(data, length)
+        history.addRaw(data, frames * FRAME_BYTES)
 
         // Энергия каждого канала за блок
         sumSquares.fill(0.0)
@@ -140,9 +153,10 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
             }
         }
         zoneDetector.onChunk(sumSquares, frames)
+        tdoa?.onData(data, frames, CHANNEL_COUNT)
         updateDumpLevels(frames)
 
-        val zone = zoneDetector.currentZone
+        val zone = tdoa?.zone ?: zoneDetector.currentZone
         val channel = when {
             config.outputChannel in 0 until MIC_COUNT -> config.outputChannel
             config.outputChannel == OUTPUT_MIX -> OUTPUT_MIX
@@ -175,6 +189,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         }
 
         writeMonoDump(monoBytes)
+        history.addMono(monoBuffer, monoBytes)
 
         for (listener in listeners) {
             try {
@@ -334,6 +349,32 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
         }
     }
 
+    /**
+     * Сохранить последние [HISTORY_SECONDS] секунд звука в [dir]: <время>_<label>_raw6ch.pcm и <время>_<label>_mono.pcm
+     * (форматы как у дампа). Запись — в фоновом потоке; в папке остаются [MAX_PHRASE_AUDIO] последних фраз.
+     */
+    fun saveRecent(dir: File, label: String) {
+        val (raw, mono) = history.snapshot()
+        if (raw.isEmpty()) return
+        val safeLabel = label.filter { it.isLetterOrDigit() || it == '_' }
+        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date()) + "_" + safeLabel
+        controlHandler.post {
+            try {
+                dir.mkdirs()
+                File(dir, "${stamp}_raw6ch.pcm").writeBytes(raw)
+                File(dir, "${stamp}_mono.pcm").writeBytes(mono)
+                val old = dir.listFiles { f -> f.name.endsWith("_mono.pcm") }?.sortedBy { it.name } ?: return@post
+                for (f in old.dropLast(MAX_PHRASE_AUDIO)) {
+                    f.delete()
+                    File(dir, f.name.removeSuffix("_mono.pcm") + "_raw6ch.pcm").delete()
+                }
+            }
+            catch (e: Exception) {
+                Log.e(TAG, "Phrase audio write error: $stamp", e)
+            }
+        }
+    }
+
     // Моно-поток, уходящий в распознавание (mono_<время>.pcm: s16le, 16000 Гц)
     private fun writeMonoDump(monoBytes: Int) {
         if (dumpStream == null) return
@@ -355,7 +396,7 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
                 val mean = power / dumpLevelFrames
                 if (mean <= 0) "-inf" else "%.1f".format(10 * log10(mean / (32768.0 * 32768.0)))
             }
-            Log.i(TAG, "Levels dBFS ch0..ch5: $levels, zone=${zoneDetector.currentZone}")
+            Log.i(TAG, "Levels dBFS ch0..ch5: $levels, zone=${zoneDetector.currentZone}, tdoa=${tdoa?.zone}")
             dumpLevelSums.fill(0.0)
             dumpLevelFrames = 0
             dumpLastLogMs = now

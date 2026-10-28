@@ -29,8 +29,11 @@ data class AppConfig(@SerializedName("version") val version: String = "1.0",
  * mic_gains: калибровочные множители громкости каналов
  * output_channel: канал для распознавания (0..3), -1 — канал зоны говорящего, -2 — среднее всех микрофонов
  * output_gain_db: усиление канала для распознавания (сырой поток HOTWORD без AGC очень тихий)
- * speech_threshold_db: порог громкости (dBFS), выше которого кадр считается речью
+ * speech_margin_db: кадр — речь, если громче шума своего микрофона на столько dB (шум отслеживается сам)
+ * zone_hysteresis_db: зона меняется, только если новый микрофон громче текущего на столько dB
  * zone_window_ms: окно усреднения громкости для выбора зоны
+ * zone_tdoa_min_lead: зона по времени прихода (TdoaZoneEstimator), если ближайший микрофон опередил следующий
+ *                     на столько отсчётов (1/16000 с); иначе по громкости. 0 — только громкость
  * apm: обработка WebRTC (только multichannel), см. [ApmConfig]
  */
 data class AudioConfig(@SerializedName("source") val source: String = "android",
@@ -41,8 +44,10 @@ data class AudioConfig(@SerializedName("source") val source: String = "android",
                        @SerializedName("mic_gains") val micGains: List<Float> = listOf(1f, 1f, 1f, 1f),
                        @SerializedName("output_channel") val outputChannel: Int = -1,
                        @SerializedName("output_gain_db") val outputGainDb: Float = 0f,
-                       @SerializedName("speech_threshold_db") val speechThresholdDb: Float = -40f,
+                       @SerializedName("speech_margin_db") val speechMarginDb: Float = 12f,
+                       @SerializedName("zone_hysteresis_db") val zoneHysteresisDb: Float = 1.5f,
                        @SerializedName("zone_window_ms") val zoneWindowMs: Long = 2000,
+                       @SerializedName("zone_tdoa_min_lead") val zoneTdoaMinLead: Int = 5,
                        @SerializedName("apm") val apm: ApmConfig = ApmConfig())
 
 /**

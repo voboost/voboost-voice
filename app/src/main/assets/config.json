@@ -7,8 +7,10 @@
     "mic_gains": [1.0, 1.0, 1.0, 1.0],
     "output_channel": -2,
     "output_gain_db": 20,
-    "speech_threshold_db": -40,
+    "speech_margin_db": 12,
+    "zone_hysteresis_db": 1.5,
     "zone_window_ms": 2000,
+    "zone_tdoa_min_lead": 5,
     "apm": {
       "enabled": true,
       "echo_cancel": true,
@@ -3381,6 +3383,7 @@
   },
   "recorder": {
     "enabled": true,
-    "phrases": true
+    "phrases": true,
+    "phrase_audio": true
   }
 }
