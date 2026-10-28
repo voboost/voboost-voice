@@ -289,6 +289,10 @@ class MultiChannelAudioSource(private val config: AudioConfig) : IAudioSource {
 
     override fun isRecording(): Boolean = isRecording
 
+    // Старт HOTWORD-потока занимает 1–2 с: "отмена" сразу после ответа ассистента обрезалась до "мен".
+    // Пока ассистент говорит, поток идёт (слушатели в MUTED звук не берут), AEC продолжает подстраиваться
+    override val keepsRecordingWhenMuted: Boolean get() = true
+
     // === Отладочный дамп ===
 
     /**

@@ -305,7 +305,7 @@ class RecognitionService(private val audioSource: IAudioSource,
                 audioSource.start()
             }
         }
-        else if(audioSource.isRecording())
+        else if(audioSource.isRecording() && !audioSource.keepsRecordingWhenMuted)
         {
             audioSource.stop()
         }

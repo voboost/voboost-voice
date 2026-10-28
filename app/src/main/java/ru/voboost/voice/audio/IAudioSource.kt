@@ -59,6 +59,11 @@ interface IAudioSource {
      * @return true если запись активна
      */
     fun isRecording(): Boolean
+    /**
+     * true — не останавливать запись, пока звук не нужен (ответ ассистента): перезапуск долгий,
+     * и начало фразы сразу после ответа терялось
+     */
+    val keepsRecordingWhenMuted: Boolean get() = false
 }
 
 
