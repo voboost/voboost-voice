@@ -1250,5 +1250,148 @@
   "text": "а противотуманки вообще нужны летом",
   "expected": [],
   "category": "ood_new"
+ },
+ {
+  "text": "следующую песню",
+  "expected": [
+   "media_next"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи следующий трек",
+  "expected": [
+   "media_next"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "переключи на следующую песню",
+  "expected": [
+   "media_next"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "предыдущую песню",
+  "expected": [
+   "media_previous"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "верни предыдущий трек",
+  "expected": [
+   "media_previous"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "поставь музыку на паузу",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "пауза",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "выключи музыку",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "останови радио",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "продолжи играть",
+  "expected": [
+   "media_resume"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "сними музыку с паузы",
+  "expected": [
+   "media_resume"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи музыку",
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи яндекс музыку",
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "давай музыку",
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи радио",
+  "expected": [
+   "media_source_radio"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "переключись на радио",
+  "expected": [
+   "media_source_radio"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи музыку с телефона",
+  "expected": [
+   "media_source_bluetooth"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "переключи на блютус",
+  "expected": [
+   "media_source_bluetooth"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "музыку с телефона",
+  "expected": [
+   "media_source_bluetooth"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "поставь песню погромче",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "сделай музыку громче",
+  "expected": [],
+  "category": "ood_new"
  }
 ]

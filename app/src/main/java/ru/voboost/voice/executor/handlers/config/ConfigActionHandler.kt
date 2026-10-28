@@ -22,6 +22,8 @@ import java.util.Calendar
 class ConfigActionHandler(private val context: Context,
                           private val canBusManager: CanBusServiceManager) : ICommandHandler {
 
+    private val mediaPlayback = MediaPlayback(context)
+
     companion object {
         const val TAG = "ConfigActionHandler"
         const val PARAM_REASON = "_reason"
@@ -72,6 +74,8 @@ class ConfigActionHandler(private val context: Context,
             "ac_adjust" -> acAdjust(resolved)
             "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
             "intent" -> sendIntent(resolved)
+            "media_key" -> mediaPlayback.sendKey(resolved.key)
+            "media_play" -> playMedia(resolved)
             "query" -> query(resolved, params)
             "sequence" -> runSequence(resolved, zone, params, phraseParams)
             "say" -> true // только ответ из phrases.success (например, "что ты умеешь")
@@ -137,6 +141,18 @@ class ConfigActionHandler(private val context: Context,
             if (value !in allowed) return "$name=$value, allowed=$allowed"
         }
         return null
+    }
+
+    // === Музыка ===
+
+    private fun playMedia(action: ActionConfig): Boolean {
+        val pkg = action.packageName
+        val service = action.mediaService
+        if (pkg == null || service == null) {
+            Log.e(TAG, "media_play needs package and media_service")
+            return false
+        }
+        return mediaPlayback.play(pkg, service)
     }
 
     // === CAN ===

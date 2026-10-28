@@ -447,12 +447,8 @@
   "foreign": [
    "аварийк",
    "дворник",
-   "музык",
-   "радио",
    "навигац",
    "маршрут",
-   "песн",
-   "трек",
    "ютуб",
    "телевиз",
    "квартир",
@@ -460,7 +456,9 @@
    "=дом",
    "громкост",
    "круиз",
-   "зеркало заднего"
+   "зеркало заднего",
+   "громч",
+   "погромч"
   ],
   "headlight": [
    "фар",
@@ -538,6 +536,39 @@
   ],
   "pressure": [
    "давлен"
+  ],
+  "music": [
+   "музык",
+   "музон",
+   "=яндекс"
+  ],
+  "radio": [
+   "радио",
+   "радиостанц"
+  ],
+  "track": [
+   "трек",
+   "песн",
+   "композиц",
+   "мелоди"
+  ],
+  "bluetooth": [
+   "блютус",
+   "блютуз",
+   "bluetooth"
+  ],
+  "pause_word": [
+   "пауз"
+  ],
+  "next_word": [
+   "следующ",
+   "=другую",
+   "=другой",
+   "=другая"
+  ],
+  "prev_word": [
+   "предыдущ",
+   "прошл"
   ]
  },
  "verbs": {
@@ -736,7 +767,13 @@
    ],
    "implies": "shade",
    "as": "close"
-  }
+  },
+  "resume": [
+   "продолж",
+   "возобнов",
+   "=сними",
+   "=снять"
+  ]
  },
  "positions": {
   "driver": [
@@ -824,6 +861,11 @@
    "давление в шинах",
    "давление шин",
    "давление в колесах"
+  ],
+  "media_resume": [
+   "продолжи игр",
+   "продолжай игр",
+   "играй дальше"
   ]
  },
  "queries": [
@@ -904,6 +946,43 @@
    "object": "_foreign",
    "any": [
     "foreign"
+   ]
+  },
+  {
+   "object": "media_bt",
+   "any": [
+    "bluetooth"
+   ]
+  },
+  {
+   "object": "media_bt",
+   "all": [
+    "music",
+    "phone_word"
+   ]
+  },
+  {
+   "object": "media_track",
+   "any": [
+    "track"
+   ]
+  },
+  {
+   "object": "media_radio",
+   "any": [
+    "radio"
+   ]
+  },
+  {
+   "object": "media_music",
+   "any": [
+    "music"
+   ]
+  },
+  {
+   "object": "media_pause",
+   "any": [
+    "pause_word"
    ]
   },
   {
@@ -2030,6 +2109,105 @@
    "commands": {
     "on": "ac_sync_on",
     "off": "ac_sync_off"
+   }
+  },
+  "media_bt": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "switch": "on",
+    "set": "on",
+    "off": "pause",
+    "resume": "resume"
+   },
+   "commands": {
+    "on": "media_source_bluetooth",
+    "pause": "media_pause",
+    "resume": "media_resume"
+   },
+   "action_modifiers": {
+    "pause_word": {
+     "on": "pause"
+    }
+   }
+  },
+  "media_radio": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "switch": "on",
+    "set": "on",
+    "off": "pause",
+    "resume": "resume"
+   },
+   "commands": {
+    "on": "media_source_radio",
+    "pause": "media_pause",
+    "resume": "media_resume"
+   },
+   "action_modifiers": {
+    "pause_word": {
+     "on": "pause"
+    }
+   }
+  },
+  "media_music": {
+   "default": "on",
+   "actions": {
+    "on": "on",
+    "switch": "on",
+    "set": "on",
+    "off": "pause",
+    "resume": "resume"
+   },
+   "commands": {
+    "on": "media_source_music",
+    "pause": "media_pause",
+    "resume": "media_resume"
+   },
+   "action_modifiers": {
+    "pause_word": {
+     "on": "pause"
+    }
+   }
+  },
+  "media_track": {
+   "default": "next",
+   "actions": {
+    "switch": "next",
+    "on": "next",
+    "set": "next",
+    "off": "pause",
+    "resume": "resume"
+   },
+   "concept_actions": {
+    "prev_word": "previous",
+    "next_word": "next"
+   },
+   "commands": {
+    "next": "media_next",
+    "previous": "media_previous",
+    "pause": "media_pause",
+    "resume": "media_resume"
+   },
+   "action_modifiers": {
+    "pause_word": {
+     "next": "pause"
+    }
+   }
+  },
+  "media_pause": {
+   "default": "pause",
+   "actions": {
+    "set": "pause",
+    "on": "pause",
+    "resume": "resume",
+    "off": "resume",
+    "remove": "resume"
+   },
+   "commands": {
+    "pause": "media_pause",
+    "resume": "media_resume"
    }
   }
  },

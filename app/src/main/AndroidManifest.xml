@@ -53,6 +53,11 @@
             <action android:name="com.qinggan.canbus.CanBusService" />
         </intent>
 
+        <!-- Плееры для голосового управления музыкой (action media_play) -->
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
+
         <!-- QGBus Service для отправки уведомлений -->
         <intent>
             <action android:name="com.qinggan.QGBus.QGBusService" />

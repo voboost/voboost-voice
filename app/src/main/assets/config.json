@@ -2838,6 +2838,150 @@
         "success": "Давление в шинах в барах: передние {fl} и {fr}, задние {rl} и {rr}",
         "failure": "Не удалось узнать давление в шинах"
       }
+    },
+    {
+      "id": "media_next",
+      "enabled": true,
+      "patterns": [
+        "следующий трек",
+        "следующая песня",
+        "следующая композиция",
+        "переключи трек",
+        "переключи песню",
+        "другую песню",
+        "другой трек"
+      ],
+      "action": {
+        "type": "media_key",
+        "key": "next"
+      },
+      "phrases": {
+        "success": "",
+        "failure": "Не получилось переключить трек"
+      }
+    },
+    {
+      "id": "media_previous",
+      "enabled": true,
+      "patterns": [
+        "предыдущий трек",
+        "предыдущая песня",
+        "предыдущая композиция",
+        "верни прошлый трек",
+        "верни прошлую песню",
+        "прошлая песня"
+      ],
+      "action": {
+        "type": "media_key",
+        "key": "previous"
+      },
+      "phrases": {
+        "success": "",
+        "failure": "Не получилось переключить трек"
+      }
+    },
+    {
+      "id": "media_pause",
+      "enabled": true,
+      "patterns": [
+        "пауза",
+        "поставь на паузу",
+        "останови музыку",
+        "выключи музыку",
+        "стоп музыка",
+        "останови воспроизведение",
+        "останови радио",
+        "выключи радио"
+      ],
+      "action": {
+        "type": "media_key",
+        "key": "pause"
+      },
+      "phrases": {
+        "success": "",
+        "failure": "Не получилось поставить на паузу"
+      }
+    },
+    {
+      "id": "media_resume",
+      "enabled": true,
+      "patterns": [
+        "продолжи",
+        "продолжи музыку",
+        "продолжи воспроизведение",
+        "сними с паузы",
+        "сними паузу",
+        "играй дальше"
+      ],
+      "action": {
+        "type": "media_key",
+        "key": "play"
+      },
+      "phrases": {
+        "success": "",
+        "failure": "Не получилось продолжить"
+      }
+    },
+    {
+      "id": "media_source_music",
+      "enabled": true,
+      "patterns": [
+        "включи музыку",
+        "переключи на музыку",
+        "поставь музыку",
+        "включи яндекс музыку",
+        "переключи на яндекс музыку",
+        "хочу послушать музыку"
+      ],
+      "action": {
+        "type": "media_play",
+        "package": "ru.yandex.music",
+        "media_service": "ru.yandex.music.common.media.mediabrowser.MusicBrowserService"
+      },
+      "phrases": {
+        "success": "Включаю музыку",
+        "failure": "Не получилось включить музыку"
+      }
+    },
+    {
+      "id": "media_source_radio",
+      "enabled": true,
+      "patterns": [
+        "включи радио",
+        "переключи на радио",
+        "поставь радио",
+        "хочу послушать радио"
+      ],
+      "action": {
+        "type": "media_play",
+        "package": "ru.fmplay",
+        "media_service": "ru.fmplay.core.service.PlaybackService"
+      },
+      "phrases": {
+        "success": "Включаю радио",
+        "failure": "Не получилось включить радио"
+      }
+    },
+    {
+      "id": "media_source_bluetooth",
+      "enabled": true,
+      "patterns": [
+        "включи музыку с телефона",
+        "переключи на телефон",
+        "музыка с телефона",
+        "включи блютуз",
+        "включи музыку по блютузу",
+        "переключи на блютуз"
+      ],
+      "action": {
+        "type": "media_play",
+        "package": "com.qinggan.media",
+        "media_service": "com.qinggan.media.btmusic.BTMediaBrowserService"
+      },
+      "phrases": {
+        "success": "Включаю музыку с телефона",
+        "failure": "Не получилось включить музыку с телефона. Телефон подключён?"
+      }
     }
   ],
   "warnings": {

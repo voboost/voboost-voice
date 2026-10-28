@@ -1517,8 +1517,10 @@
  },
  {
   "text": "включи музыку",
-  "expected": [],
-  "category": "ood"
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
  },
  {
   "text": "поставь песню погромче",

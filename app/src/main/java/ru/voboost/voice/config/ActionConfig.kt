@@ -29,6 +29,12 @@ import com.google.gson.annotations.SerializedName
  *        {"type":"intent","intent_action":"...","package":"...","component":"service","extras":{"MODE_NAME":"..."}}
  *  - "query"         — чтение значения в параметр ответа {param}, см. QueryAction
  *        {"type":"query","source":"vehicle_state","state":"BMS_SOC_DISPLAY","param":"soc"}
+ *  - "media_key"     — медиа-кнопка (как на руле) текущему плееру: key = next, previous, play, pause,
+ *                      play_pause, stop
+ *        {"type":"media_key","key":"next"}
+ *  - "media_play"    — включить плеер (переключить источник): подключение к его MediaBrowserService и play()
+ *        {"type":"media_play","package":"ru.yandex.music",
+ *         "media_service":"ru.yandex.music.common.media.mediabrowser.MusicBrowserService"}
  *  - "sequence"      — последовательность шагов steps с паузой delay_ms после каждого
  *  - "say"           — ничего не выполняет, только произносит phrases.success
  *
@@ -74,6 +80,9 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // значения-признаки "нет данных" (например 2047 для запаса хода)
                         @SerializedName("invalid") val invalid: List<Int>? = null,
                         @SerializedName("scale") val scale: Double? = null,
+                        // media_key / media_play (package — общее с intent)
+                        @SerializedName("key") val key: String? = null,
+                        @SerializedName("media_service") val mediaService: String? = null,
                         // sequence
                         @SerializedName("steps") val steps: List<ActionConfig>? = null,
                         @SerializedName("delay_ms") val delayMs: Long? = null,

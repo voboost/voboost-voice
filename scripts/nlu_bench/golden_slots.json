@@ -9822,10 +9822,14 @@
  },
  {
   "text": "включи музыку",
-  "commands": [],
-  "status": "unsupported",
+  "commands": [
+   "media_source_music"
+  ],
+  "status": "ok",
   "temp": null,
-  "params": []
+  "params": [
+   {}
+  ]
  },
  {
   "text": "поставь песню погромче",
@@ -11778,10 +11782,14 @@
  },
  {
   "text": "поставь какую нибудь песню",
-  "commands": [],
-  "status": "unsupported",
+  "commands": [
+   "media_next"
+  ],
+  "status": "ok",
   "temp": null,
-  "params": []
+  "params": [
+   {}
+  ]
  },
  {
   "text": "включи ближний свет фар",
@@ -13353,6 +13361,211 @@
  },
  {
   "text": "а противотуманки вообще нужны летом",
+  "commands": [],
+  "status": "unsupported",
+  "temp": null,
+  "params": []
+ },
+ {
+  "text": "следующую песню",
+  "commands": [
+   "media_next"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи следующий трек",
+  "commands": [
+   "media_next"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "переключи на следующую песню",
+  "commands": [
+   "media_next"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "предыдущую песню",
+  "commands": [
+   "media_previous"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "верни предыдущий трек",
+  "commands": [
+   "media_previous"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "поставь музыку на паузу",
+  "commands": [
+   "media_pause"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "пауза",
+  "commands": [
+   "media_pause"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи музыку",
+  "commands": [
+   "media_pause"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "останови радио",
+  "commands": [
+   "media_pause"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "продолжи играть",
+  "commands": [
+   "media_resume"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "сними музыку с паузы",
+  "commands": [
+   "media_resume"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи яндекс музыку",
+  "commands": [
+   "media_source_music"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "давай музыку",
+  "commands": [
+   "media_source_music"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи радио",
+  "commands": [
+   "media_source_radio"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "переключись на радио",
+  "commands": [
+   "media_source_radio"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи музыку с телефона",
+  "commands": [
+   "media_source_bluetooth"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "переключи на блютус",
+  "commands": [
+   "media_source_bluetooth"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "музыку с телефона",
+  "commands": [
+   "media_source_bluetooth"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "сделай музыку громче",
   "commands": [],
   "status": "unsupported",
   "temp": null,
