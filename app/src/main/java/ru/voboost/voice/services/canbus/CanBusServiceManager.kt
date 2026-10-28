@@ -238,6 +238,18 @@ class CanBusServiceManager(private val context: Context) {
         }
     }
 
+    /** Передача (P/R/N/D); null — сервис недоступен */
+    fun getGearStatus(): com.qinggan.canbus.GearState? {
+        if (!ensureConnected()) return null
+
+        return try {
+            canBusService?.getGearStatus()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get gear status", e)
+            null
+        }
+    }
+
     /** Двери и капот (1 — открыто) */
     fun getDoorStatus(): com.qinggan.canbus.DoorStatus? {
         if (!ensureConnected()) return null

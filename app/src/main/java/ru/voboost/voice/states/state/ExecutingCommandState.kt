@@ -33,6 +33,7 @@ class ExecutingCommandState(private val context: StateContext,
     companion object {
         const val TAG = "ExecutingCommandState"
         private const val ZONE_DENIED_PHRASE = "Эта команда недоступна с вашего места"
+        private const val REQUIRES_DENIED_PHRASE = "Сейчас это сделать нельзя"
         private val PLURAL_REGEX = Regex("\\{(\\w+):([^}]+)\\}")
     }
 
@@ -65,13 +66,13 @@ class ExecutingCommandState(private val context: StateContext,
         }
         else {
             Log.w(TAG, "Command execution failed")
-            val zoneDenied = commandResult.extractedParams[ConfigActionHandler.PARAM_REASON] ==
-                             ConfigActionHandler.REASON_ZONE_DENIED
-            val failurePhrase = if (zoneDenied) {
-                commandData.data.phrases?.zoneDenied ?: ZONE_DENIED_PHRASE
-            } else {
-                commandData.data.phrases?.failure
-                ?: configManager.getDefaultPhrase(ConfigManager.PhraseType.FAILURE)
+            val failurePhrase = when (commandResult.extractedParams[ConfigActionHandler.PARAM_REASON]) {
+                ConfigActionHandler.REASON_ZONE_DENIED ->
+                    commandData.data.phrases?.zoneDenied ?: ZONE_DENIED_PHRASE
+                ConfigActionHandler.REASON_REQUIRES_DENIED ->
+                    commandResult.extractedParams[ConfigActionHandler.PARAM_DENIED_PHRASE] ?: REQUIRES_DENIED_PHRASE
+                else -> commandData.data.phrases?.failure
+                        ?: configManager.getDefaultPhrase(ConfigManager.PhraseType.FAILURE)
             } // Голос + Overlay (если включено)
             if (failurePhrase.isNotEmpty()) {
                 toastMessengerManager.show(failurePhrase)

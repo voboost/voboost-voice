@@ -8,6 +8,7 @@ import com.qinggan.canbus.AirConditionState
 import com.qinggan.canbus.VehicleState
 import ru.voboost.voice.audio.MultiChannelAudioSource
 import ru.voboost.voice.config.ActionConfig
+import ru.voboost.voice.config.ActionRequires
 import ru.voboost.voice.executor.CommandData
 import ru.voboost.voice.executor.handlers.CommandResult
 import ru.voboost.voice.executor.handlers.ICommandHandler
@@ -25,6 +26,8 @@ class ConfigActionHandler(private val context: Context,
         const val TAG = "ConfigActionHandler"
         const val PARAM_REASON = "_reason"
         const val REASON_ZONE_DENIED = "zone_denied"
+        const val REASON_REQUIRES_DENIED = "requires_denied"
+        const val PARAM_DENIED_PHRASE = "_denied_phrase"
         private const val TOGGLE_RECHECK_DELAY_MS = 300L
         private const val ZONE_DEFAULT_KEY = "default"
         private val MONTHS = listOf("января", "февраля", "марта", "апреля", "мая", "июня", "июля",
@@ -50,6 +53,13 @@ class ConfigActionHandler(private val context: Context,
         if (action.allowedZones != null && zone !in action.allowedZones) {
             Log.w(TAG, "Zone '$zone' is not allowed (allowed=${action.allowedZones})")
             params[PARAM_REASON] = REASON_ZONE_DENIED
+            return false
+        }
+        action.requires?.let { requires ->
+            val failed = failedRequirement(requires) ?: return@let
+            Log.w(TAG, "Requirement not met: $failed")
+            params[PARAM_REASON] = REASON_REQUIRES_DENIED
+            requires.phrase?.let { params[PARAM_DENIED_PHRASE] = it }
             return false
         }
         // Переопределение по зоне: поля из zones[zone] заменяют поля базового действия
@@ -86,7 +96,28 @@ class ConfigActionHandler(private val context: Context,
         vehicle = override.vehicle ?: base.vehicle,
         steps = override.steps ?: base.steps,
         allowedZones = override.allowedZones ?: base.allowedZones,
+        requires = override.requires ?: base.requires,
         zones = null)
+
+    // === Условия ===
+
+    /** Описание первого невыполненного условия или null, если все выполнены (нет данных — не выполнено) */
+    private fun failedRequirement(requires: ActionRequires): String? {
+        requires.gear?.let { allowed ->
+            val gear = canBusManager.getGearStatus()
+            if (gear == null || gear.name !in allowed) return "gear=$gear, allowed=$allowed"
+        }
+        requires.maxSpeed?.let { max ->
+            val speed = canBusManager.getVehicleSpeed()
+            if (speed > max) return "speed=$speed > $max"
+        }
+        requires.states?.forEach { (name, allowed) ->
+            val state = vehicleState(name) ?: return "unknown state $name"
+            val value = canBusManager.getVehicleState(state)
+            if (value !in allowed) return "$name=$value, allowed=$allowed"
+        }
+        return null
+    }
 
     // === CAN ===
 

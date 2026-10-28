@@ -40,6 +40,8 @@ import com.google.gson.annotations.SerializedName
  *                      (front_left, front_right, second_left, second_right).
  *                      Ключ "default" — для зон, которых нет в списке.
  *  - "allowed_zones" — команда разрешена только из этих зон (например, только водителю)
+ *  - "requires"      — условия на состояние машины, см. [ActionRequires]
+ *        {"requires":{"gear":["Parking"],"phrase":"Сначала включите паркинг"}}
  */
 data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("state") val state: String? = null,
@@ -77,4 +79,17 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("delay_ms") val delayMs: Long? = null,
                         // зоны
                         @SerializedName("zones") val zones: Map<String, ActionConfig>? = null,
-                        @SerializedName("allowed_zones") val allowedZones: List<String>? = null)
+                        @SerializedName("allowed_zones") val allowedZones: List<String>? = null,
+                        @SerializedName("requires") val requires: ActionRequires? = null)
+
+/**
+ * Условия выполнения действия; если не выполнены — команда не выполняется и звучит phrase.
+ *
+ * gear: допустимые передачи (имена GearState: Parking, Reverse, Neutral, Drive)
+ * max_speed: максимальная скорость, км/ч
+ * states: VehicleState -> допустимые значения (как requires в правилах предупреждений)
+ */
+data class ActionRequires(@SerializedName("gear") val gear: List<String>? = null,
+                          @SerializedName("max_speed") val maxSpeed: Int? = null,
+                          @SerializedName("states") val states: Map<String, List<Int>>? = null,
+                          @SerializedName("phrase") val phrase: String? = null)

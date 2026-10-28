@@ -191,6 +191,12 @@
         "zone_denied": "Это может сделать только водитель"
       },
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Зарядку можно открыть только на паркинге"
+        },
         "type": "vehicle_state",
         "state": "IVI_CHRG_PORT_CAP",
         "value": 1,
@@ -231,6 +237,12 @@
         "zone_denied": "Это может сделать только водитель"
       },
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Бак можно открыть только на паркинге"
+        },
         "type": "vehicle_state",
         "state": "IVI_FUEL_PORT_CAP",
         "value": 1,
@@ -271,6 +283,12 @@
         "ambiguous": "Режим мойки"
       },
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Режим мойки включается только на паркинге"
+        },
         "type": "vehicle_state",
         "state": "CAR_CLEANING_MODE_SWITCH",
         "value": 1
@@ -308,6 +326,12 @@
         "ambiguous": "Режим отдых"
       },
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Режим отдыха включается только на паркинге"
+        },
         "type": "intent",
         "intent_action": "com.qinggan.app.REST_MODE",
         "component": "activity",
@@ -349,6 +373,12 @@
         "ambiguous": "Режим ребенок"
       },
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Режим заботы о ребёнке включается только на паркинге"
+        },
         "type": "intent",
         "intent_action": "com.qinggan.app.vehiclesetting.SELECT_MODE",
         "package": "com.qinggan.app.vehiclesetting",
@@ -390,6 +420,12 @@
         "ambiguous": "Режим романтика"
       },
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Романтический режим включается только на паркинге"
+        },
         "type": "intent",
         "intent_action": "com.qinggan.app.vehiclesetting.SELECT_MODE",
         "package": "com.qinggan.app.vehiclesetting",
@@ -1895,6 +1931,12 @@
         "открой крышку багажника"
       ],
       "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Багажник можно открыть только на паркинге"
+        },
         "type": "vehicle_state",
         "state": "VEHICLE_TUNK_CONTROL",
         "value": 2,
@@ -3058,13 +3100,18 @@
       },
       {
         "id": "passenger_belt",
-        "enabled": false,
+        "enabled": true,
         "group": "safety",
         "type": "state",
         "state": "acu_passengerSeatBeltSts",
         "values": [
           0
         ],
+        "requires": {
+          "ASC_PASSENGER_STS": [
+            1
+          ]
+        },
         "min_speed": 10,
         "delay_ms": 3000,
         "repeat_sec": 60,
