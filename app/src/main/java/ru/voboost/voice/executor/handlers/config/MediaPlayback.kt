@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * Медиа-кнопки ([sendKey]) — как кнопки на руле: система доставляет их приложению, которое сейчас играет.
  * Переключение источника ([play]) — как в штатном медиа-центре: подключение к MediaBrowserService плеера
- * и play() (плеер забирает аудиофокус и становится текущим источником).
+ * и play() (плеер забирает аудиофокус и становится текущим источником); отказал — медиа-кнопка PLAY.
  * Вызывать не из главного потока: [play] ждёт подключения.
  */
 class MediaPlayback(private val context: Context) {
@@ -85,6 +85,11 @@ class MediaPlayback(private val context: Context) {
             Log.w(TAG, "Connection timeout: $packageName/$serviceClass")
             mainHandler.post { browser?.disconnect() }
         }
-        return result.get()
+        if (result.get()) return true
+        // Яндекс Музыка пускает в MediaBrowserService только своих (медиа-центр — системный), нам отказывает.
+        // Медиа-кнопки остаются у неё и когда играет телефон (BT-плеер их не забирает): PLAY включает её
+        // без открытия на экране. Проверено на машине 2026-10-28.
+        Log.i(TAG, "Fallback: media key PLAY for $packageName")
+        return sendKey("play")
     }
 }
