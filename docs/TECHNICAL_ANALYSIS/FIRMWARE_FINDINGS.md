@@ -96,7 +96,7 @@ python scripts/tools/analyze_canlog.py canlog/can_<время>.log --raw 538
 ## 4. Приборка (instrument cluster)
 
 ### Архитектура
-- `ro.qg.presentation=VirtualDisplay` → весь обмен идёт через системное приложение **`com.qinggan.cluster`** (InstrumentClusterService, priv-app, uid system). ⚠ В `export` не декомпилирован, изучен по строкам dex и native.
+- `ro.qg.presentation=VirtualDisplay` → весь обмен идёт через системное приложение **`com.qinggan.cluster`** (InstrumentClusterService, priv-app, uid system). APK: `system_extracted\system\priv-app\InstrumentClusterService-release\` (декомпилирован, см. ниже).
 - Транспорт: `libqg_cluster.so`, TCP-клиент по внутреннему Ethernet: `172.16.100.22`, `172.16.104.41`, `172.20.100.21` (выбор по `ro.build.product_3rdparty`, у нас `f6802h`). Приборка — отдельная ОС или ECU.
 - Графика: внутри сервиса AOSP-подобный `ClusterActivity` с виртуальными дисплеями `Cluster-Navi-Display`, `Cluster-NaviAR-Display`, `Cluster-Media-Display`…
 
@@ -118,6 +118,20 @@ python scripts/tools/analyze_canlog.py canlog/can_<время>.log --raw 538
 - Штатно: активность Baidu `com.baidu.naviauto.instrument.InstrumentClusterActivity` (`allowEmbedded="true"`, категория `qg.car.cluster.NAVI_FULL`). Сервис запускает её на виртуальном дисплее приборки (`FlavorCustomIntegrationManager.java:437`). Видеопотока нет — приборка показывает обычный Android-экран.
 - Для Яндекс/Google: своё приложение-обёртка с картой (Yandex MapKit / Google Maps SDK), оформленное так же. ⚠ Риски: список разрешённых пакетов в сервисе (`com.baidu.naviauto`, `com.pateonavi.naviapp`), возможна нужна установка как системного приложения.
 - Есть системный `TurnByTurnInfoService` (SystemService, action `android.intent.action.START_TURNBYTURN_SERVICE`, без разрешений) и события QGBus `Navi/NaviInfo` — но на приборку Voyah они, похоже, не идут.
+
+### Сервис приборки изнутри (декомпилирован `InstrumentClusterService-release.apk`)
+- Сервис **exported без разрешений**. `updateMediaSrcInfo`, `updateNaviInfo`, `updateNaviLaneInfo`, `startClusterActivity`, `requestPresentation`, `notifyReadyToShow` **не проверяют пакет** вызывающего.
+- Белый список (`getAppName(Binder.getCallingPid())`) влияет только на «готовность» при `registerCallback`: NAVI — `com.baidu.naviauto`, `com.pateonavi.naviapp`, `com.nng.igo.primong`, `com.pateo.presentationtest`; MEDIA — `com.qinggan.instrumentcard` (в прошивке **нет**); REST/CAMP/UI_SHOW — штатные режимы. Готовность уходит на приборку только при входе в аккаунт (`isUserLogin`).
+- `MediaSrcInfo` — только текст (тип источника, песня, исполнитель, альбом, состояние); **поля для обложки нет**.
+- Медиа-окно: виртуальный дисплей `Cluster-Media-Display` (категория `qg.car.cluster.MEDIA`). Приборка просит открыть или закрыть его командой сокета 0x81 → `setPresentationState(MEDIA_SMALL, 1/2)`. Приложение запускает активность через `startClusterActivity` и отвечает `notifyReadyToShow(MEDIA_SMALL)` — так же Baidu делает с `NAVI_FULL`.
+- Реализовано: приложение `D:\Projects\Android\voboost-cluster-media` и Frida-агент `voboost-script/agents/cluster-media-mod.js` (не проверено на машине).
+
+### Стрелки манёвров (`tbtIconId`)
+- `NaviInfo.tbtIconId` — **сырой код манёвра Baidu (turn kind)**. ГУ передаёт его на приборку как 16-битное число без преобразования (кадр 0x68: иконка, расстояние, единица, улица поворота — `VoyahInstrumentClusterInfoSync.handleNaviMsg`). Иконки рисует сама приборка.
+- Источник таблицы: `dueros` `RouteGuideParams.gTurnKind` / `gTurnTypeDesc` и `ResourceProvider.gTurnIconID`. 109 кодов (0–97, 100, 101, 102, 150–155, 500, 501). Основные: 1 прямо, 2 плавно направо, 3 направо, 4 резко направо, 5 разворот, 6 резко налево, 7 налево, 8 плавно налево, 11/12 левее/правее, 24 финиш, 25–28 промежуточные точки, 31 платный пункт, 90–97 кольцо (прямо, плавно направо, направо, резко направо, разворот, резко налево, налево, плавно налево).
+- Полная таблица с иконками: [`baidu_turn_kinds.html`](baidu_turn_kinds.html), данные: [`baidu_turn_kinds.json`](baidu_turn_kinds.json).
+- `SystemPolicy` `InfoSyncSource.getTurnByTurnIconInfo` сводит те же коды к упрощённому enum `TurnByTurnIconInfo` для пути через CAN, но местами расходится с Baidu (например, 101 → TUNNEL). Для приборки важен сырой код.
+- Остальные поля `NaviInfo` для приборки: `nextDistance` (м, сервис сам форматирует «м/км»), `turnRoadName`, `currentRoadName`, `guideState` (`ROAM` — без маршрута, показывается только текущая улица).
 
 ### Язык приборки
 - **Русский поддерживается**: 24 языка, `ru → "russian"` (`LanguageMapKt.java`).
