@@ -96,10 +96,13 @@ if exist "models\sherpa\asr-ru-model" (
     echo   [WARN] Sherpa ASR модель не найдена: models\sherpa\asr-ru-model
 )
 
-REM Копируем Sherpa TTS модель (из tts-ru-model-temp/tts-ru-model)
-if exist "models\sherpa\tts-ru-model-temp\tts-ru-model" (
-    adb push "models\sherpa\tts-ru-model-temp\tts-ru-model" ^
-      "%EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
+REM Копируем Sherpa TTS модель (models\sherpa\tts-ru-model или старое место tts-ru-model-temp\tts-ru-model).
+REM Папка пушится в models/sherpa/: push в существующую tts-ru-model положил бы её внутрь
+set "TTS_SRC=models\sherpa\tts-ru-model"
+if not exist "%TTS_SRC%" set "TTS_SRC=models\sherpa\tts-ru-model-temp\tts-ru-model"
+if exist "%TTS_SRC%" (
+    adb shell "rm -rf %EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
+    adb push "%TTS_SRC%" "%EXTERNAL_DIR%/models/sherpa/" >nul 2>&1
     echo   [OK] Sherpa TTS модель скопирована
 ) else (
     echo   [WARN] Sherpa TTS модель не найдена: models\sherpa\tts-ru-model-temp\tts-ru-model
