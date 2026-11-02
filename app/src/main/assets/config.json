@@ -27,7 +27,7 @@
       "голосовой помощник"
     ],
     "button_keycode": 16,
-    "button_only": false,
+    "button_only": true,
     "keyword_full_asr": false,
     "follow_up_ms": 6000,
     "follow_up_duck": true
