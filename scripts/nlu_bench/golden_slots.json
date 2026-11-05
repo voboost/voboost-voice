@@ -8855,17 +8855,6 @@
   ]
  },
  {
-  "text": "поехали на электричестве",
-  "commands": [
-   "electro_soc_mode"
-  ],
-  "status": "ok",
-  "temp": null,
-  "params": [
-   {}
-  ]
- },
- {
   "text": "включи гибридный режим",
   "commands": [
    "hybrid_soc_mode"

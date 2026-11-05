@@ -2,6 +2,7 @@ package ru.voboost.voice.executor.handlers.config
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import com.qinggan.bus.QGBusEvent
@@ -82,7 +83,7 @@ class ConfigActionHandler(private val context: Context,
             "vehicle_toggle" -> vehicleToggle(resolved)
             "ac_adjust" -> acAdjust(resolved)
             "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
-            "intent" -> sendIntent(resolved)
+            "intent" -> sendIntent(resolved, phraseParams, params)
             "qgbus" -> publishQgbus(resolved)
             "media_key" -> mediaPlayback.sendKey(resolved.key)
             "media_play" -> playMedia(resolved)
@@ -285,9 +286,16 @@ class ConfigActionHandler(private val context: Context,
 
     // === Intent ===
 
-    private fun sendIntent(action: ActionConfig): Boolean {
+    /** [phraseParams] — для {param} в data; они же уходят в ответ (params): "Ищу {place}" */
+    private fun sendIntent(action: ActionConfig, phraseParams: Map<String, String>,
+                           params: MutableMap<String, String>): Boolean {
         val intent = Intent(action.intentAction ?: return false)
         action.packageName?.let { intent.setPackage(it) }
+        action.data?.let { template ->
+            val uri = fillTemplate(template, phraseParams) ?: return false
+            intent.data = Uri.parse(uri)
+            params.putAll(phraseParams)
+        }
         action.extras?.forEach { (key, value) ->
             when (value) {
                 is String -> intent.putExtra(key, value)
@@ -303,8 +311,23 @@ class ConfigActionHandler(private val context: Context,
             "broadcast" -> context.sendBroadcast(intent)
             else -> return false
         }
-        Log.d(TAG, "Intent sent: ${action.intentAction} (${action.component})")
+        Log.d(TAG, "Intent sent: ${action.intentAction} ${intent.data ?: ""} (${action.component})")
         return true
+    }
+
+    /** "yandexnavi://map_search?text={place}" -> подстановка в URL-кодировке; нет параметра — null */
+    private fun fillTemplate(template: String, phraseParams: Map<String, String>): String? {
+        var missing: String? = null
+        val result = Regex("\\{([a-z_]+)\\}").replace(template) { m ->
+            val value = phraseParams[m.groupValues[1]]
+            if (value == null) missing = m.groupValues[1]
+            Uri.encode(value ?: "")
+        }
+        if (missing != null) {
+            Log.e(TAG, "Intent data needs parameter {$missing}: $template")
+            return null
+        }
+        return result
     }
 
     // === QGBus ===

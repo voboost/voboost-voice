@@ -758,6 +758,62 @@
       }
     },
     {
+      "id": "navigate_to",
+      "enabled": true,
+      "show_notification": true,
+      "patterns": [
+        "проложи маршрут до {place}",
+        "проложи маршрут в {place}",
+        "проложи маршрут к {place}",
+        "проложи маршрут на {place}",
+        "построй маршрут до {place}",
+        "построй маршрут в {place}",
+        "построй маршрут к {place}",
+        "построй маршрут на {place}",
+        "маршрут до {place}",
+        "маршрут в {place}",
+        "маршрут к {place}",
+        "маршрут на {place}",
+        "поехали до {place}",
+        "поехали в {place}",
+        "поехали к {place}",
+        "поехали на {place}",
+        "отвези меня до {place}",
+        "отвези меня в {place}",
+        "отвези меня к {place}",
+        "отвези меня на {place}",
+        "как доехать до {place}",
+        "как доехать в {place}",
+        "как доехать к {place}",
+        "как доехать на {place}",
+        "как проехать до {place}",
+        "как проехать в {place}",
+        "как проехать к {place}",
+        "как проехать на {place}",
+        "проложи маршрут {place}",
+        "построй маршрут {place}",
+        "найди в навигаторе {place}",
+        "найди на карте {place}",
+        "покажи на карте {place}",
+        "навигатор {place}"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Ищу {place} в навигаторе",
+        "failure": "Не получилось открыть навигатор",
+        "ambiguous": "Проложить маршрут"
+      },
+      "action": {
+        "type": "intent",
+        "intent_action": "android.intent.action.VIEW",
+        "package": "ru.yandex.yandexnavi",
+        "component": "activity",
+        "data": "yandexnavi://map_search?text={place}"
+      }
+    },
+    {
       "id": "phone_call_contact",
       "enabled": true,
       "show_notification": true,

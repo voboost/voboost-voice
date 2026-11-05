@@ -27,6 +27,9 @@ import com.google.gson.annotations.SerializedName
  *        {"type":"bundle","air":{"AC_BLOWER":3},"vehicle":{"ALL_WINDOW_CONTROL":1}}
  *  - "intent"        — startService / startActivity / sendBroadcast
  *        {"type":"intent","intent_action":"...","package":"...","component":"service","extras":{"MODE_NAME":"..."}}
+ *                      data — URI intent'а; {param} заменяется параметром фразы (в URL-кодировке)
+ *        {"type":"intent","intent_action":"android.intent.action.VIEW","package":"ru.yandex.yandexnavi",
+ *         "component":"activity","data":"yandexnavi://map_search?text={place}"}
  *  - "qgbus"         — событие системной шины QGBus (как штатный голос: выход из режимов и т.п.);
  *                      extras — данные события (строки, числа, логические)
  *        {"type":"qgbus","event_type":"qg_action_exit_camp_mode","destination":"com.qinggan.app.campmode",
@@ -78,6 +81,7 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("intent_action") val intentAction: String? = null,
                         @SerializedName("package") val packageName: String? = null,
                         @SerializedName("component") val component: String? = null,
+                        @SerializedName("data") val data: String? = null,
                         @SerializedName("extras") val extras: Map<String, Any>? = null,
                         // qgbus (extras — данные события)
                         @SerializedName("event_type") val eventType: String? = null,

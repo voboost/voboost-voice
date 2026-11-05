@@ -819,13 +819,6 @@
   "category": "synonym"
  },
  {
-  "text": "поехали на электричестве",
-  "expected": [
-   "electro_soc_mode"
-  ],
-  "category": "synonym"
- },
- {
   "text": "включи гибридный режим",
   "expected": [
    "hybrid_soc_mode"

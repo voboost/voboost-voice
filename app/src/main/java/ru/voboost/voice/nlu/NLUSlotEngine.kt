@@ -32,6 +32,7 @@ class NLUSlotEngine(configManager: ConfigManager) : BaseNluEngine(configManager)
     private val commands: List<CommandConfig> = configManager.getConfig().commands
     private val lexicon = SlotLexicon(configManager.readResource(LEXICON))
     private val slotNlu = SlotNlu(lexicon, commands)
+    private val freeText = FreeTextMatcher(commands)
     private var encoder: OnnxSentenceEncoder? = null
     private val matcher: SlotPatternMatcher? = createMatcher()
     private val dialog = configManager.getConfig().nlu.let { nlu ->
@@ -64,6 +65,13 @@ class NLUSlotEngine(configManager: ConfigManager) : BaseNluEngine(configManager)
         parseCommands(text, contextCmd).commands.firstOrNull()
 
     override fun parseCommands(text: String, contextCmd: List<String>): NluResult {
+        // Свободный текст ("проложи маршрут до {place}") — раньше слотов: адрес не разбирается на команды
+        freeText.match(text)?.let { m ->
+            Log.d(TAG, "'$text' -> free text ${m.command.id} ${m.params}")
+            return NluResult(listOf(CommandData(data = m.command, phrase = text,
+                                                batchId = SystemClock.elapsedRealtime(), params = m.params)),
+                             NluResult.Status.OK)
+        }
         val turn = dialog.turn(text, SystemClock.elapsedRealtime())
         Log.d(TAG, "'$text' -> ${turn.status} undo=${turn.undo} ${turn.commands.map { it.id }} | ${turn.trace}")
 
