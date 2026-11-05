@@ -217,7 +217,7 @@ class VoboostVoiceService : Service() {
         // Подключаемся к AudioPolicyService после инициализации CanBus
         audioPolicyManager = AudioPolicyServiceManager(this)
         // Создаём VehicleCommandExecutor через фабрику
-        val vehicleCommandExecutor = VehicleCommandExecutor(this, canBusManager, configManager)
+        val vehicleCommandExecutor = VehicleCommandExecutor(this, canBusManager, configManager, qgbusServiceManager)
         Log.i(TAG, "CommandHandler initialized")
         // SpeechRecognizer - распознавание речи (утилита без состояний)
         // Зона определяется автоматически через MultiChannelAudioSource или TDOA

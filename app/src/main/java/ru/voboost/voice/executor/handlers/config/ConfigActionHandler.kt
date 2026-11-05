@@ -2,7 +2,9 @@ package ru.voboost.voice.executor.handlers.config
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.util.Log
+import com.qinggan.bus.QGBusEvent
 import com.qinggan.canbus.AirCondition
 import com.qinggan.canbus.AirConditionState
 import com.qinggan.canbus.VehicleState
@@ -24,7 +26,9 @@ class ConfigActionHandler(private val context: Context,
                           private val canBusManager: CanBusServiceManager,
                           // Выполнение другой команды по id (тип "command", шаги сценариев): id, зона, параметры
                           private val commandRunner: (String, String, Map<String, String>) -> Boolean =
-                              { _, _, _ -> false }) : ICommandHandler {
+                              { _, _, _ -> false },
+                          // Публикация события QGBus (тип "qgbus"): false — шина не подключена
+                          private val qgbusPublisher: (QGBusEvent) -> Boolean = { false }) : ICommandHandler {
 
     private val mediaPlayback = MediaPlayback(context)
 
@@ -79,6 +83,7 @@ class ConfigActionHandler(private val context: Context,
             "ac_adjust" -> acAdjust(resolved)
             "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
             "intent" -> sendIntent(resolved)
+            "qgbus" -> publishQgbus(resolved)
             "media_key" -> mediaPlayback.sendKey(resolved.key)
             "media_play" -> playMedia(resolved)
             "query" -> query(resolved, params)
@@ -100,10 +105,10 @@ class ConfigActionHandler(private val context: Context,
     /** Сначала состояние машины (requires), затем место говорящего (allowed_zones); причина отказа — в params */
     private fun checkRestrictions(action: ActionConfig, zone: String, params: MutableMap<String, String>): Boolean {
         action.requires?.let { requires ->
-            val failed = failedRequirement(requires) ?: return@let
+            val (failed, phrase) = failedRequirement(requires) ?: return@let
             Log.w(TAG, "Requirement not met: $failed")
             params[PARAM_REASON] = REASON_REQUIRES_DENIED
-            requires.phrase?.let { params[PARAM_DENIED_PHRASE] = it }
+            phrase?.let { params[PARAM_DENIED_PHRASE] = it }
             return false
         }
         if (action.allowedZones != null && zone !in action.allowedZones) {
@@ -130,20 +135,29 @@ class ConfigActionHandler(private val context: Context,
 
     // === Условия ===
 
-    /** Описание первого невыполненного условия или null, если все выполнены (нет данных — не выполнено) */
-    private fun failedRequirement(requires: ActionRequires): String? {
+    /**
+     * Первое невыполненное условие: (описание для лога, фраза отказа) или null, если все выполнены.
+     * Нет данных — не выполнено.
+     */
+    private fun failedRequirement(requires: ActionRequires): Pair<String, String?>? {
         requires.gear?.let { allowed ->
             val gear = canBusManager.getGearStatus()
-            if (gear == null || gear.name !in allowed) return "gear=$gear, allowed=$allowed"
+            if (gear == null || gear.name !in allowed) return "gear=$gear, allowed=$allowed" to requires.phrase
         }
         requires.maxSpeed?.let { max ->
             val speed = canBusManager.getVehicleSpeed()
-            if (speed > max) return "speed=$speed > $max"
+            if (speed > max) return "speed=$speed > $max" to requires.phrase
         }
         requires.states?.forEach { (name, allowed) ->
-            val state = vehicleState(name) ?: return "unknown state $name"
+            val state = vehicleState(name) ?: return "unknown state $name" to requires.phrase
             val value = canBusManager.getVehicleState(state)
-            if (value !in allowed) return "$name=$value, allowed=$allowed"
+            if (value !in allowed) return "$name=$value, allowed=$allowed" to requires.phrase
+        }
+        requires.minStates?.forEach { (name, min) ->
+            val phrase = requires.minStatesPhrase ?: requires.phrase
+            val state = vehicleState(name) ?: return "unknown state $name" to phrase
+            val value = canBusManager.getVehicleState(state)
+            if (value < min) return "$name=$value < $min" to phrase
         }
         return null
     }
@@ -291,6 +305,31 @@ class ConfigActionHandler(private val context: Context,
         }
         Log.d(TAG, "Intent sent: ${action.intentAction} (${action.component})")
         return true
+    }
+
+    // === QGBus ===
+
+    private fun publishQgbus(action: ActionConfig): Boolean {
+        val type = action.eventType ?: return false.also { Log.e(TAG, "qgbus action without event_type") }
+        val data = Bundle()
+        action.extras?.forEach { (key, value) ->
+            when (value) {
+                is String -> data.putString(key, value)
+                is Boolean -> data.putBoolean(key, value)
+                // Gson парсит все числа как Double
+                is Number -> if (value.toDouble() % 1.0 == 0.0) data.putInt(key, value.toInt())
+                             else data.putDouble(key, value.toDouble())
+            }
+        }
+        val event = QGBusEvent().apply {
+            mEventType = type
+            mSource = context.packageName
+            mDestination = action.destination
+            mData = data
+        }
+        val sent = qgbusPublisher(event)
+        Log.i(TAG, "QGBus $type -> ${action.destination}: ${if (sent) "sent" else "bus not connected"}")
+        return sent
     }
 
     // === Query ===

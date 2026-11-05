@@ -1393,5 +1393,103 @@
   "text": "сделай музыку громче",
   "expected": [],
   "category": "ood_new"
+ },
+ {
+  "text": "включи режим кемпинга",
+  "expected": [
+   "camp_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "кемпинг",
+  "expected": [
+   "camp_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "буду ночевать в машине",
+  "expected": [
+   "camp_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выключи режим кемпинга",
+  "expected": [
+   "camp_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "заверши кемпинг",
+  "expected": [
+   "camp_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выключи режим отдыха",
+  "expected": [
+   "leisure_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выйди из режима отдыха",
+  "expected": [
+   "leisure_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "не выключай питание",
+  "expected": [
+   "power_hold_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "оставь машину включённой",
+  "expected": [
+   "power_hold_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выключи режим сохранения питания",
+  "expected": [
+   "power_hold_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "режим вечеринки",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "включи режим вечеринки",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "включи режим сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "включи режим отдыха",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "scenes"
  }
 ]

@@ -13570,5 +13570,137 @@
   "status": "unsupported",
   "temp": null,
   "params": []
+ },
+ {
+  "text": "включи режим кемпинга",
+  "commands": [
+   "camp_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "кемпинг",
+  "commands": [
+   "camp_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "буду ночевать в машине",
+  "commands": [
+   "camp_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи режим кемпинга",
+  "commands": [
+   "camp_mode_off"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "заверши кемпинг",
+  "commands": [
+   "camp_mode_off"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи режим отдыха",
+  "commands": [
+   "leisure_mode_off"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выйди из режима отдыха",
+  "commands": [
+   "leisure_mode_off"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "не выключай питание",
+  "commands": [
+   "power_hold_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "оставь машину включённой",
+  "commands": [
+   "power_hold_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи режим сохранения питания",
+  "commands": [
+   "power_hold_mode_off"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "режим вечеринки",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи режим вечеринки",
+  "commands": [
+   "romantic_smart_mode"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
  }
 ]

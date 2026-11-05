@@ -12,8 +12,8 @@ import com.google.gson.annotations.SerializedName
  *  - "ac_state"      — setAirConditionState(state, value)
  *        {"type":"ac_state","state":"AC_FLOW_MODE","value":2}
  *  - "ac_toggle"     — кнопочный сигнал климата: отправляет 1, только если
- *                      текущее значение геттера AirCondition (status) != target.
- *                      Через 300 мс перепроверяет и повторяет один раз (как штатный VehicleAir)
+ *                      текущее значение геттера AirCondition (status) != target; повторно — только
+ *                      после смены состояния и если оно не target (AcButton, как штатный VehicleAir)
  *        {"type":"ac_toggle","state":"AC_RECIRC_AIR","status":"getAirCirculationMode","target":1}
  *  - "vehicle_toggle" — кнопочный сигнал кузова/света: отправляет value (по умолчанию 1), только если
  *                      текущее состояние != target (или == release_if для выключения).
@@ -27,6 +27,10 @@ import com.google.gson.annotations.SerializedName
  *        {"type":"bundle","air":{"AC_BLOWER":3},"vehicle":{"ALL_WINDOW_CONTROL":1}}
  *  - "intent"        — startService / startActivity / sendBroadcast
  *        {"type":"intent","intent_action":"...","package":"...","component":"service","extras":{"MODE_NAME":"..."}}
+ *  - "qgbus"         — событие системной шины QGBus (как штатный голос: выход из режимов и т.п.);
+ *                      extras — данные события (строки, числа, логические)
+ *        {"type":"qgbus","event_type":"qg_action_exit_camp_mode","destination":"com.qinggan.app.campmode",
+ *         "extras":{"key_src":"src_voice"}}
  *  - "query"         — чтение значения в параметр ответа {param}, см. QueryAction
  *        {"type":"query","source":"vehicle_state","state":"BMS_SOC_DISPLAY","param":"soc"}
  *  - "media_key"     — медиа-кнопка (как на руле) текущему плееру: key = next, previous, play, pause,
@@ -75,6 +79,9 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("package") val packageName: String? = null,
                         @SerializedName("component") val component: String? = null,
                         @SerializedName("extras") val extras: Map<String, Any>? = null,
+                        // qgbus (extras — данные события)
+                        @SerializedName("event_type") val eventType: String? = null,
+                        @SerializedName("destination") val destination: String? = null,
                         // query
                         @SerializedName("source") val source: String? = null,
                         @SerializedName("param") val param: String? = null,
@@ -106,8 +113,12 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
  * gear: допустимые передачи (имена GearState: Parking, Reverse, Neutral, Drive)
  * max_speed: максимальная скорость, км/ч
  * states: VehicleState -> допустимые значения (как requires в правилах предупреждений)
+ * min_states: VehicleState -> минимальное значение (например BMS_SOC_DISPLAY — заряд, %);
+ *             при невыполнении звучит min_states_phrase (если задана), иначе phrase
  */
 data class ActionRequires(@SerializedName("gear") val gear: List<String>? = null,
                           @SerializedName("max_speed") val maxSpeed: Int? = null,
                           @SerializedName("states") val states: Map<String, List<Int>>? = null,
-                          @SerializedName("phrase") val phrase: String? = null)
+                          @SerializedName("min_states") val minStates: Map<String, Int>? = null,
+                          @SerializedName("phrase") val phrase: String? = null,
+                          @SerializedName("min_states_phrase") val minStatesPhrase: String? = null)

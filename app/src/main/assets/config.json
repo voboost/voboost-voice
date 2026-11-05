@@ -334,7 +334,11 @@
           "gear": [
             "Parking"
           ],
-          "phrase": "Режим отдыха включается только на паркинге"
+          "phrase": "Режим отдыха включается только на паркинге",
+          "min_states": {
+            "BMS_SOC_DISPLAY": 20
+          },
+          "min_states_phrase": "Для режима отдыха нужен заряд батареи не меньше двадцати процентов"
         },
         "type": "intent",
         "intent_action": "com.qinggan.app.REST_MODE",
@@ -399,6 +403,9 @@
       "patterns": [
         "романтика",
         "включи романтический режим",
+        "режим вечеринки",
+        "включи режим вечеринки",
+        "вечеринка",
         "режим романтика",
         "романтический режим",
         "запусти романтическую атмосферу",
@@ -436,6 +443,169 @@
         "component": "service",
         "extras": {
           "MODE_NAME": "party"
+        }
+      }
+    },
+    {
+      "id": "camp_smart_mode",
+      "enabled": true,
+      "show_notification": true,
+      "patterns": [
+        "кемпинг",
+        "режим кемпинга",
+        "включи режим кемпинга",
+        "включи кемпинг",
+        "активируй режим кемпинга",
+        "режим кемпинг",
+        "хочу переночевать в машине",
+        "буду ночевать в машине",
+        "режим для ночёвки",
+        "режим ночёвки",
+        "включи режим ночёвки"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Включаю режим кемпинга",
+        "failure": "Не получилось включить режим кемпинга",
+        "ambiguous": "Режим кемпинга"
+      },
+      "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Режим кемпинга включается только на паркинге",
+          "min_states": {
+            "BMS_SOC_DISPLAY": 30
+          },
+          "min_states_phrase": "Для режима кемпинга нужен заряд батареи не меньше тридцати процентов"
+        },
+        "type": "intent",
+        "intent_action": "com.qinggan.app.CAMP_MODE",
+        "component": "activity",
+        "extras": {
+          "key_camp_src": "src_voice"
+        }
+      }
+    },
+    {
+      "id": "camp_mode_off",
+      "enabled": true,
+      "patterns": [
+        "выключи режим кемпинга",
+        "выйди из режима кемпинга",
+        "выключи кемпинг",
+        "заверши кемпинг",
+        "закончи кемпинг"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Выключаю режим кемпинга",
+        "failure": "Не получилось выключить режим кемпинга"
+      },
+      "action": {
+        "type": "qgbus",
+        "event_type": "qg_action_exit_camp_mode",
+        "destination": "com.qinggan.app.campmode",
+        "extras": {
+          "key_src": "src_voice"
+        }
+      }
+    },
+    {
+      "id": "leisure_mode_off",
+      "enabled": true,
+      "patterns": [
+        "выключи режим отдыха",
+        "выйди из режима отдыха",
+        "выключи отдых",
+        "заверши отдых",
+        "закончи отдых",
+        "я отдохнул"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Выключаю режим отдыха",
+        "failure": "Не получилось выключить режим отдыха"
+      },
+      "action": {
+        "type": "qgbus",
+        "event_type": "qg_action_exit_rest_mode",
+        "destination": "com.qinggan.app.restmode",
+        "extras": {
+          "key_src": "src_voice"
+        }
+      }
+    },
+    {
+      "id": "power_hold_mode",
+      "enabled": true,
+      "show_notification": true,
+      "patterns": [
+        "не выключай питание",
+        "не отключай питание",
+        "оставь питание включённым",
+        "оставь машину включённой",
+        "не выключай машину когда выйду",
+        "не выключай машину",
+        "режим без отключения питания",
+        "оставь питание"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Открываю режим сохранения питания",
+        "failure": "Не получилось включить режим сохранения питания",
+        "ambiguous": "Режим сохранения питания"
+      },
+      "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Режим сохранения питания включается только на паркинге",
+          "min_states": {
+            "BMS_SOC_DISPLAY": 15
+          },
+          "min_states_phrase": "Для этого режима нужен заряд батареи не меньше пятнадцати процентов"
+        },
+        "type": "qgbus",
+        "event_type": "qg_action_start_power_hold_mode",
+        "destination": "com.qinggan.app.vehiclesetting",
+        "extras": {
+          "key_src": "src_voice"
+        }
+      }
+    },
+    {
+      "id": "power_hold_mode_off",
+      "enabled": true,
+      "patterns": [
+        "можно выключать питание",
+        "выключи режим сохранения питания",
+        "выйди из режима сохранения питания",
+        "отмени сохранение питания"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Выключаю режим сохранения питания",
+        "failure": "Не получилось выключить режим сохранения питания"
+      },
+      "action": {
+        "type": "qgbus",
+        "event_type": "qg_action_exit_power_hold_mode",
+        "destination": "com.qinggan.app.vehiclesetting",
+        "extras": {
+          "key_src": "src_voice"
         }
       }
     },
