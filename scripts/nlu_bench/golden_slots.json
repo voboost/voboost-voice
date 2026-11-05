@@ -13691,5 +13691,104 @@
   "params": [
    {}
   ]
+ },
+ {
+  "text": "легкий выход",
+  "commands": [
+   "easy_exit_lower"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "опусти подвеску",
+  "commands": [
+   "easy_exit_lower"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи легкий выход",
+  "commands": [
+   "easy_exit_lower"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "подними подвеску",
+  "commands": [
+   "easy_exit_restore"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "восстанови высоту подвески",
+  "commands": [
+   "easy_exit_restore"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи термоподготовку батареи",
+  "commands": [
+   "battery_precondition_on"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "подготовь батарею к зарядке",
+  "commands": [
+   "battery_precondition_on"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "едем на зарядку",
+  "commands": [
+   "battery_precondition_on"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи термоподготовку",
+  "commands": [
+   "battery_precondition_off"
+  ],
+  "status": "ok",
+  "temp": null,
+  "params": [
+   {}
+  ]
  }
 ]

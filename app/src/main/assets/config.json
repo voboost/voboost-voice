@@ -758,6 +758,122 @@
       }
     },
     {
+      "id": "easy_exit_lower",
+      "enabled": true,
+      "show_notification": true,
+      "patterns": [
+        "легкий выход",
+        "включи легкий выход",
+        "режим легкого выхода",
+        "опусти подвеску",
+        "опусти машину",
+        "опусти подвеску для выхода",
+        "опусти кузов",
+        "присядь",
+        "опусти подвеску вниз"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Опускаю подвеску",
+        "failure": "Сейчас не получается опустить подвеску"
+      },
+      "action": {
+        "requires": {
+          "gear": [
+            "Parking"
+          ],
+          "phrase": "Легкий выход работает только на паркинге"
+        },
+        "type": "vehicle_state",
+        "state": "MANUAL_EASY_ENTER_SET",
+        "value": 1
+      }
+    },
+    {
+      "id": "easy_exit_restore",
+      "enabled": true,
+      "show_notification": true,
+      "patterns": [
+        "подними подвеску",
+        "верни подвеску",
+        "восстанови высоту",
+        "восстанови высоту подвески",
+        "верни высоту подвески",
+        "выключи легкий выход",
+        "подними машину",
+        "подними кузов"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Возвращаю высоту подвески",
+        "failure": "Сейчас не получается поднять подвеску"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "MANUAL_EASY_ENTER_SET",
+        "value": 2
+      }
+    },
+    {
+      "id": "battery_precondition_on",
+      "enabled": true,
+      "show_notification": true,
+      "patterns": [
+        "термоподготовка",
+        "термоподготовка батареи",
+        "включи термоподготовку",
+        "включи термоподготовку батареи",
+        "подготовь батарею",
+        "подготовь батарею к зарядке",
+        "подготовь батарею к быстрой зарядке",
+        "прогрей батарею",
+        "подогрей батарею",
+        "охлади батарею",
+        "еду на зарядку",
+        "едем на зарядку"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Включаю термоподготовку батареи",
+        "failure": "Не получилось включить термоподготовку"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "BATTERY_TEP_CONTROL_SWITCH",
+        "value": 1
+      }
+    },
+    {
+      "id": "battery_precondition_off",
+      "enabled": true,
+      "patterns": [
+        "выключи термоподготовку",
+        "выключи термоподготовку батареи",
+        "отключи термоподготовку",
+        "не готовь батарею",
+        "не грей батарею",
+        "выключи подогрев батареи"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Выключаю термоподготовку батареи",
+        "failure": "Не получилось выключить термоподготовку"
+      },
+      "action": {
+        "type": "vehicle_state",
+        "state": "BATTERY_TEP_CONTROL_SWITCH",
+        "value": 2
+      }
+    },
+    {
       "id": "navigate_to",
       "enabled": true,
       "show_notification": true,

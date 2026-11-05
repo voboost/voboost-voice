@@ -1491,5 +1491,75 @@
    "leisure_smart_mode"
   ],
   "category": "scenes"
+ },
+ {
+  "text": "легкий выход",
+  "expected": [
+   "easy_exit_lower"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "опусти подвеску",
+  "expected": [
+   "easy_exit_lower"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "включи легкий выход",
+  "expected": [
+   "easy_exit_lower"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "подними подвеску",
+  "expected": [
+   "easy_exit_restore"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "восстанови высоту подвески",
+  "expected": [
+   "easy_exit_restore"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "включи термоподготовку батареи",
+  "expected": [
+   "battery_precondition_on"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "подготовь батарею к зарядке",
+  "expected": [
+   "battery_precondition_on"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "едем на зарядку",
+  "expected": [
+   "battery_precondition_on"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "выключи термоподготовку",
+  "expected": [
+   "battery_precondition_off"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "какой заряд батареи",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "suspension_battery"
  }
 ]
