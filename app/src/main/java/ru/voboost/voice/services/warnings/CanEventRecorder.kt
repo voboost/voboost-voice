@@ -8,7 +8,6 @@ import com.qinggan.canbus.DoorStatus
 import com.qinggan.canbus.GearState
 import com.qinggan.canbus.LightStatus
 import com.qinggan.canbus.RealityWarningInfo
-import com.qinggan.canbus.SeatBelt
 import com.qinggan.canbus.TPMSInfo
 import com.qinggan.canbus.VehicleState
 import com.qinggan.canbus.WindowStatus
@@ -18,12 +17,12 @@ import ru.voboost.voice.services.logging.RotatingLogFile
 
 /**
  * Самописец CAN-событий для исследования: какие сигналы и значения приходят в поездке
- * (знаки ограничения скорости, светофоры, ACC/ICA, DMS, ремни, двери, шины, климат).
+ * (знаки ограничения скорости, светофоры, ACC/ICA, DMS, двери, шины, климат).
  *
  * Пишет в /storage/emulated/0/Android/data/ru.voboost.voice/files/canlog/can_<время>.log строки:
  *   время  STATE  ИМЯ  значение  speed=N
  *   время  RAW    538  0a 1b ...       — сырой кадр камеры MPC_state (0x21A) и 766, только при изменении
- *   время  DOOR / LIGHT / TPMS / BELT / REALITY  поля объекта
+ *   время  DOOR / LIGHT / TPMS / REALITY  поля объекта
  *   время  AC / WINDOW  поля объекта — только при изменении (климат: рециркуляция, качество воздуха)
  *   время  GEAR  Parking / Drive / ...;  RAIN  уровень дождя
  *   время  WARN   id  фраза  speed=N — озвученное предупреждение ([WarningsManager])
@@ -77,7 +76,6 @@ class CanEventRecorder : ICanBusServiceConnectionCallback {
         override fun onDoorStatusChanged(doorStatus: DoorStatus) = write("DOOR\t${fields(doorStatus)}")
         override fun onLightStatusChanged(lightStatus: LightStatus) = write("LIGHT\t${fields(lightStatus)}")
         override fun onTPMSInfoChange(tpmsInfo: TPMSInfo) = write("TPMS\t${fields(tpmsInfo)}")
-        override fun onSeatBeltChanged(state: SeatBelt) = write("BELT\t${fields(state)}")
         override fun onRealityWarningInfoChange(realityWarningInfo: RealityWarningInfo) =
             write("REALITY\t${fields(realityWarningInfo)}")
         override fun onRealityWarningInfoChanged(key: Int, value: Int) = write("REALITY_KV\t$key\t$value")

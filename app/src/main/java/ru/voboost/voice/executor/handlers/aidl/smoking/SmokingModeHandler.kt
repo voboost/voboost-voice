@@ -5,6 +5,7 @@ import com.qinggan.canbus.AirConditionState
 import com.qinggan.canbus.VehicleState
 import ru.voboost.voice.audio.MultiChannelAudioSource
 import ru.voboost.voice.executor.CommandData
+import ru.voboost.voice.executor.handlers.AcButton
 import ru.voboost.voice.executor.handlers.CommandResult
 import ru.voboost.voice.executor.handlers.ICommandHandler
 import ru.voboost.voice.services.canbus.CanBusServiceManager
@@ -28,8 +29,6 @@ class SmokingModeHandler(private val canBusManager: CanBusServiceManager) {
         private const val CIRCULATION_OUTER = 1
         private const val BLOWER_DELTA = 2
         private const val BLOWER_MAX = 8
-        private const val TOGGLE_RECHECK_DELAY_MS = 300L
-        private const val TOGGLE_MAX_PRESSES = 3
 
         private val WINDOW_BY_ZONE = mapOf(
             MultiChannelAudioSource.ZONE_FRONT_LEFT to VehicleState.DRIVER_WINDOW_CONTROL,
@@ -104,17 +103,11 @@ class SmokingModeHandler(private val canBusManager: CanBusServiceManager) {
         return CommandResult(windowOk)
     }
 
-    /**
-     * AC_RECIRC_AIR — кнопка: каждое нажатие (значение 1) переключает режим.
-     * Нажимаем, пока не получим нужный режим (как штатный VehicleAir).
-     */
+    /** AC_RECIRC_AIR — кнопка: нажимаем, пока не получим нужный режим ([AcButton]) */
     private fun setCirculation(targetMode: Int) {
-        repeat(TOGGLE_MAX_PRESSES) {
-            val current = canBusManager.getAirCondition()?.airCirculationMode ?: return
-            if (current == targetMode) return
-            canBusManager.setAirConditionState(AirConditionState.AC_RECIRC_AIR, 1)
-            Thread.sleep(TOGGLE_RECHECK_DELAY_MS)
-        }
-        Log.w(TAG, "Circulation mode did not reach $targetMode")
+        val result = AcButton.pressUntil(targetMode,
+                                         read = { canBusManager.getAirCondition()?.airCirculationMode },
+                                         press = { canBusManager.setAirConditionState(AirConditionState.AC_RECIRC_AIR, 1) })
+        Log.i(TAG, "Circulation -> $targetMode: $result")
     }
 }

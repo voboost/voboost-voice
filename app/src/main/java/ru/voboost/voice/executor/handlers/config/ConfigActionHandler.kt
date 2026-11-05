@@ -10,6 +10,7 @@ import ru.voboost.voice.audio.MultiChannelAudioSource
 import ru.voboost.voice.config.ActionConfig
 import ru.voboost.voice.config.ActionRequires
 import ru.voboost.voice.executor.CommandData
+import ru.voboost.voice.executor.handlers.AcButton
 import ru.voboost.voice.executor.handlers.CommandResult
 import ru.voboost.voice.executor.handlers.ICommandHandler
 import ru.voboost.voice.services.canbus.CanBusServiceManager
@@ -33,7 +34,6 @@ class ConfigActionHandler(private val context: Context,
         const val REASON_ZONE_DENIED = "zone_denied"
         const val REASON_REQUIRES_DENIED = "requires_denied"
         const val PARAM_DENIED_PHRASE = "_denied_phrase"
-        private const val TOGGLE_RECHECK_DELAY_MS = 300L
         private const val ZONE_DEFAULT_KEY = "default"
         private val MONTHS = listOf("января", "февраля", "марта", "апреля", "мая", "июня", "июля",
                                     "августа", "сентября", "октября", "ноября", "декабря")
@@ -209,18 +209,11 @@ class ConfigActionHandler(private val context: Context,
             return canBusManager.setAirConditionState(state, 1)
         }
         val target = action.target ?: return false
-        if (current == target) {
-            Log.d(TAG, "${action.state} already $target")
-            return true
-        }
-        if (!canBusManager.setAirConditionState(state, 1)) return false
-        // Штатный VehicleAir перепроверяет через 300 мс и нажимает ещё раз
-        Thread.sleep(TOGGLE_RECHECK_DELAY_MS)
-        if (readAcStatus(action.status) != target) {
-            Log.d(TAG, "${action.state} not yet $target, pressing again")
-            canBusManager.setAirConditionState(state, 1)
-        }
-        return true
+        val result = AcButton.pressUntil(target,
+                                         read = { readAcStatus(action.status) },
+                                         press = { canBusManager.setAirConditionState(state, 1) })
+        Log.i(TAG, "ac_toggle ${action.state}: $current -> $target: $result")
+        return result == AcButton.Result.ALREADY || result == AcButton.Result.REACHED
     }
 
     /**
