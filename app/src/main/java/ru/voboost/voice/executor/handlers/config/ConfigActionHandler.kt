@@ -465,10 +465,11 @@ class ConfigActionHandler(private val context: Context,
         var allOk = true
         for (step in action.steps ?: emptyList()) {
             if (step.optional == true) {
-                // Причина отказа необязательного шага не должна попасть в ответ
-                if (!executeAction(step, zone, mutableMapOf(), phraseParams)) {
-                    Log.i(TAG, "Optional step skipped: ${step.command ?: step.type}")
-                }
+                // Причина отказа необязательного шага не должна попасть в ответ, а его данные
+                // при успехе — должны ("Открываю бак, можно заправить {liters}")
+                val stepParams = mutableMapOf<String, String>()
+                if (executeAction(step, zone, stepParams, phraseParams)) params.putAll(stepParams)
+                else Log.i(TAG, "Optional step skipped: ${step.command ?: step.type}")
             }
             else {
                 allOk = executeAction(step, zone, params, phraseParams) && allOk

@@ -1,6 +1,6 @@
 # Голосовые команды
 
-Команд: **125**, шаблонов фраз: **900**. Файл собирается из `app/src/main/assets/config.json`: `python scripts/gen_commands_doc.py`.
+Команд: **125**, шаблонов фраз: **909**. Файл собирается из `app/src/main/assets/config.json`: `python scripts/gen_commands_doc.py`.
 
 «Что делает» — ответ ассистента при успехе; ‹place›, ‹temp› и т.п. — слова из фразы. Фразы — первые примеры, полный список в `patterns` команды. Ограничения описаны в [SETUP/COMMAND_RESTRICTIONS.md](SETUP/COMMAND_RESTRICTIONS.md), сценарии из нескольких команд — в [SETUP/SCENARIOS.md](SETUP/SCENARIOS.md).
 
