@@ -37,6 +37,7 @@ class ExecutingCommandState(private val context: StateContext,
         // После музыкальных команд не ждём продолжения, если музыка в ожидании приглушена (follow_up_duck)
         private const val MEDIA_COMMAND_PREFIX = "media_"
         private val PLURAL_REGEX = Regex("\\{(\\w+):([^}]+)\\}")
+        private val OPTIONAL_REGEX = Regex("\\[([^\\]]*)\\]")
     }
 
     override val isCancelling: AtomicBoolean = AtomicBoolean(true)
@@ -110,9 +111,19 @@ class ExecutingCommandState(private val context: StateContext,
     /**
      * Подставить параметры в фразу.
      * {key} — значение параметра;
-     * {key:процент,процента,процентов} — слово, согласованное с числом в параметре
+     * {key:процент,процента,процентов} — слово, согласованное с числом в параметре;
+     * [...] — необязательная часть: произносится, только если все параметры в ней известны
+     *         ("Открываю бак[, можно заправить {liters} литров]")
      */
     private fun substituteParams(phrase: String, params: Map<String, String>): String {
+        val withOptional = OPTIONAL_REGEX.replace(phrase) { match ->
+            val part = substituteRequired(match.groupValues[1], params)
+            if (part.contains('{')) "" else part
+        }
+        return substituteRequired(withOptional, params)
+    }
+
+    private fun substituteRequired(phrase: String, params: Map<String, String>): String {
         val withPlurals = PLURAL_REGEX.replace(phrase) { match ->
             val number = params[match.groupValues[1]]?.toLongOrNull()
             val forms = match.groupValues[2].split(',').map { it.trim() }

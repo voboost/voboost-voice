@@ -283,6 +283,17 @@ class CanBusServiceManager(private val context: Context) {
         }
     }
 
+    /** Топливо: объём бака (mCapacity), остаток (mRemain), процент (mPercentage) */
+    fun getFuelLevel(): com.qinggan.canbus.FuelLevel? {
+        if (!ensureConnected()) return null
+        return try {
+            canBusService?.getFuelLevel()
+        } catch (e: RemoteException) {
+            Log.e(TAG, "Failed to get fuel level", e)
+            null
+        }
+    }
+
     /** Давление в шинах */
     fun getTPMSInfo(): com.qinggan.canbus.TPMSInfo? {
         if (!ensureConnected()) return null

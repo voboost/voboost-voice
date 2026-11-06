@@ -400,9 +400,14 @@ class ConfigActionHandler(private val context: Context,
             }
             "ac" -> readAcStatus(action.status)?.toDouble() ?: return false
             "ambient_temperature" -> canBusManager.getAmbientTemperature()?.toDouble() ?: return false
-            "odometer", "tpms" -> {
-                val source = (if (action.source == "odometer") canBusManager.getOdometer()
-                              else canBusManager.getTPMSInfo()) ?: return false
+            "odometer", "tpms", "fuel_level" -> {
+                val source = when (action.source) {
+                    "odometer" -> canBusManager.getOdometer()
+                    "fuel_level" -> canBusManager.getFuelLevel()?.also {
+                        Log.d(TAG, "FuelLevel capacity=${it.mCapacity} remain=${it.mRemain} percentage=${it.mPercentage}")
+                    }
+                    else -> canBusManager.getTPMSInfo()
+                } ?: return false
                 val fields = action.fields ?: mapOf(param to (action.field ?: return false))
                 for ((name, field) in fields) {
                     val raw = readField(source, field) ?: return false
@@ -410,7 +415,8 @@ class ConfigActionHandler(private val context: Context,
                         Log.w(TAG, "Query ${action.source}.$field: no data ($raw)")
                         return false
                     }
-                    val value = raw * (action.scale ?: 1.0)
+                    val scaled = raw * (action.scale ?: 1.0) + (action.offset ?: 0.0)
+                    val value = if (action.round == true) Math.round(scaled).toDouble() else scaled
                     Log.d(TAG, "Query ${action.source}.$field = $raw")
                     params[name] = formatNumber(value)
                 }
@@ -442,7 +448,7 @@ class ConfigActionHandler(private val context: Context,
     private fun formatNumber(value: Double): String =
         if (value % 1.0 == 0.0) value.toLong().toString() else "%.1f".format(value)
 
-    /** Числовое поле объекта CanBus (Odometer, TPMSInfo) по имени */
+    /** Числовое поле объекта CanBus (Odometer, TPMSInfo, FuelLevel) по имени */
     private fun readField(source: Any, field: String): Double? = try {
         val f = source.javaClass.getDeclaredField(field).apply { isAccessible = true }
         (f.get(source) as? Number)?.toDouble()

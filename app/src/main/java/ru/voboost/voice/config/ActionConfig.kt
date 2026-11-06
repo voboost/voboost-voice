@@ -56,6 +56,8 @@ import com.google.gson.annotations.SerializedName
  *
  * query source: vehicle_state, ac, ambient_temperature, time, date,
  *               odometer (поле Odometer, например mCanTravelMileage), tpms (поля TPMSInfo)
+ *               fuel_level (поля FuelLevel: mCapacity, mRemain, mPercentage)
+ *               значение = поле * scale + offset; round — до целого ("сколько можно заправить": -0.55 * % + 55)
  *
  * Общие поля для любого типа:
  *  - "zones"         — переопределение действия по зоне говорящего
@@ -101,6 +103,8 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // значения-признаки "нет данных" (например 2047 для запаса хода)
                         @SerializedName("invalid") val invalid: List<Int>? = null,
                         @SerializedName("scale") val scale: Double? = null,
+                        @SerializedName("offset") val offset: Double? = null,
+                        @SerializedName("round") val round: Boolean? = null,
                         // media_key / media_play (package — общее с intent)
                         @SerializedName("key") val key: String? = null,
                         @SerializedName("media_service") val mediaService: String? = null,
