@@ -24,7 +24,7 @@ GROUPS = [
     ("Режимы движения и энергии", r"(_driving_mode|_soc_mode)$"),
     ("Сценарии", r"(_smart_mode|^camp_mode_off|^leisure_mode_off|^wash_mode_off|^power_hold|^smoking_mode)"),
     ("Подвеска и батарея", r"^(easy_exit|battery_precondition)"),
-    ("Навигация", r"^navigate"),
+    ("Навигация", r"^(navigate|open_navigator)"),
     ("Телефон", r"^phone_"),
     ("Музыка", r"^media_"),
     ("Вопросы о машине и времени", r"_query$"),

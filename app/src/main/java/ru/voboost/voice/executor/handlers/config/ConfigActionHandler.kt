@@ -35,6 +35,8 @@ class ConfigActionHandler(private val context: Context,
 
     companion object {
         const val TAG = "ConfigActionHandler"
+        /** Пауза между сбросом (reset_value) и нужным значением */
+        private const val RESET_DELAY_MS = 500L
         const val PARAM_REASON = "_reason"
         const val REASON_ZONE_DENIED = "zone_denied"
         const val REASON_REQUIRES_DENIED = "requires_denied"
@@ -84,6 +86,7 @@ class ConfigActionHandler(private val context: Context,
             "ac_adjust" -> acAdjust(resolved)
             "bundle" -> canBusManager.setBundleState(resolved.air ?: emptyMap(), resolved.vehicle ?: emptyMap())
             "intent" -> sendIntent(resolved, phraseParams, params)
+            "launch_app" -> launchApp(resolved)
             "qgbus" -> publishQgbus(resolved)
             "media_key" -> mediaPlayback.sendKey(resolved.key)
             "media_play" -> playMedia(resolved)
@@ -199,6 +202,16 @@ class ConfigActionHandler(private val context: Context,
     private fun setVehicleState(action: ActionConfig, phraseParams: Map<String, String>): Boolean {
         val state = vehicleState(action.state) ?: return false
         val value = value(action, phraseParams) ?: return false
+        action.resetValue?.let { reset ->
+            // Кэш CanBusService уже "включено" — повторная запись того же значения не срабатывает
+            val current = canBusManager.getVehicleState(state)
+            Log.d(TAG, "${action.state}: cached=$current target=$value")
+            if (current == value) {
+                Log.d(TAG, "${action.state}: cached $current, reset to $reset first")
+                canBusManager.setVehicleState(state, reset)
+                Thread.sleep(RESET_DELAY_MS)
+            }
+        }
         return canBusManager.setVehicleState(state, value)
     }
 
@@ -286,6 +299,21 @@ class ConfigActionHandler(private val context: Context,
 
     // === Intent ===
 
+    /** Запуск приложения из "package" через его launcher-activity (как с иконки) */
+    private fun launchApp(action: ActionConfig): Boolean {
+        val pkg = action.packageName ?: run {
+            Log.e(TAG, "launch_app needs package")
+            return false
+        }
+        val intent = context.packageManager.getLaunchIntentForPackage(pkg) ?: run {
+            Log.e(TAG, "launch_app: no launcher activity for $pkg")
+            return false
+        }
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        Log.d(TAG, "App launched: $pkg")
+        return true
+    }
+
     /** [phraseParams] — для {param} в data; они же уходят в ответ (params): "Ищу {place}" */
     private fun sendIntent(action: ActionConfig, phraseParams: Map<String, String>,
                            params: MutableMap<String, String>): Boolean {
@@ -315,7 +343,7 @@ class ConfigActionHandler(private val context: Context,
         return true
     }
 
-    /** "yandexnavi://map_search?text={place}" -> подстановка в URL-кодировке; нет параметра — null */
+    /** "yandexmaps://maps.yandex.ru/?text={place}" -> подстановка в URL-кодировке; нет параметра — null */
     private fun fillTemplate(template: String, phraseParams: Map<String, String>): String? {
         var missing: String? = null
         val result = Regex("\\{([a-z_]+)\\}").replace(template) { m ->

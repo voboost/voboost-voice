@@ -1,6 +1,6 @@
 # Голосовые команды
 
-Команд: **121**, шаблонов фраз: **873**. Файл собирается из `app/src/main/assets/config.json`: `python scripts/gen_commands_doc.py`.
+Команд: **121**, шаблонов фраз: **861**. Файл собирается из `app/src/main/assets/config.json`: `python scripts/gen_commands_doc.py`.
 
 «Что делает» — ответ ассистента при успехе; ‹place›, ‹temp› и т.п. — слова из фразы. Фразы — первые примеры, полный список в `patterns` команды. Ограничения описаны в [SETUP/COMMAND_RESTRICTIONS.md](SETUP/COMMAND_RESTRICTIONS.md), сценарии из нескольких команд — в [SETUP/SCENARIOS.md](SETUP/SCENARIOS.md).
 
@@ -165,7 +165,7 @@
 
 | Команда | Что делает | Фразы | Ограничения |
 |---|---|---|---|
-| `navigate_to` | Ищу ‹place› в навигаторе | «проложи маршрут до ‹place›», «проложи маршрут в ‹place›», «проложи маршрут к ‹place›» |  |
+| `open_navigator` | Открываю навигатор | «запусти навигатор», «включи навигатор», «открой навигатор» |  |
 
 ## Телефон
 

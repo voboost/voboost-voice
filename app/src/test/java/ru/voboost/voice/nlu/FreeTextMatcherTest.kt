@@ -9,8 +9,10 @@ import java.io.File
 
 class FreeTextMatcherTest {
 
+    // navigate_to может быть выключена в конфиге — тест проверяет разбор шаблонов, поэтому включаем её
     private val matcher = FreeTextMatcher(
-        Gson().fromJson(File("src/main/assets/config.json").readText(), AppConfig::class.java).commands)
+        Gson().fromJson(File("src/main/assets/config.json").readText(), AppConfig::class.java).commands
+            .map { if (it.id == "navigate_to") it.copy(enabled = true) else it })
 
     private fun place(text: String): String? =
         matcher.match(text)?.takeIf { it.command.id == "navigate_to" }?.params?.get("place")

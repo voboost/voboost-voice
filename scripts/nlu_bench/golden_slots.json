@@ -11835,10 +11835,14 @@
  },
  {
   "text": "открой карту",
-  "commands": [],
-  "status": "unsupported",
+  "commands": [
+   "open_navigator"
+  ],
+  "status": "ok",
   "temp": null,
-  "params": []
+  "params": [
+   {}
+  ]
  },
  {
   "text": "петр первый прорубил окно в европу",

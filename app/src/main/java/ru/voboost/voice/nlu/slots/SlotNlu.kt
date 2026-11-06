@@ -11,23 +11,31 @@ class SlotNlu(lexicon: SlotLexicon, commands: List<CommandConfig>) {
     val parser = SlotParser(lexicon)
     private val fillers = lexicon.fillers
     private val exact = LinkedHashMap<String, String>()
+    /** Шаблон по основам слов ("мы на мойки" = "мы на мойке"); null — основа у разных команд, не используется */
+    private val stemmed = HashMap<String, String?>()
 
     init {
         for (command in commands.filter { it.enabled }) {
             for (pattern in command.patterns) {
-                exact.putIfAbsent(key(patternText(pattern)), command.id)
+                val key = key(patternText(pattern))
+                exact.putIfAbsent(key, command.id)
+                val stemKey = stemKey(key)
+                if (stemKey !in stemmed) stemmed[stemKey] = command.id
+                else if (stemmed[stemKey] != command.id) stemmed[stemKey] = null
             }
         }
     }
 
     /** @param seed контекст прошлой фразы; полная команда (точный шаблон) его не использует */
     fun parse(text: String, seed: SlotParser.State? = null): SlotParser.Result {
-        exact[key(text)]?.let { id ->
+        val key = key(text)
+        (exact[key] ?: stemmed[stemKey(key)])?.let { id ->
             val temp = if (id == "ac_set_temp") {
                 TextNormalizer.normalize(text).firstOrNull { TextNormalizer.isNumber(it) }?.toDouble()
             } else null
             return SlotParser.Result(listOf(SlotParser.SlotCommand(id, temp, text)),
-                                     SlotParser.Status.OK, true, "exact", parser.parse(text).state)
+                                     SlotParser.Status.OK, true,
+                                     if (key in exact) "exact" else "exact stem", parser.parse(text).state)
         }
         return parser.parse(text, seed)
     }
@@ -36,6 +44,17 @@ class SlotNlu(lexicon: SlotLexicon, commands: List<CommandConfig>) {
         TextNormalizer.normalize(text).filter { it !in fillers }.joinToString(" ")
 
     companion object {
+        private const val ENDINGS = "аеиоуыэюяйь"
+
+        /** Основа слова: у слов длиннее 4 букв отбрасываются гласные окончания (мойке/мойки -> мойк) */
+        fun stem(token: String): String {
+            var end = token.length
+            while (end > 4 && token[end - 1] in ENDINGS) end--
+            return token.substring(0, end)
+        }
+
+        fun stemKey(key: String): String = key.split(' ').joinToString(" ") { stem(it) }
+
         fun patternText(pattern: String): String = pattern.lowercase().replace('ё', 'е')
             .replace("{temp}", "двадцать два")
             .replace("{contact}", "иван")

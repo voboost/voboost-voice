@@ -9,6 +9,9 @@ import com.google.gson.annotations.SerializedName
  * Типы (поле "type"):
  *  - "vehicle_state" — setVehicleState(state, value)
  *        {"type":"vehicle_state","state":"PAS_WIDOW_CONTROL","value":3}
+ *                      reset_value — если CanBusService уже помнит value (его кэш не сбрасывается,
+ *                      когда машина сама вышла из режима), сначала отправить reset_value, затем value
+ *        {"type":"vehicle_state","state":"CAR_CLEANING_MODE_SWITCH","value":1,"reset_value":0}
  *  - "ac_state"      — setAirConditionState(state, value)
  *        {"type":"ac_state","state":"AC_FLOW_MODE","value":2}
  *  - "ac_toggle"     — кнопочный сигнал климата: отправляет 1, только если
@@ -28,8 +31,10 @@ import com.google.gson.annotations.SerializedName
  *  - "intent"        — startService / startActivity / sendBroadcast
  *        {"type":"intent","intent_action":"...","package":"...","component":"service","extras":{"MODE_NAME":"..."}}
  *                      data — URI intent'а; {param} заменяется параметром фразы (в URL-кодировке)
- *        {"type":"intent","intent_action":"android.intent.action.VIEW","package":"ru.yandex.yandexnavi",
- *         "component":"activity","data":"yandexnavi://map_search?text={place}"}
+ *        {"type":"intent","intent_action":"android.intent.action.VIEW","package":"ru.yandex.yandexmaps",
+ *         "component":"activity","data":"yandexmaps://maps.yandex.ru/?text={place}"}
+ *  - "launch_app"    — запуск приложения из package через его launcher-activity (как с иконки)
+ *        {"type":"launch_app","package":"ru.yandex.yandexmaps"}
  *  - "qgbus"         — событие системной шины QGBus (как штатный голос: выход из режимов и т.п.);
  *                      extras — данные события (строки, числа, логические)
  *        {"type":"qgbus","event_type":"qg_action_exit_camp_mode","destination":"com.qinggan.app.campmode",
@@ -71,6 +76,7 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("target") val target: Int? = null,
                         // ac_toggle для выключения: нажать, только если текущее значение == release_if
                         @SerializedName("release_if") val releaseIf: Int? = null,
+                        @SerializedName("reset_value") val resetValue: Int? = null,
                         @SerializedName("delta") val delta: Int? = null,
                         @SerializedName("min") val min: Int? = null,
                         @SerializedName("max") val max: Int? = null,

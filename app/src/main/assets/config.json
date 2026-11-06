@@ -273,7 +273,6 @@
         "режим для посещения мойки",
         "включи мойку",
         "переведи в режим мойки",
-        "на мойке",
         "активируй мойку",
         "режим бесконтактной мойки",
         "быстро мойка"
@@ -295,7 +294,8 @@
         },
         "type": "vehicle_state",
         "state": "CAR_CLEANING_MODE_SWITCH",
-        "value": 1
+        "value": 1,
+        "reset_value": 0
       }
     },
     {
@@ -788,7 +788,7 @@
         },
         "type": "vehicle_state",
         "state": "MANUAL_EASY_ENTER_SET",
-        "value": 1
+        "value": 2
       }
     },
     {
@@ -815,7 +815,7 @@
       "action": {
         "type": "vehicle_state",
         "state": "MANUAL_EASY_ENTER_SET",
-        "value": 2
+        "value": 1
       }
     },
     {
@@ -834,7 +834,18 @@
         "подогрей батарею",
         "охлади батарею",
         "еду на зарядку",
-        "едем на зарядку"
+        "едем на зарядку",
+        "термо подготовка",
+        "термо подготовка батареи",
+        "включи термо подготовку",
+        "включи термо подготовку батареи",
+        "подготовка батареи",
+        "включи подготовку батареи",
+        "включи террор подготовку",
+        "включи террор подготовку батареи",
+        "террор подготовка",
+        "включи подогрев батареи",
+        "подогрев батареи"
       ],
       "confirmation": {
         "required": false
@@ -858,7 +869,12 @@
         "отключи термоподготовку",
         "не готовь батарею",
         "не грей батарею",
-        "выключи подогрев батареи"
+        "выключи подогрев батареи",
+        "выключи термо подготовку",
+        "выключи термо подготовку батареи",
+        "отключи термо подготовку",
+        "выключи подготовку батареи",
+        "выключи террор подготовку"
       ],
       "confirmation": {
         "required": false
@@ -874,8 +890,32 @@
       }
     },
     {
-      "id": "navigate_to",
+      "id": "open_navigator",
       "enabled": true,
+      "patterns": [
+        "запусти навигатор",
+        "включи навигатор",
+        "открой навигатор",
+        "навигатор",
+        "запусти карты",
+        "открой карты",
+        "включи карты"
+      ],
+      "confirmation": {
+        "required": false
+      },
+      "phrases": {
+        "success": "Открываю навигатор",
+        "failure": "Не получилось открыть навигатор"
+      },
+      "action": {
+        "type": "launch_app",
+        "package": "ru.yandex.yandexmaps"
+      }
+    },
+    {
+      "id": "navigate_to",
+      "enabled": false,
       "show_notification": true,
       "patterns": [
         "проложи маршрут до {place}",
@@ -917,16 +957,16 @@
         "required": false
       },
       "phrases": {
-        "success": "Ищу {place} в навигаторе",
-        "failure": "Не получилось открыть навигатор",
+        "success": "Ищу {place} на карте",
+        "failure": "Не получилось открыть карты",
         "ambiguous": "Проложить маршрут"
       },
       "action": {
         "type": "intent",
         "intent_action": "android.intent.action.VIEW",
-        "package": "ru.yandex.yandexnavi",
+        "package": "ru.yandex.yandexmaps",
         "component": "activity",
-        "data": "yandexnavi://map_search?text={place}"
+        "data": "yandexmaps://maps.yandex.ru/?text={place}"
       }
     },
     {

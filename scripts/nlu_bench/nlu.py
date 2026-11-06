@@ -547,6 +547,21 @@ def load_config(path: Path) -> List[Dict]:
     return [c for c in cfg["commands"] if c.get("enabled", False)]
 
 
+STEM_ENDINGS = "аеиоуыэюяйь"
+
+
+def stem(token: str) -> str:
+    """Основа слова: у слов длиннее 4 букв отбрасываются гласные окончания (мойке/мойки -> мойк)"""
+    end = len(token)
+    while end > 4 and token[end - 1] in STEM_ENDINGS:
+        end -= 1
+    return token[:end]
+
+
+def stem_key(key: str) -> str:
+    return " ".join(stem(t) for t in key.split(" "))
+
+
 def pattern_text(p: str) -> str:
     return (p.lower().replace("ё", "е").replace("{temp}", "двадцать два")
             .replace("{contact}", "иван").replace("{number}", "одиннадцать"))
@@ -656,9 +671,19 @@ class HybridEngine:
         self.threshold = threshold
         self.margin = margin
         self.exact: Dict[str, str] = {}
+        # Шаблон по основам слов ("мы на мойки" = "мы на мойке"); None — основа у разных команд
+        self.stemmed: Dict[str, Optional[str]] = {}
         for c in commands:
+            if not c.get("enabled", True):
+                continue
             for p in c["patterns"]:
-                self.exact.setdefault(self._key(pattern_text(p)), c["id"])
+                key = self._key(pattern_text(p))
+                self.exact.setdefault(key, c["id"])
+                sk = stem_key(key)
+                if sk not in self.stemmed:
+                    self.stemmed[sk] = c["id"]
+                elif self.stemmed[sk] != c["id"]:
+                    self.stemmed[sk] = None
 
     def _key(self, text: str) -> str:
         tokens = self.parser.norm.normalize(text)
@@ -666,13 +691,13 @@ class HybridEngine:
 
     def parse(self, text: str, seed: Optional[ParseState] = None) -> Result:
         key = self._key(text)
-        if key in self.exact:
-            cid = self.exact[key]
+        cid = self.exact.get(key) or self.stemmed.get(stem_key(key))
+        if cid:
             params = {}
             if cid == "ac_set_temp":
                 nums = [t for t in self.parser.norm.normalize(text) if re.fullmatch(r"\d+(\.\d+)?", t)]
                 params = {"temp": float(nums[0])} if nums else {}
-            res = Result([cid], params, "exact")
+            res = Result([cid], params, "exact" if key in self.exact else "exact stem")
             res.state = self.parser.parse(text).state  # контекст для следующей фразы
             return res
         res = self.parser.parse(text, seed)
