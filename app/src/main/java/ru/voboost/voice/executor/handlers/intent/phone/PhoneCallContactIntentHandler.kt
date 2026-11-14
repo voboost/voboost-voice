@@ -22,27 +22,6 @@ class PhoneCallContactIntentHandler(context: Context)
         // Ключи параметров, которые уйдут в CommandResult для системы TTS
         const val PARAM_CONTACT = "contact"
         const val PARAM_NUMBER = "number"
-
-        // Список командных фраз нейросети, удаляемых при расчете совпадений
-        private val STOP_WORDS = setOf("позвони",
-                                       "вызови",
-                                       "набери",
-                                       "звонок",
-                                       "соедини",
-                                       "номер",
-                                       "телефону",
-                                       "связаться",
-                                       "дозвонись",
-                                       "поговорить",
-                                       "сделай",
-                                       "вызов",
-                                       "пожалуйста",
-                                       "сейчас",
-                                       "хочу",
-                                       "с",
-                                       "до",
-                                       "по",
-                                       "о")
     }
 
     // Вспомогательная структура данных
@@ -97,7 +76,6 @@ class PhoneCallContactIntentHandler(context: Context)
      * Сканирует контакты и сопоставляет имена с фразой Vosk по корням слов
      */
     private fun findContactInPhrase(phrase: String, bluetoothMac: String): FoundContact? {
-        val cleanPhrase = phrase.lowercase().trim()
         val uri = "$CALL_URI/$bluetoothMac".toUri()
         val projection = arrayOf(CALL_PARAM_NAME, CALL_PARAM_NUMBER)
 
@@ -115,12 +93,11 @@ class PhoneCallContactIntentHandler(context: Context)
                 cursor.moveToFirst()
                 do {
                     val originalName = cursor.getString(nameIdx) ?: ""
-                    val bookName = originalName.lowercase().trim()
                     val number = cursor.getString(numberIdx) ?: ""
 
-                    if (bookName.isEmpty() || number.isEmpty()) continue
+                    if (originalName.isBlank() || number.isEmpty()) continue
 
-                    val score = calculateMatchScore(bookName, cleanPhrase)
+                    val score = ContactMatch.score(originalName, phrase)
 
                     if (score > maxMatchScore) {
                         maxMatchScore = score
@@ -136,37 +113,6 @@ class PhoneCallContactIntentHandler(context: Context)
             Log.e(TAG, "Exception querying contacts", e)
             null
         }
-    }
-
-    private fun calculateMatchScore(bookName: String, phrase: String): Int {
-        val bookWords = bookName.split(Regex("\\s+")).filter { it !in STOP_WORDS }
-        val phraseWords = phrase.split(Regex("\\s+")).filter { it !in STOP_WORDS }
-
-        var totalScore = 0
-
-        for (bWord in bookWords) {
-            val bStem = getStem(bWord)
-
-            val hasMatch = phraseWords.any { pWord ->
-                val pStem = getStem(pWord)
-                bStem == pStem || pWord.contains(bStem) || bWord.contains(pStem)
-            }
-
-            if (hasMatch) {
-                totalScore += bStem.length
-            }
-            else {
-                return 0 // Защита от частичного совпадения ("Иван Сидоров" не сработает на фразу "Позвони Ивану")
-            }
-        }
-        return totalScore
-    }
-
-    private fun getStem(word: String): String {
-        if (word.length <= 3) return word
-        val endings = Regex("(а|е|и|о|у|ы|я|ем|ам|ов|ами|ями|ях|ею|ою|ий|ая|ое|на|не|ну|ей|у|ю)$")
-        val stemmed = word.replace(endings, "")
-        return if (stemmed.length >= 2) stemmed else word
     }
 
     private fun getBluetoothMac(): String? {
