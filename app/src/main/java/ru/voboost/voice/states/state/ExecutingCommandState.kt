@@ -34,8 +34,6 @@ class ExecutingCommandState(private val context: StateContext,
         const val TAG = "ExecutingCommandState"
         private const val ZONE_DENIED_PHRASE = "Эта команда недоступна с вашего места"
         private const val REQUIRES_DENIED_PHRASE = "Сейчас это сделать нельзя"
-        // После музыкальных команд не ждём продолжения, если музыка в ожидании приглушена (follow_up_duck)
-        private const val MEDIA_COMMAND_PREFIX = "media_"
         private val PLURAL_REGEX = Regex("\\{(\\w+):([^}]+)\\}")
         private val OPTIONAL_REGEX = Regex("\\[([^\\]]*)\\]")
     }
@@ -91,17 +89,11 @@ class ExecutingCommandState(private val context: StateContext,
             onComplite(StateResult(StateType.EXECUTING_COMMAND))
             return
         }
-        // Ответ уже прозвучал (enqueueAsync ждёт конца речи) — можно слушать продолжение
-        val activation = configManager.getConfig().activation
-        val mediaCommand = commandData.data.id.startsWith(MEDIA_COMMAND_PREFIX)
-        if (activation.followUpMs > 0 && commandResult.result && !(mediaCommand && activation.followUpDuck)) {
-            Log.i(TAG, "Waiting for follow-up command (${activation.followUpMs} ms, duck=${activation.followUpDuck})")
-            context.followUp = true
-            context.commandData = null
-            context.zone = null
-            context.attemptsCount = 0
-            onComplite(StateResult(StateType.LISTENING_COMMAND))
-            return
+        // После ответа сразу в ожидание кнопки: распознавание выключено, музыка возвращается.
+        // Контекст команды сохраняем — нажатие кнопки в течение contextMs продолжит диалог без "Слушаю".
+        if (commandResult.result) {
+            context.lastContextCmd = listOf(commandData.data.id)
+            context.lastCommandTime = System.currentTimeMillis()
         }
         onComplite(StateResult(StateType.IDLE))
     }

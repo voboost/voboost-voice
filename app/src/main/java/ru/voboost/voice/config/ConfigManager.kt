@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import com.google.gson.Gson
+import com.google.gson.JsonParser
 
 /**
  * Менеджер конфигурации
@@ -37,13 +38,14 @@ class ConfigManager private constructor(private val context: Context) {
 
     /**
      * Загрузить конфигурацию.
-     * Порядок: /storage/emulated/0/Android/data/ru.voboost.voice/files/config.json (переопределение для экспериментов)
-     *          -> config.json из APK (assets) -> конфигурация по умолчанию.
+     * База — config.json из APK (assets); внешний файл
+     * /storage/emulated/0/Android/data/ru.voboost.voice/files/config.json — частичный override
+     * (глубокий мерж поверх базы). Если assets недоступен — конфигурация по умолчанию.
      */
     fun loadConfig(): AppConfig {
         config?.let { return it }
 
-        val loadedConfig = loadConfigFile() ?: loadAssetConfig()
+        val loadedConfig = loadMergedConfig()
         if (loadedConfig != null) {
             // Сценарии первыми: при совпадении точных шаблонов побеждает первая команда, фраза сценария важнее
             val withScenarios = loadedConfig.copy(commands = loadScenarios(loadedConfig.commands) + loadedConfig.commands)
@@ -80,15 +82,45 @@ class ConfigManager private constructor(private val context: Context) {
         return result
     }
 
-    private fun loadAssetConfig(): AppConfig? = try {
-        val json = context.assets.open(ASSET_CONFIG).bufferedReader().use { it.readText() }
-        gson.fromJson(json, AppConfig::class.java).also {
-            Log.i(TAG, "Config loaded from APK assets, version: ${it.version}")
+    /**
+     * Вшитый конфиг (assets) как база + частичный override с внешнего хранилища (глубокий мерж).
+     * Внешний файл может содержать только часть полей — остальное берётся из билда.
+     */
+    private fun loadMergedConfig(): AppConfig? {
+        val baseJson = try {
+            val text = context.assets.open(ASSET_CONFIG).bufferedReader().use { it.readText() }
+            JsonParser.parseString(text).asJsonObject
         }
-    }
-    catch (e: Exception) {
-        Log.e(TAG, "Failed to load config from assets", e)
-        null
+        catch (e: Exception) {
+            Log.e(TAG, "Failed to load config from assets", e)
+            return null
+        }
+
+        val configFile = ExternalStoragePaths.configFile
+        val mergedJson = if (configFile.exists()) {
+            try {
+                val override = JsonParser.parseString(configFile.readText()).asJsonObject
+                Log.i(TAG, "Merging external config override: ${configFile.absolutePath}")
+                ConfigMerge.merge(baseJson, override)
+            }
+            catch (e: Exception) {
+                Log.e(TAG, "Failed to parse external config, using assets only", e)
+                baseJson
+            }
+        }
+        else {
+            baseJson
+        }
+
+        return try {
+            gson.fromJson(mergedJson, AppConfig::class.java).also {
+                Log.i(TAG, "Config loaded (assets + override), version: ${it.version}")
+            }
+        }
+        catch (e: Exception) {
+            Log.e(TAG, "Failed to deserialize merged config", e)
+            null
+        }
     }
 
     /**
@@ -105,33 +137,6 @@ class ConfigManager private constructor(private val context: Context) {
     }
 
     fun openAsset(name: String): java.io.InputStream = context.assets.open(name)
-
-    /**
-     * Загрузить config.json из внешнего хранилища
-     * @return AppConfig или null если файл не найден
-     */
-    private fun loadConfigFile(): AppConfig? {
-        try {
-            val configFile = ExternalStoragePaths.configFile
-
-            if (!configFile.exists()) {
-                Log.d(TAG, "Config not found: ${configFile.absolutePath}")
-                return null
-            }
-
-            Log.i(TAG, "Found config: ${configFile.absolutePath}")
-
-            val json = configFile.readText()
-            val loadedConfig = gson.fromJson(json, AppConfig::class.java)
-            Log.i(TAG, "Config loaded successfully, version: ${loadedConfig.version}")
-            return loadedConfig
-
-        }
-        catch (e: Exception) {
-            Log.e(TAG, "Failed to load config", e)
-            return null
-        }
-    }
 
     /**
      * Создать конфигурацию по умолчанию (если config.json не найден)

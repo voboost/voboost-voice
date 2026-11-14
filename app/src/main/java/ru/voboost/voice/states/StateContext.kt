@@ -27,6 +27,10 @@ data class StateContext(var commandData: CommandData? = null,
                         var retryPhrase: ConfigManager.PhraseType? = null,
                         // Ожидание следующей команды после ответа (без ключевой фразы)
                         var followUp: Boolean = false,
+                        // Контекст последней команды: жив contextMs после выполнения, чтобы нажатие
+                        // кнопки продолжило диалог без "Слушаю" (NLU получает бонус к недавней команде)
+                        var lastContextCmd: List<String> = emptyList(),
+                        var lastCommandTime: Long = 0L,
                         // Предложение ассистента (StateMachine.suggest): свой вопрос и ответ обратно
                         var suggestion: Suggestion? = null) {
 

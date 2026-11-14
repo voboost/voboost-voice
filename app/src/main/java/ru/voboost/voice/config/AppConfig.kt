@@ -80,6 +80,8 @@ data class ActivationConfig(
     @SerializedName("follow_up_ms") val followUpMs: Long = 6000,
     // Приглушать музыку в ожидании; false — громкость возвращается, а ожидание есть и после команд музыки
     @SerializedName("follow_up_duck") val followUpDuck: Boolean = true,
+    // Сколько после команды жив контекст: нажатие кнопки в этом окне продолжает диалог без "Слушаю"
+    @SerializedName("context_ms") val contextMs: Long = 8000,
                            )
 
 /**
