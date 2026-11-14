@@ -123,6 +123,7 @@
             <intent-filter>
                 <action android:name="ru.voboost.voice.ACTIVATE" />
                 <action android:name="ru.voboost.voice.CANCEL" />
+                <action android:name="ru.voboost.voice.SPEAK" />
             </intent-filter>
         </receiver>
 

@@ -46,6 +46,7 @@ import ru.voboost.voice.nlu.NLUEngineFactory
 import ru.voboost.voice.services.recognition.RecognitionServiceFactory
 import ru.voboost.voice.services.recognition.RecognitionServiceFactory.RecognitionEngine
 import ru.voboost.voice.services.speech.ISpeechService
+import ru.voboost.voice.services.speech.SpeechService
 import ru.voboost.voice.ui.ToastMessengerManager
 
 /**
@@ -74,6 +75,10 @@ class VoboostVoiceService : Service() {
         // Самописец CAN: adb shell am broadcast -a ru.voboost.voice.CAN_RECORD --ez on true
         const val ACTION_CAN_RECORD = "ru.voboost.voice.CAN_RECORD"
         const val EXTRA_CAN_RECORD_ON = "on"
+        // Фразы автопарковки: агент parking-i18n-mod шлёт broadcast с переведённым текстом
+        const val ACTION_SPEAK = "ru.voboost.voice.SPEAK"
+        const val EXTRA_SPEAK_TEXT = "text"
+        const val EXTRA_SPEAK_PRIORITY = "priority"
     }
 
     // Компоненты системы
@@ -329,12 +334,27 @@ class VoboostVoiceService : Service() {
             ACTION_CANCEL -> {
                 Log.i(TAG, "Cancel request received from button")
             }
+            ACTION_SPEAK -> {
+                val text = intent.getStringExtra(EXTRA_SPEAK_TEXT)
+                val parkingPriority = intent.getIntExtra(EXTRA_SPEAK_PRIORITY, 3)
+                if (!text.isNullOrBlank() && ::speechService.isInitialized) {
+                    speechService.enqueue(text, mapParkingPriority(parkingPriority))
+                }
+            }
             else -> {
                 Log.d(TAG, "Service started, keyword spotting active")
             }
         }
 
         return START_STICKY
+    }
+
+    // Приоритеты HmiTts парковки: 9-10 ошибка/критика, 7 предупреждение, 3-5 обычные, 1 низкие
+    private fun mapParkingPriority(priority: Int): Int = when {
+        priority >= 9 -> SpeechService.PRIOR_CRITICAL
+        priority >= 7 -> SpeechService.PRIOR_HIGH
+        priority >= 3 -> SpeechService.PRIOR_MEDIUM
+        else -> SpeechService.PRIOR_LOW
     }
 
     override fun onBind(intent: Intent?): IBinder? = null

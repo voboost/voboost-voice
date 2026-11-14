@@ -28,6 +28,25 @@ class VoiceCommandReceiver : BroadcastReceiver() {
                     Log.e(TAG, "Failed to start service", e)
                 }
             }
+            "ru.voboost.voice.SPEAK" -> {
+                val text = intent.getStringExtra(VoboostVoiceService.EXTRA_SPEAK_TEXT)
+                if (text.isNullOrBlank()) {
+                    Log.w(TAG, "Speak request without text")
+                    return
+                }
+                val serviceIntent = Intent(context, VoboostVoiceService::class.java).apply {
+                    action = VoboostVoiceService.ACTION_SPEAK
+                    putExtra(VoboostVoiceService.EXTRA_SPEAK_TEXT, text)
+                    putExtra(VoboostVoiceService.EXTRA_SPEAK_PRIORITY,
+                             intent.getIntExtra(VoboostVoiceService.EXTRA_SPEAK_PRIORITY, 3))
+                }
+                try {
+                    context.startForegroundService(serviceIntent)
+                }
+                catch (e: Exception) {
+                    Log.e(TAG, "Failed to start service for speak", e)
+                }
+            }
         }
     }
 }
