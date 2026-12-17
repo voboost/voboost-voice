@@ -21,7 +21,7 @@ GROUPS = [
     ("Окна, люк, шторка", r"^(window_|sunroof_|sunshade_)"),
     ("Двери, багажник, лючки", r"^(trunk_|doors_|child_lock|charge_port|fuel_tank)"),
     ("Свет", r"^(headlights_|auto_high_beam|rear_fog|ambient_light|reading_lamp)"),
-    ("Режимы движения и энергии", r"(_driving_mode|_soc_mode)$"),
+    ("Режимы движения и энергии", r"(_driving_mode|_soc_mode|^regen_level_)"),
     ("Сценарии", r"(_smart_mode|^camp_mode_off|^leisure_mode_off|^wash_mode_off|^power_hold|^smoking_mode)"),
     ("Подвеска и батарея", r"^(easy_exit|battery_precondition)"),
     ("Навигация", r"^(navigate|open_navigator)"),
