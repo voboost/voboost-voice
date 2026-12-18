@@ -48,6 +48,13 @@
 - Скрипты `script.voice_gate_open` / `script.voice_gate_close` с условием
   `person.car in [home, vorota]` — черновик в `D:\Instals\Home Assistant\voice_gate_scripts.yaml`.
 
+## Обновление на машине
+
+Одним батником: `scripts/install/update-app-and-ha.bat [путь\к\homeassistant.json]`
+(по умолчанию берёт `D:\Instals\Home Assistant\homeassistant.json`) — собирает debug APK,
+ставит его (adb root, отключение штатных ассистентов, post-install-grants), заливает
+homeassistant.json в files/ приложения и перезапускает сервис.
+
 ## Проверка
 
 - `python scripts/gen_commands_doc.py` — обновить `docs/COMMANDS.md`;
