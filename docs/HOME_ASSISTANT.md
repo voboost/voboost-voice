@@ -55,6 +55,10 @@
 ставит его (adb root, отключение штатных ассистентов, post-install-grants), заливает
 homeassistant.json в files/ приложения и перезапускает сервис.
 
+Если APK уже собран, приложение установлено и права выданы — быстрый вариант:
+`scripts/install/quick-update-ha.bat [путь\к\homeassistant.json]` (только установка APK,
+заливка homeassistant.json и перезапуск).
+
 ## Проверка
 
 - `python scripts/gen_commands_doc.py` — обновить `docs/COMMANDS.md`;
