@@ -21,7 +21,9 @@
 
 ## Настройки на машине (внешнее хранилище)
 
-`/storage/emulated/0/Android/data/ru.voboost.voice/files/homeassistant.json`:
+`/storage/emulated/0/Android/data/ru.voboost.voice/files/homeassistant.json` (шаблон без секретов —
+`scripts/install/homeassistant.example.json`; рабочий файл с токеном — `scripts/install/homeassistant.json`,
+он в `.gitignore`):
 
 ```json
 {
@@ -51,7 +53,7 @@
 ## Обновление на машине
 
 Одним батником: `scripts/install/update-app-and-ha.bat [путь\к\homeassistant.json]`
-(по умолчанию берёт `D:\Instals\Home Assistant\homeassistant.json`) — собирает debug APK,
+(по умолчанию берёт `scripts/install/homeassistant.json`, иначе `D:\Instals\Home Assistant\homeassistant.json`) — собирает debug APK,
 ставит его (adb root, отключение штатных ассистентов, post-install-grants), заливает
 homeassistant.json в files/ приложения и перезапускает сервис.
 

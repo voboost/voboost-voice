@@ -5,7 +5,7 @@ REM  VoboostVoiceAssistant - Обновление APK + homeassistant.json в м
 REM  Сборка debug APK, установка, заливка конфига HA, перезапуск приложения.
 REM
 REM  Использование:
-REM    update-app-and-ha.bat                 (конфиг из D:\Instals\Home Assistant\homeassistant.json)
+REM    update-app-and-ha.bat                 (конфиг scripts\install\homeassistant.json)
 REM    update-app-and-ha.bat путь\к\homeassistant.json
 REM ============================================================================
 
@@ -17,7 +17,8 @@ set "ADB=D:\Projects\Android\MM\6.11.1\export\adb\adb.exe"
 set "PKG=ru.voboost.voice"
 set "APK_PATH=%PROJECT_DIR%\app\build\outputs\apk\debug\app-debug.apk"
 set "OUT_DIR=/storage/emulated/0/Android/data/%PKG%/files"
-set "HA_CFG=D:\Instals\Home Assistant\homeassistant.json"
+set "HA_CFG=%SCRIPT_DIR%homeassistant.json"
+if not exist "%HA_CFG%" set "HA_CFG=D:\Instals\Home Assistant\homeassistant.json"
 if not "%~1"=="" set "HA_CFG=%~1"
 
 if not defined JAVA_HOME (

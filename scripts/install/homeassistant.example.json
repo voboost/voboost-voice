@@ -1,0 +1,12 @@
+{
+  "url": "https://ha.example.org",
+  "token": "<long-lived access token Home Assistant>",
+  "timeout_ms": 4000,
+  "entities": {
+    "gate": "cover.car_gates",
+    "porch_light": "light.sw_light_hallway_2",
+    "car": "person.car",
+    "voice_gate_open": "button.voice_gate_open",
+    "voice_gate_close": "button.voice_gate_close"
+  }
+}

@@ -46,3 +46,6 @@ models/
 !models/.gitkeep
 
 logs/
+
+# Home Assistant token (локальный конфиг, не коммитить)
+scripts/install/homeassistant.json

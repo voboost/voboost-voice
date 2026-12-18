@@ -6,7 +6,7 @@ REM  Без сборки, без выдачи прав. Только устан�
 REM  конфига HA и перезапуск приложения.
 REM
 REM  Использование:
-REM    quick-update-ha.bat                 (конфиг из D:\Instals\Home Assistant\homeassistant.json)
+REM    quick-update-ha.bat                 (конфиг scripts\install\homeassistant.json)
 REM    quick-update-ha.bat путь\к\homeassistant.json
 REM ============================================================================
 
@@ -16,7 +16,8 @@ set "APK_PATH=%SCRIPT_DIR%..\..\app\build\outputs\apk\debug\app-debug.apk"
 set "ADB=D:\Projects\Android\MM\6.11.1\export\adb\adb.exe"
 set "PKG=ru.voboost.voice"
 set "OUT_DIR=/storage/emulated/0/Android/data/%PKG%/files"
-set "HA_CFG=D:\Instals\Home Assistant\homeassistant.json"
+set "HA_CFG=%SCRIPT_DIR%homeassistant.json"
+if not exist "%HA_CFG%" set "HA_CFG=D:\Instals\Home Assistant\homeassistant.json"
 if not "%~1"=="" set "HA_CFG=%~1"
 
 echo ============================================================================
