@@ -41,6 +41,13 @@ import com.google.gson.annotations.SerializedName
  *         "extras":{"key_src":"src_voice"}}
  *  - "query"         — чтение значения в параметр ответа {param}, см. QueryAction
  *        {"type":"query","source":"vehicle_state","state":"BMS_SOC_DISPLAY","param":"soc"}
+ *  - "ha_query"      — состояние сущности Home Assistant в параметр ответа {param};
+ *                      entity — алиас из homeassistant.json, value_map — перевод состояния в текст
+ *        {"type":"ha_query","entity":"gate","param":"gate_state",
+ *         "value_map":{"open":"открыты","closed":"закрыты","unavailable":"нет связи"}}
+ *  - "ha_service"    — вызов сервиса Home Assistant для сущности-алиаса (POST /api/services/...)
+ *        {"type":"ha_service","entity":"gate","domain":"cover","service":"open_cover"}
+ *        domain можно не указывать — берётся из entity_id (cover.* -> cover, light.* -> light)
  *  - "media_key"     — медиа-кнопка (как на руле) текущему плееру: key = next, previous, play, pause,
  *                      play_pause, stop
  *        {"type":"media_key","key":"next"}
@@ -66,6 +73,9 @@ import com.google.gson.annotations.SerializedName
  *  - "allowed_zones" — команда разрешена только из этих зон (например, только водителю)
  *  - "requires"      — условия на состояние машины, см. [ActionRequires]
  *        {"requires":{"gear":["Parking"],"phrase":"Сначала включите паркинг"}}
+ *        ha_states — условия на состояния сущностей Home Assistant (алиас -> допустимые состояния);
+ *        HA недоступен — условие не выполнено
+ *        {"requires":{"ha_states":{"car":["home","vorota"]},"phrase":"Только рядом с домом"}}
  */
 data class ActionConfig(@SerializedName("type") val type: String? = null,
                         @SerializedName("state") val state: String? = null,
@@ -97,6 +107,13 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // query
                         @SerializedName("source") val source: String? = null,
                         @SerializedName("param") val param: String? = null,
+                        // ha_query / ha_service: алиас сущности из homeassistant.json
+                        @SerializedName("entity") val entity: String? = null,
+                        // ha_service: домен (по умолчанию из entity_id) и сервис
+                        @SerializedName("domain") val domain: String? = null,
+                        @SerializedName("service") val service: String? = null,
+                        // ha_query: состояние HA -> текст ответа
+                        @SerializedName("value_map") val valueMap: Map<String, String>? = null,
                         // query odometer / tpms: поле объекта -> параметр ответа
                         @SerializedName("field") val field: String? = null,
                         @SerializedName("fields") val fields: Map<String, String>? = null,
@@ -129,10 +146,13 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
  * states: VehicleState -> допустимые значения (как requires в правилах предупреждений)
  * min_states: VehicleState -> минимальное значение (например BMS_SOC_DISPLAY — заряд, %);
  *             при невыполнении звучит min_states_phrase (если задана), иначе phrase
+ * ha_states: алиас сущности Home Assistant -> допустимые состояния (например car -> [home, vorota]);
+ *            нет связи с HA — условие не выполнено
  */
 data class ActionRequires(@SerializedName("gear") val gear: List<String>? = null,
                           @SerializedName("max_speed") val maxSpeed: Int? = null,
                           @SerializedName("states") val states: Map<String, List<Int>>? = null,
                           @SerializedName("min_states") val minStates: Map<String, Int>? = null,
+                          @SerializedName("ha_states") val haStates: Map<String, List<String>>? = null,
                           @SerializedName("phrase") val phrase: String? = null,
                           @SerializedName("min_states_phrase") val minStatesPhrase: String? = null)

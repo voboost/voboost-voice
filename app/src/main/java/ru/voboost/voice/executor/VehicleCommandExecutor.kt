@@ -46,10 +46,11 @@ class VehicleCommandExecutor(private val context: Context,
 
     private val smokingModeHandler = SmokingModeHandler(canBusManager)
 
-    private val configActionHandler = ConfigActionHandler(context, canBusManager, ::runNested) { event ->
+    private val configActionHandler = ConfigActionHandler(context, canBusManager, ::runNested,
+                                                          qgbusPublisher = { event ->
         val bus = qgbusManager
         if (bus == null || !bus.isConnected()) false else { bus.publish(event); true }
-    }
+    })
 
     // Глубина вложенных команд (сценарий -> команда -> ...): защита от зацикливания в конфиге
     private val nestingDepth = ThreadLocal.withInitial { 0 }

@@ -17,6 +17,7 @@ import ru.voboost.voice.executor.handlers.AcButton
 import ru.voboost.voice.executor.handlers.CommandResult
 import ru.voboost.voice.executor.handlers.ICommandHandler
 import ru.voboost.voice.services.canbus.CanBusServiceManager
+import ru.voboost.voice.services.homeassistant.HomeAssistantClient
 import java.util.Calendar
 
 /**
@@ -29,7 +30,9 @@ class ConfigActionHandler(private val context: Context,
                           private val commandRunner: (String, String, Map<String, String>) -> Boolean =
                               { _, _, _ -> false },
                           // Публикация события QGBus (тип "qgbus"): false — шина не подключена
-                          private val qgbusPublisher: (QGBusEvent) -> Boolean = { false }) : ICommandHandler {
+                          private val qgbusPublisher: (QGBusEvent) -> Boolean = { false },
+                          // Home Assistant (типы "ha_query", "ha_service", requires.ha_states)
+                          private val homeAssistant: HomeAssistantClient = HomeAssistantClient()) : ICommandHandler {
 
     private val mediaPlayback = MediaPlayback(context)
 
@@ -91,6 +94,8 @@ class ConfigActionHandler(private val context: Context,
             "media_key" -> mediaPlayback.sendKey(resolved.key)
             "media_play" -> playMedia(resolved)
             "query" -> query(resolved, params)
+            "ha_query" -> haQuery(resolved, params)
+            "ha_service" -> haService(resolved)
             "sequence" -> runSequence(resolved, zone, params, phraseParams)
             "say" -> true // только ответ из phrases.success (например, "что ты умеешь")
             else -> {
@@ -162,6 +167,11 @@ class ConfigActionHandler(private val context: Context,
             val state = vehicleState(name) ?: return "unknown state $name" to phrase
             val value = canBusManager.getVehicleState(state)
             if (value < min) return "$name=$value < $min" to phrase
+        }
+        requires.haStates?.forEach { (alias, allowed) ->
+            // Нет связи с HA/неизвестный алиас — условие не выполнено (fail-safe)
+            val state = homeAssistant.state(alias)
+            if (state == null || state !in allowed) return "ha.$alias=$state, allowed=$allowed" to requires.phrase
         }
         return null
     }
@@ -447,6 +457,36 @@ class ConfigActionHandler(private val context: Context,
 
     private fun formatNumber(value: Double): String =
         if (value % 1.0 == 0.0) value.toLong().toString() else "%.1f".format(value)
+
+    // === Home Assistant ===
+
+    /**
+     * Состояние сущности HA в параметр ответа {param} (по умолчанию "value").
+     * value_map переводит состояние (open/closed/on/off/unavailable) в текст для фразы.
+     */
+    private fun haQuery(action: ActionConfig, params: MutableMap<String, String>): Boolean {
+        val alias = action.entity ?: run {
+            Log.e(TAG, "ha_query needs entity alias")
+            return false
+        }
+        val state = homeAssistant.state(alias) ?: return false
+        val param = action.param ?: "value"
+        params[param] = action.valueMap?.get(state) ?: state
+        Log.d(TAG, "ha_query $alias -> $state (param $param)")
+        return true
+    }
+
+    private fun haService(action: ActionConfig): Boolean {
+        val alias = action.entity ?: run {
+            Log.e(TAG, "ha_service needs entity alias")
+            return false
+        }
+        val service = action.service ?: run {
+            Log.e(TAG, "ha_service needs service")
+            return false
+        }
+        return homeAssistant.callService(alias, action.domain, service)
+    }
 
     /** Числовое поле объекта CanBus (Odometer, TPMSInfo, FuelLevel) по имени */
     private fun readField(source: Any, field: String): Double? = try {

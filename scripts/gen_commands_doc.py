@@ -21,6 +21,7 @@ GROUPS = [
     ("Окна, люк, шторка", r"^(window_|sunroof_|sunshade_)"),
     ("Двери, багажник, лючки", r"^(trunk_|doors_|child_lock|charge_port|fuel_tank)"),
     ("Свет", r"^(headlights_|auto_high_beam|rear_fog|ambient_light|reading_lamp)"),
+    ("Умный дом", r"^(gate_|yard_light_)"),
     ("Режимы движения и энергии", r"(_driving_mode|_soc_mode|^regen_level_)"),
     ("Сценарии", r"(_smart_mode|^camp_mode_off|^leisure_mode_off|^wash_mode_off|^power_hold|^smoking_mode)"),
     ("Подвеска и батарея", r"^(easy_exit|battery_precondition)"),
@@ -67,6 +68,8 @@ def restrictions(action):
         parts.append(f"заряд ≥ {value}%" if name == SOC else f"{name} ≥ {value}")
     for name, values in (req.get("states") or {}).items():
         parts.append(f"{name} = {', '.join(map(str, values))}")
+    for alias, values in (req.get("ha_states") or {}).items():
+        parts.append(f"дом: {alias} = {', '.join(values)}")
     zones = action.get("allowed_zones")
     if zones:
         parts.append("только " + ", ".join(ZONES.get(z, z) for z in zones))
