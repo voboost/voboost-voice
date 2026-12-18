@@ -13,8 +13,10 @@
 - Условие близости: `requires.ha_states` — карта алиас → допустимые состояния.
   HA недоступен или алиас неизвестен → условие не выполнено (fail-safe).
   Короткий кэш состояния (1.5 с), чтобы двойная проверка (до переспроса и перед выполнением) не делала лишних запросов.
-- Ворота открываются/закрываются через HA-скрипты `script.voice_gate_open/close` (там жёсткая проверка зоны);
-  свет — напрямую `light.turn_on/turn_off`.
+- Ворота открываются/закрываются через HA template-button хелперы `button.voice_gate_open/close`
+  (жёсткая проверка зоны `person.car in [home, vorota]`; открытие дополнительно включает свет на крыльце,
+  если `sun.sun` = `below_horizon`; закрытие свет не трогает). Хелперы созданы через config flow API
+  и хранятся в .storage — скрипты/scripts.yaml не используются. Свет — напрямую `light.turn_on/turn_off`.
 - Отдельного APK/сервиса нет: провайдер внутри приложения, команды — обычные записи `config.json`.
 
 ## Настройки на машине (внешнее хранилище)
@@ -30,8 +32,8 @@
     "gate": "cover.car_gates",
     "porch_light": "light.sw_light_hallway_2",
     "car": "person.car",
-    "voice_gate_open": "script.voice_gate_open",
-    "voice_gate_close": "script.voice_gate_close"
+    "voice_gate_open": "button.voice_gate_open",
+    "voice_gate_close": "button.voice_gate_close"
   }
 }
 ```

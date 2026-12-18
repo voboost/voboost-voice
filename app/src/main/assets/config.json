@@ -3802,8 +3802,8 @@
       "action": {
         "type": "ha_service",
         "entity": "voice_gate_open",
-        "domain": "script",
-        "service": "turn_on",
+        "domain": "button",
+        "service": "press",
         "requires": {
           "ha_states": {
             "car": [
@@ -3835,8 +3835,8 @@
       "action": {
         "type": "ha_service",
         "entity": "voice_gate_close",
-        "domain": "script",
-        "service": "turn_on",
+        "domain": "button",
+        "service": "press",
         "requires": {
           "ha_states": {
             "car": [
