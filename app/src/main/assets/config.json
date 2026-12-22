@@ -49,10 +49,11 @@
     "offline": {
       "enabled": true,
       "engine": "sherpa",
-      "voice": "ru_RU-ruslan-medium",
+      "model": "vits-piper-ru_RU-dmitri-medium",
       "rate": 1.0,
       "pitch": 1.0,
-      "speaker": 0
+      "speaker": 0,
+      "sentence_pause_ms": 300
     },
     "online": {
       "enabled": false,

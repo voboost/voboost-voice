@@ -98,6 +98,14 @@ if exist "%TTS_SRC%" (
     echo   [WARN] Sherpa TTS модель не найдена: models\sherpa\tts-ru-model-temp\tts-ru-model
 )
 
+REM Основной голос (tts.offline.model в config.json), tts-ru-model — запасной
+if exist "models\sherpa\vits-piper-ru_RU-dmitri-medium" (
+    adb push "models\sherpa\vits-piper-ru_RU-dmitri-medium" "%EXTERNAL_DIR%/models/sherpa/" >nul 2>&1
+    echo   [OK] Голос Dmitri скопирован
+) else (
+    echo   [WARN] Голос не найден: models\sherpa\vits-piper-ru_RU-dmitri-medium
+)
+
 REM NLU-модель (rubert-tiny2) теперь в APK — удаляем старую MiniLM (~470 МБ)
 adb shell "rm -rf %EXTERNAL_DIR%/models/nlu" >nul 2>&1
 echo   [OK] Старая NLU модель удалена (новая в APK)

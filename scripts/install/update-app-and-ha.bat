@@ -17,7 +17,7 @@ set "ADB=D:\Projects\Android\MM\6.11.1\export\adb\adb.exe"
 set "PKG=ru.voboost.voice"
 set "APK_PATH=%PROJECT_DIR%\app\build\outputs\apk\debug\app-debug.apk"
 set "OUT_DIR=/storage/emulated/0/Android/data/%PKG%/files"
-set "HA_CFG=%SCRIPT_DIR%homeassistant.json"
+set "HA_CFG=%SCRIPT_DIR%homeassistant.json"
 if not exist "%HA_CFG%" set "HA_CFG=D:\Instals\Home Assistant\homeassistant.json"
 if not "%~1"=="" set "HA_CFG=%~1"
 
@@ -80,6 +80,21 @@ if errorlevel 1 (
     exit /b 1
 )
 "%ADB%" shell "rm -rf %OUT_DIR%/models/nlu" >nul 2>&1
+"%ADB%" shell "mkdir -p %OUT_DIR%/models/sherpa" >nul 2>&1
+for %%V in (vits-piper-ru_RU-dmitri-medium) do (
+    "%ADB%" shell "test -f %OUT_DIR%/models/sherpa/%%V/.complete" >nul 2>&1
+    if errorlevel 1 (
+        echo   Копирование голоса %%V, один раз...
+        "%ADB%" push "%PROJECT_DIR%\models\sherpa\%%V" "%OUT_DIR%/models/sherpa/"
+        if errorlevel 1 (
+            echo   [WARN] Голос %%V не скопирован
+        ) else (
+            "%ADB%" shell "chmod -R 755 %OUT_DIR%/models/sherpa/%%V && touch %OUT_DIR%/models/sherpa/%%V/.complete" >nul 2>&1
+        )
+    )
+)
+"%ADB%" shell "ls %OUT_DIR%/config.json" >nul 2>&1
+if not errorlevel 1 echo   [WARN] На устройстве есть свой config.json, он перекрывает настройки голоса из APK
 echo   [OK]
 echo.
 

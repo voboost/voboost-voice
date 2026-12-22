@@ -125,7 +125,10 @@ data class OfflineTtsConfig(@SerializedName("enabled") val enabled: Boolean = tr
                             @SerializedName("voice") val voice: String = "",
                             @SerializedName("rate") val rate: Float = 1.0f,
                             @SerializedName("pitch") val pitch: Float = 1.0f,
-                            @SerializedName("speaker") val speaker: Int = 0)
+                            @SerializedName("speaker") val speaker: Int = 0,
+                            // Папка голоса в models/sherpa
+                            @SerializedName("model") val model: String = "tts-ru-model",
+                            @SerializedName("sentence_pause_ms") val sentencePauseMs: Int = 300)
 
 data class OnlineTtsConfig(@SerializedName("enabled") val enabled: Boolean = false,
                            @SerializedName("engine") val engine: String = "yandex",

@@ -16,7 +16,8 @@ import java.io.File
  *     ├── vosk/
  *     │   └── vosk-model-small-ru-0.22/
  *     ├── sherpa/
- *         └── tts-ru-model/       # Sherpa TTS модель
+ *         ├── <голос>/            # Голос из config.json (tts.offline.model), например vits-piper-ru_RU-dmitri-medium
+ *         └── tts-ru-model/       # Sherpa TTS модель (запасная)
 
  */
 object ExternalStoragePaths {
@@ -43,6 +44,10 @@ object ExternalStoragePaths {
     // Sherpa TTS модель
     val sherpaTtsModelDir: File
         get() = File(modelsDir, "sherpa/tts-ru-model")
+
+    // Папка голосов: голос выбирается в config.json (tts.offline.model)
+    val sherpaDir: File
+        get() = File(modelsDir, "sherpa")
     
     // Файл конфигурации
     val configFile: File
