@@ -1,0 +1,70 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_warm_up",
+      "enabled": true,
+      "patterns": [
+        "я замерз",
+        "я замерзла",
+        "мне холодно",
+        "согрей меня",
+        "режим согрева"
+      ],
+      "phrases": {
+        "success": "Сейчас согреем",
+        "failure": "Не получилось включить обогрев"
+      },
+      "steps": [
+        { "command": "seat_heat_on" },
+        { "command": "steering_heat_on", "optional": true },
+        { "command": "ac_temp_up" }
+      ]
+    },
+    {
+      "id": "scenario_ventilate",
+      "enabled": true,
+      "patterns": [
+        "проветри салон",
+        "проветри машину",
+        "свежего воздуха",
+        "про ветри салон",
+        "про ветре салон",
+        "про ветви салон",
+        "про ветри машину",
+        "про ветре машину"
+      ],
+      "phrases": {
+        "success": "Проветриваю салон",
+        "failure": "Не получилось проветрить салон"
+      },
+      "steps": [
+        { "command": "window_all_vent" },
+        { "command": "ac_recirc_off" }
+      ]
+    },
+    {
+      "id": "scenario_car_wash",
+      "enabled": true,
+      "patterns": [
+        "мы на мойке",
+        "заезжаем на мойку",
+        "приехали на мойку",
+        "на мойке",
+        "мэна мойке"
+      ],
+      "phrases": {
+        "success": "Закрываю окна и люк, включаю режим мойки",
+        "failure": "Не получилось подготовить машину к мойке"
+      },
+      "requires": {
+        "gear": ["Parking"],
+        "phrase": "Подготовить к мойке можно только на паркинге"
+      },
+      "steps": [
+        { "command": "window_all_close" },
+        { "command": "sunroof_close", "delay_ms": 500 },
+        { "command": "wash_smart_mode" }
+      ]
+    }
+  ]
+}

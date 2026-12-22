@@ -1,0 +1,1736 @@
+[
+ {
+  "name": "undo_window_oi_ne_nado",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "опусти стекло",
+    "pause_sec": 0,
+    "expected": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "ой не надо",
+    "pause_sec": 4,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_trunk_otmeni",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "открой багажник",
+    "pause_sec": 0,
+    "expected": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "отмени",
+    "pause_sec": 6,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_seat_heat_verni",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "подогрей мне сиденье",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "верни как было",
+    "pause_sec": 10,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_sunroof_naoborot",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "открой панорамную крышу пожалуйста",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "наоборот",
+    "pause_sec": 3,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_recirc_ne_nuzhno",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "включи рециркуляцию воздуха",
+    "pause_sec": 0,
+    "expected": [
+     "ac_recirc_on"
+    ]
+   },
+   {
+    "text": "не нужно",
+    "pause_sec": 5,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_sport_otmena",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "переключись в спорт",
+    "pause_sec": 0,
+    "expected": [
+     "sport_driving_mode"
+    ]
+   },
+   {
+    "text": "отмена",
+    "pause_sec": 8,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_ambient_ne_nado_otmeni",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "зажги подсветку салона",
+    "pause_sec": 0,
+    "expected": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "не надо отмени",
+    "pause_sec": 7,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_lock_45s_still_valid",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "запри машину",
+    "pause_sec": 0,
+    "expected": [
+     "doors_lock"
+    ]
+   },
+   {
+    "text": "отмени это",
+    "pause_sec": 45,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_temp_down_verni_obratno",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "сделай попрохладнее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_down"
+    ]
+   },
+   {
+    "text": "верни обратно",
+    "pause_sec": 12,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_all_windows_oi_net",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "опусти все стекла",
+    "pause_sec": 0,
+    "expected": [
+     "window_all_open"
+    ]
+   },
+   {
+    "text": "ой нет не надо",
+    "pause_sec": 2,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_wireless_peredumal",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "включи зарядку для телефона",
+    "pause_sec": 0,
+    "expected": [
+     "wireless_charging_on"
+    ]
+   },
+   {
+    "text": "я передумал отмени",
+    "pause_sec": 9,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_child_lock_last_command",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "включи защиту от детей",
+    "pause_sec": 0,
+    "expected": [
+     "child_lock_on"
+    ]
+   },
+   {
+    "text": "отмени последнюю команду",
+    "pause_sec": 15,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "undo_after_two_commands",
+  "category": "undo",
+  "turns": [
+   {
+    "text": "открой люк",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "включи подсветку",
+    "pause_sec": 8,
+    "expected": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "ой не надо",
+    "pause_sec": 3,
+    "expected": [
+     "!undo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_driver_to_passenger",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "expected": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "нет пассажирское",
+    "pause_sec": 4,
+    "expected": [
+     "!undo",
+     "window_passenger_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_window_to_sunroof",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "expected": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "нет не окно а люк",
+    "pause_sec": 3,
+    "expected": [
+     "!undo",
+     "sunroof_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_front_to_rear",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "опусти передние стекла",
+    "pause_sec": 0,
+    "expected": [
+     "window_front_open"
+    ]
+   },
+   {
+    "text": "нет задние",
+    "pause_sec": 5,
+    "expected": [
+     "!undo",
+     "window_rear_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_sunroof_to_shade",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "открой крышу",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "нет я имел в виду шторку",
+    "pause_sec": 6,
+    "expected": [
+     "!undo",
+     "sunshade_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_seat_to_wheel",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "нет не сиденье а руль",
+    "pause_sec": 4,
+    "expected": [
+     "!undo",
+     "steering_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_face_to_feet",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "направь воздух в лицо",
+    "pause_sec": 0,
+    "expected": [
+     "ac_flow_face"
+    ]
+   },
+   {
+    "text": "нет в ноги",
+    "pause_sec": 3,
+    "expected": [
+     "!undo",
+     "ac_flow_feet"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_sport_to_comfort",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "режим спорт",
+    "pause_sec": 0,
+    "expected": [
+     "sport_driving_mode"
+    ]
+   },
+   {
+    "text": "нет комфорт",
+    "pause_sec": 5,
+    "expected": [
+     "!undo",
+     "comfort_driving_mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_blower_up_to_down",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "прибавь вентилятор",
+    "pause_sec": 0,
+    "expected": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "нет наоборот слабее",
+    "pause_sec": 4,
+    "expected": [
+     "!undo",
+     "ac_blower_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_ambient_to_lamp",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "включи подсветку",
+    "pause_sec": 0,
+    "expected": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "нет не подсветку а лампу для чтения",
+    "pause_sec": 6,
+    "expected": [
+     "!undo",
+     "reading_lamp_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_passenger_close_to_driver",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "подними стекло пассажира",
+    "pause_sec": 0,
+    "expected": [
+     "window_passenger_close"
+    ]
+   },
+   {
+    "text": "нет водительское",
+    "pause_sec": 5,
+    "expected": [
+     "!undo",
+     "window_driver_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "corr_electro_to_hybrid",
+  "category": "correction",
+  "turns": [
+   {
+    "text": "включи электро режим",
+    "pause_sec": 0,
+    "expected": [
+     "electro_soc_mode"
+    ]
+   },
+   {
+    "text": "нет гибрид",
+    "pause_sec": 7,
+    "expected": [
+     "!undo",
+     "hybrid_soc_mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_seat_then_wheel",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "и руля",
+    "pause_sec": 4,
+    "expected": [
+     "steering_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_driver_then_passenger",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "expected": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "и пассажира тоже",
+    "pause_sec": 5,
+    "expected": [
+     "window_passenger_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_wheel_then_seat",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "погрей руль",
+    "pause_sec": 0,
+    "expected": [
+     "steering_heat_on"
+    ]
+   },
+   {
+    "text": "и сиденье тоже",
+    "pause_sec": 6,
+    "expected": [
+     "seat_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_seat_off_then_wheel_off",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "хватит греть сиденье",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_off"
+    ]
+   },
+   {
+    "text": "и руль",
+    "pause_sec": 5,
+    "expected": [
+     "steering_heat_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_ionizer_then_recirc",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "включи очистку воздуха",
+    "pause_sec": 0,
+    "expected": [
+     "ac_ionizer_on"
+    ]
+   },
+   {
+    "text": "и рециркуляцию",
+    "pause_sec": 7,
+    "expected": [
+     "ac_recirc_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_sunroof_then_shade",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "открой люк",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_open"
+    ]
+   },
+   {
+    "text": "и шторку тоже",
+    "pause_sec": 4,
+    "expected": [
+     "sunshade_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_sunroof_close_then_shade",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "закрой крышу",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_close"
+    ]
+   },
+   {
+    "text": "а еще шторку",
+    "pause_sec": 6,
+    "expected": [
+     "sunshade_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_ambient_then_lamp",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "включи контурную подсветку",
+    "pause_sec": 0,
+    "expected": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "и лампу для чтения",
+    "pause_sec": 8,
+    "expected": [
+     "reading_lamp_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_lamp_off_then_ambient",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "выключи свет в салоне",
+    "pause_sec": 0,
+    "expected": [
+     "reading_lamp_off"
+    ]
+   },
+   {
+    "text": "и подсветку тоже",
+    "pause_sec": 5,
+    "expected": [
+     "ambient_light_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_defrost_then_rear",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "включи обдув лобового стекла",
+    "pause_sec": 0,
+    "expected": [
+     "ac_defrost_on"
+    ]
+   },
+   {
+    "text": "и заднего тоже",
+    "pause_sec": 6,
+    "expected": [
+     "rear_defrost_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_vent_off_then_heat_off",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "выключи вентиляцию сиденья",
+    "pause_sec": 0,
+    "expected": [
+     "seat_vent_off"
+    ]
+   },
+   {
+    "text": "и подогрев",
+    "pause_sec": 7,
+    "expected": [
+     "seat_heat_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_fuel_then_trunk",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "открой лючок бензобака",
+    "pause_sec": 0,
+    "expected": [
+     "fuel_tank_open"
+    ]
+   },
+   {
+    "text": "и багажник заодно",
+    "pause_sec": 9,
+    "expected": [
+     "trunk_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "add_chain_three",
+  "category": "continuation_add",
+  "turns": [
+   {
+    "text": "выключи ионизатор",
+    "pause_sec": 0,
+    "expected": [
+     "ac_ionizer_off"
+    ]
+   },
+   {
+    "text": "и рециркуляцию",
+    "pause_sec": 5,
+    "expected": [
+     "ac_recirc_off"
+    ]
+   },
+   {
+    "text": "и подсветку тоже",
+    "pause_sec": 6,
+    "expected": [
+     "ambient_light_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_passenger_open_close",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "открой окно пассажира",
+    "pause_sec": 0,
+    "expected": [
+     "window_passenger_open"
+    ]
+   },
+   {
+    "text": "а теперь закрой",
+    "pause_sec": 8,
+    "expected": [
+     "window_passenger_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_seat_on_off",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "погрей сиденье",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "все теперь выключи",
+    "pause_sec": 20,
+    "expected": [
+     "seat_heat_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_trunk_open_close",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "открой пятую дверь",
+    "pause_sec": 0,
+    "expected": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "теперь закрой ее",
+    "pause_sec": 15,
+    "expected": [
+     "trunk_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_ambient_on_off",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "включи атмосферную подсветку",
+    "pause_sec": 0,
+    "expected": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "а теперь выключи",
+    "pause_sec": 12,
+    "expected": [
+     "ambient_light_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_rear_open_close",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "открой окна сзади",
+    "pause_sec": 0,
+    "expected": [
+     "window_rear_open"
+    ]
+   },
+   {
+    "text": "теперь подними",
+    "pause_sec": 18,
+    "expected": [
+     "window_rear_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_sunroof_close_tilt",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "закрой люк",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_close"
+    ]
+   },
+   {
+    "text": "а теперь приоткрой",
+    "pause_sec": 10,
+    "expected": [
+     "sunroof_tilt"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_recirc_on_off",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "замкнутый цикл",
+    "pause_sec": 0,
+    "expected": [
+     "ac_recirc_on"
+    ]
+   },
+   {
+    "text": "ладно отключи ее",
+    "pause_sec": 22,
+    "expected": [
+     "ac_recirc_off"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "act_shade_open_close",
+  "category": "continuation_action",
+  "turns": [
+   {
+    "text": "открой шторку люка",
+    "pause_sec": 0,
+    "expected": [
+     "sunshade_open"
+    ]
+   },
+   {
+    "text": "а теперь задвинь",
+    "pause_sec": 14,
+    "expected": [
+     "sunshade_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_warmer_esche",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 6,
+    "expected": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_warmer_esche_teplee",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "подними температуру",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще теплее",
+    "pause_sec": 10,
+    "expected": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_blower_stronger",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "дуй сильнее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "еще сильнее",
+    "pause_sec": 5,
+    "expected": [
+     "ac_blower_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_blower_weaker",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "уменьши обдув",
+    "pause_sec": 0,
+    "expected": [
+     "ac_blower_down"
+    ]
+   },
+   {
+    "text": "еще чуть слабее",
+    "pause_sec": 7,
+    "expected": [
+     "ac_blower_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_cooler_i_esche",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "убавь жару",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_down"
+    ]
+   },
+   {
+    "text": "и еще немного",
+    "pause_sec": 9,
+    "expected": [
+     "ac_temp_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_warmer_three_turns",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "мне прохладно",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 8,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще разок",
+    "pause_sec": 12,
+    "expected": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_cooler_esche_holodnee",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "опусти температуру",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_down"
+    ]
+   },
+   {
+    "text": "еще холоднее",
+    "pause_sec": 11,
+    "expected": [
+     "ac_temp_down"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rep_blower_davai_esche",
+  "category": "continuation_repeat",
+  "turns": [
+   {
+    "text": "увеличь скорость вентилятора",
+    "pause_sec": 0,
+    "expected": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "давай еще",
+    "pause_sec": 6,
+    "expected": [
+     "ac_blower_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_own_then_rear",
+  "category": "continuation_position",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "expected": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 5,
+    "expected": [
+     "window_rear_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_front_then_rear",
+  "category": "continuation_position",
+  "turns": [
+   {
+    "text": "открой передние окна",
+    "pause_sec": 0,
+    "expected": [
+     "window_front_open"
+    ]
+   },
+   {
+    "text": "и задние тоже",
+    "pause_sec": 6,
+    "expected": [
+     "window_rear_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_close_then_rear",
+  "category": "continuation_position",
+  "turns": [
+   {
+    "text": "подними стекло",
+    "pause_sec": 0,
+    "expected": [
+     "window_close"
+    ]
+   },
+   {
+    "text": "а теперь сзади",
+    "pause_sec": 9,
+    "expected": [
+     "window_rear_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_rear_then_front",
+  "category": "continuation_position",
+  "turns": [
+   {
+    "text": "закрой задние окна",
+    "pause_sec": 0,
+    "expected": [
+     "window_rear_close"
+    ]
+   },
+   {
+    "text": "и передние",
+    "pause_sec": 7,
+    "expected": [
+     "window_front_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_driver_then_passenger_close",
+  "category": "continuation_position",
+  "turns": [
+   {
+    "text": "закрой водительское окно",
+    "pause_sec": 0,
+    "expected": [
+     "window_driver_close"
+    ]
+   },
+   {
+    "text": "теперь со стороны пассажира",
+    "pause_sec": 10,
+    "expected": [
+     "window_passenger_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "pos_rear_open_then_front",
+  "category": "continuation_position",
+  "turns": [
+   {
+    "text": "опусти задние стекла",
+    "pause_sec": 0,
+    "expected": [
+     "window_rear_open"
+    ]
+   },
+   {
+    "text": "и спереди тоже",
+    "pause_sec": 8,
+    "expected": [
+     "window_front_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_window_then_trunk",
+  "category": "independent",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "expected": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 4,
+    "expected": [
+     "window_rear_open"
+    ]
+   },
+   {
+    "text": "закрой багажник",
+    "pause_sec": 6,
+    "expected": [
+     "trunk_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_seat_then_battery",
+  "category": "independent",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "сколько процентов осталось на батарее",
+    "pause_sec": 5,
+    "expected": [
+     "battery_level_query"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_driver_then_sunroof",
+  "category": "independent",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "expected": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "открой люк",
+    "pause_sec": 6,
+    "expected": [
+     "sunroof_open"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_warmer_then_sport",
+  "category": "independent",
+  "turns": [
+   {
+    "text": "сделай потеплее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "включи режим спорт",
+    "pause_sec": 7,
+    "expected": [
+     "sport_driving_mode"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_trunk_then_time",
+  "category": "independent",
+  "turns": [
+   {
+    "text": "открой багажник",
+    "pause_sec": 0,
+    "expected": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "подскажи который час",
+    "pause_sec": 4,
+    "expected": [
+     "time_query"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indep_passenger_then_all_close",
+  "category": "independent",
+  "turns": [
+   {
+    "text": "открой пассажирское окно",
+    "pause_sec": 0,
+    "expected": [
+     "window_passenger_open"
+    ]
+   },
+   {
+    "text": "закрой все окна",
+    "pause_sec": 9,
+    "expected": [
+     "window_all_close"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_rear_after_40s",
+  "category": "expired",
+  "turns": [
+   {
+    "text": "открой окно",
+    "pause_sec": 0,
+    "expected": [
+     "window_open"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 40,
+    "expected": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_wheel_after_50s",
+  "category": "expired",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "и руля",
+    "pause_sec": 50,
+    "expected": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_esche_after_2min",
+  "category": "expired",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 120,
+    "expected": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_close_after_45s",
+  "category": "expired",
+  "turns": [
+   {
+    "text": "открой окно водителя",
+    "pause_sec": 0,
+    "expected": [
+     "window_driver_open"
+    ]
+   },
+   {
+    "text": "а теперь закрой",
+    "pause_sec": 45,
+    "expected": [
+     "?"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "exp_undo_after_90s",
+  "category": "expired",
+  "turns": [
+   {
+    "text": "открой багажник",
+    "pause_sec": 0,
+    "expected": [
+     "trunk_open"
+    ]
+   },
+   {
+    "text": "отмени",
+    "pause_sec": 90,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "exp_undo_after_70s",
+  "category": "expired",
+  "turns": [
+   {
+    "text": "открой окно пассажира",
+    "pause_sec": 0,
+    "expected": [
+     "window_passenger_open"
+    ]
+   },
+   {
+    "text": "не надо",
+    "pause_sec": 70,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "neg_bare_net",
+  "category": "negative",
+  "turns": [
+   {
+    "text": "нет",
+    "pause_sec": 0,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "neg_bare_ne_nado_twice",
+  "category": "negative",
+  "turns": [
+   {
+    "text": "не надо",
+    "pause_sec": 0,
+    "expected": []
+   },
+   {
+    "text": "ой отмени",
+    "pause_sec": 5,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "neg_chatter_after_command",
+  "category": "negative",
+  "turns": [
+   {
+    "text": "включи подсветку салона",
+    "pause_sec": 0,
+    "expected": [
+     "ambient_light_on"
+    ]
+   },
+   {
+    "text": "ну и пробка сегодня на выезде",
+    "pause_sec": 20,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "neg_thanks_after_command",
+  "category": "negative",
+  "turns": [
+   {
+    "text": "закрой люк",
+    "pause_sec": 0,
+    "expected": [
+     "sunroof_close"
+    ]
+   },
+   {
+    "text": "спасибо большое",
+    "pause_sec": 4,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "neg_chatter_then_net",
+  "category": "negative",
+  "turns": [
+   {
+    "text": "слушай а мы завтра к маме едем",
+    "pause_sec": 0,
+    "expected": []
+   },
+   {
+    "text": "нет",
+    "pause_sec": 6,
+    "expected": []
+   }
+  ]
+ },
+ {
+  "name": "seat_pass",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "включи подогрев сиденья",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "и пассажиру тоже",
+    "pause_sec": 4,
+    "expected": [
+     "seat_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "seat_pass2",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "включи подогрев",
+    "pause_sec": 0,
+    "expected": [
+     "seat_heat_on"
+    ]
+   },
+   {
+    "text": "а пассажиру",
+    "pause_sec": 4,
+    "expected": [
+     "seat_heat_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "warmer",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще теплее",
+    "pause_sec": 4,
+    "expected": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "warmer2",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "сделай теплее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_temp_up"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 4,
+    "expected": [
+     "ac_temp_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "next_more",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "следующий трек",
+    "pause_sec": 0,
+    "expected": [
+     "media_next"
+    ]
+   },
+   {
+    "text": "еще",
+    "pause_sec": 4,
+    "expected": [
+     "media_next"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "next_more2",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "следующий трек",
+    "pause_sec": 0,
+    "expected": [
+     "media_next"
+    ]
+   },
+   {
+    "text": "и еще один",
+    "pause_sec": 4,
+    "expected": [
+     "media_next"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "vent_rear",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "включи вентиляцию сидений",
+    "pause_sec": 0,
+    "expected": [
+     "seat_vent_on"
+    ]
+   },
+   {
+    "text": "и сзади",
+    "pause_sec": 4,
+    "expected": [
+     "seat_vent_on"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "blower",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "сделай обдув сильнее",
+    "pause_sec": 0,
+    "expected": [
+     "ac_blower_up"
+    ]
+   },
+   {
+    "text": "еще сильнее",
+    "pause_sec": 4,
+    "expected": [
+     "ac_blower_up"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "temp_then_one",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "поставь двадцать два градуса",
+    "pause_sec": 0,
+    "expected": [
+     "ac_set_temp"
+    ]
+   },
+   {
+    "text": "еще один",
+    "pause_sec": 4,
+    "expected": [
+     "ac_set_temp"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "next_more3",
+  "category": "followup",
+  "turns": [
+   {
+    "text": "следующий трек",
+    "pause_sec": 0,
+    "expected": [
+     "media_next"
+    ]
+   },
+   {
+    "text": "еще разочек",
+    "pause_sec": 4,
+    "expected": [
+     "media_next"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1565 @@
+[
+ {
+  "text": "включи автоматические фары",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "фары на авто",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "поставь фары в автоматический режим",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "слушай переключи свет фар на авто",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "пусть фары включаются автоматически",
+  "expected": [
+   "headlights_auto"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи ближний",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи фары",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи ближний свет пожалуйста",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "ну зажги фары",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "фары включи",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "ближний свет включи",
+  "expected": [
+   "headlights_low_beam"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи габариты",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи габаритные огни",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "габариты включи пожалуйста",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "зажги габариты",
+  "expected": [
+   "headlights_position"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "выключи фары",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "выключи габариты",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "выключи ближний свет",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "погаси фары",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "фары выключи пожалуйста",
+  "expected": [
+   "headlights_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи автодальний",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи умный дальний свет",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "активируй адаптивный дальний свет",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи автоматическое переключение дальнего света",
+  "expected": [
+   "auto_high_beam_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "выключи умный дальний свет",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "отключи автодальний",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "слушай выключи адаптивный дальний",
+  "expected": [
+   "auto_high_beam_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи свет",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи свет в салоне",
+  "expected": [
+   "reading_lamp_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "выключи свет",
+  "expected": [
+   "reading_lamp_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи подсветку салона",
+  "expected": [
+   "ambient_light_on"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "выключи контурную подсветку",
+  "expected": [
+   "ambient_light_off"
+  ],
+  "category": "lights"
+ },
+ {
+  "text": "включи дальний",
+  "expected": [],
+  "category": "lights"
+ },
+ {
+  "text": "включи дальний свет",
+  "expected": [],
+  "category": "lights"
+ },
+ {
+  "text": "поморгай дальним",
+  "expected": [],
+  "category": "lights"
+ },
+ {
+  "text": "включи задний противотуманный фонарь",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "fog"
+ },
+ {
+  "text": "включи заднюю противотуманку",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "fog"
+ },
+ {
+  "text": "задний противотуманный свет включи пожалуйста",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "fog"
+ },
+ {
+  "text": "туман сильный включи задние противотуманки",
+  "expected": [
+   "rear_fog_on"
+  ],
+  "category": "fog"
+ },
+ {
+  "text": "выключи заднюю противотуманку",
+  "expected": [
+   "rear_fog_off"
+  ],
+  "category": "fog"
+ },
+ {
+  "text": "отключи задний противотуманный фонарь",
+  "expected": [
+   "rear_fog_off"
+  ],
+  "category": "fog"
+ },
+ {
+  "text": "открой заднее левое окно",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "открой окно сзади слева",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "опусти левое заднее стекло",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "приоткрой окно за водителем",
+  "expected": [
+   "window_rear_left_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "закрой заднее левое окно",
+  "expected": [
+   "window_rear_left_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "подними стекло сзади слева пожалуйста",
+  "expected": [
+   "window_rear_left_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "закрой левое заднее окно",
+  "expected": [
+   "window_rear_left_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "открой заднее правое окно",
+  "expected": [
+   "window_rear_right_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "опусти окно сзади справа",
+  "expected": [
+   "window_rear_right_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "ну открой правое заднее стекло",
+  "expected": [
+   "window_rear_right_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "закрой окно сзади справа",
+  "expected": [
+   "window_rear_right_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "подними заднее правое стекло",
+  "expected": [
+   "window_rear_right_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "закрой окно за пассажиром",
+  "expected": [
+   "window_rear_right_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "открой задние окна",
+  "expected": [
+   "window_rear_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "закрой оба задних окна",
+  "expected": [
+   "window_rear_close"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "опусти задние стекла пожалуйста",
+  "expected": [
+   "window_rear_open"
+  ],
+  "category": "rear_window"
+ },
+ {
+  "text": "включи подогрев водительского сиденья",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "подогрей сиденье водителю",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "включи подогрев сиденья пассажира",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "погрей пассажирское сиденье",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "включи подогрев сиденья сзади слева",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "second_left"
+   }
+  ]
+ },
+ {
+  "text": "подогрев заднего правого сиденья включи",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "second_right"
+   }
+  ]
+ },
+ {
+  "text": "выключи подогрев водительского сиденья",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "отключи подогрев сиденья пассажиру",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "выключи подогрев заднего левого сиденья",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "second_left"
+   }
+  ]
+ },
+ {
+  "text": "включи вентиляцию водительского сиденья",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "включи вентиляцию сиденья пассажира",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "охлади сиденье сзади справа",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "second_right"
+   }
+  ]
+ },
+ {
+  "text": "выключи вентиляцию пассажирского сиденья",
+  "expected": [
+   "seat_vent_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "выключи обдув сиденья водителя",
+  "expected": [
+   "seat_vent_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "включи подогрев сиденья",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "погрей мне сиденье",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи подогрев сиденья",
+  "expected": [
+   "seat_heat_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи вентиляцию сиденья",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи вентиляцию кресла",
+  "expected": [
+   "seat_vent_off"
+  ],
+  "category": "seat_position",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "слушай что то жарко включи вентиляцию сиденья",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_position",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "подогрей сиденье пассажиру на максимум",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "front_right",
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "включи подогрев сиденья на минимум",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "level": "1"
+   }
+  ]
+ },
+ {
+  "text": "подогрев сиденья на два",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "level": "2"
+   }
+  ]
+ },
+ {
+  "text": "включи подогрев водительского сиденья на три",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "front_left",
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "слабо подогрей сиденье сзади слева",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "second_left",
+    "level": "1"
+   }
+  ]
+ },
+ {
+  "text": "погрей сиденье посильнее на полную",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "включи подогрев сиденья средне",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "level": "2"
+   }
+  ]
+ },
+ {
+  "text": "вентиляцию сиденья на максимум",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "включи вентиляцию водительского сиденья на минимум",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "front_left",
+    "level": "1"
+   }
+  ]
+ },
+ {
+  "text": "вентиляция пассажирского сиденья на два",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "front_right",
+    "level": "2"
+   }
+  ]
+ },
+ {
+  "text": "включи обдув сиденья сзади справа на три",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "second_right",
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "пожалуйста подогрев сиденья водителю на минимум",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "front_left",
+    "level": "1"
+   }
+  ]
+ },
+ {
+  "text": "сделай вентиляцию сиденья слабо",
+  "expected": [
+   "seat_vent_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "level": "1"
+   }
+  ]
+ },
+ {
+  "text": "подогрей заднее правое сиденье на максимум",
+  "expected": [
+   "seat_heat_on"
+  ],
+  "category": "seat_level",
+  "params": [
+   {
+    "zone": "second_right",
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "включи массаж",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи массаж сиденья",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "сделай мне массаж спины",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "ну запусти массаж",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "включи массаж водительского сиденья",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "включи массаж пассажиру",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "массаж на максимум",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {
+    "level": "3"
+   }
+  ]
+ },
+ {
+  "text": "включи массаж сиденья сзади слева на минимум",
+  "expected": [
+   "seat_massage_on"
+  ],
+  "category": "massage",
+  "params": [
+   {
+    "zone": "second_left",
+    "level": "1"
+   }
+  ]
+ },
+ {
+  "text": "выключи массаж",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "massage",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "останови массаж пожалуйста",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "massage",
+  "params": [
+   {}
+  ]
+ },
+ {
+  "text": "выключи массаж у пассажира",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "massage",
+  "params": [
+   {
+    "zone": "front_right"
+   }
+  ]
+ },
+ {
+  "text": "отключи массаж водительского кресла",
+  "expected": [
+   "seat_massage_off"
+  ],
+  "category": "massage",
+  "params": [
+   {
+    "zone": "front_left"
+   }
+  ]
+ },
+ {
+  "text": "включи ароматизатор",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "fragrance"
+ },
+ {
+  "text": "включи ароматизацию салона",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "fragrance"
+ },
+ {
+  "text": "слушай включи аромат",
+  "expected": [
+   "fragrance_on"
+  ],
+  "category": "fragrance"
+ },
+ {
+  "text": "выключи ароматизатор",
+  "expected": [
+   "fragrance_off"
+  ],
+  "category": "fragrance"
+ },
+ {
+  "text": "отключи ароматизацию пожалуйста",
+  "expected": [
+   "fragrance_off"
+  ],
+  "category": "fragrance"
+ },
+ {
+  "text": "ароматизатор выключи слишком сильно пахнет",
+  "expected": [
+   "fragrance_off"
+  ],
+  "category": "fragrance"
+ },
+ {
+  "text": "включи климат в автоматическом режиме",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "климат на авто",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "включи авто режим кондиционера",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "поставь климат контроль в режим авто",
+  "expected": [
+   "ac_auto_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "выключи авто режим климата",
+  "expected": [
+   "ac_auto_off"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "отключи автоматический режим климата",
+  "expected": [
+   "ac_auto_off"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "синхронизируй климат",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "включи синхронизацию климата",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "сделай одинаковую температуру для водителя и пассажира",
+  "expected": [
+   "ac_sync_on"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "выключи синхронизацию",
+  "expected": [
+   "ac_sync_off"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "отключи синхронизацию зон климата",
+  "expected": [
+   "ac_sync_off"
+  ],
+  "category": "ac_auto_sync"
+ },
+ {
+  "text": "какой запас хода",
+  "expected": [
+   "range_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "на сколько километров хватит",
+  "expected": [
+   "range_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "сколько еще проедем",
+  "expected": [
+   "range_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "слушай а какой у нас запас хода",
+  "expected": [
+   "range_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "на сколько еще хватит заряда в километрах",
+  "expected": [
+   "range_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "какое давление в шинах",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "проверь давление в колесах",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "скажи давление шин пожалуйста",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "нормальное ли давление в шинах",
+  "expected": [
+   "tire_pressure_query"
+  ],
+  "category": "query_new"
+ },
+ {
+  "text": "включи габариты и задний противотуманный фонарь",
+  "expected": [
+   "headlights_position",
+   "rear_fog_on"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "выключи фары и включи свет в салоне",
+  "expected": [
+   "headlights_off",
+   "reading_lamp_on"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "включи подогрев сиденья водителя и массаж",
+  "expected": [
+   "seat_heat_on",
+   "seat_massage_on"
+  ],
+  "category": "multi_new",
+  "params": [
+   {
+    "zone": "front_left"
+   },
+   {}
+  ]
+ },
+ {
+  "text": "открой заднее левое окно и закрой заднее правое",
+  "expected": [
+   "window_rear_left_open",
+   "window_rear_right_close"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "включи климат на авто и синхронизируй зоны",
+  "expected": [
+   "ac_auto_on",
+   "ac_sync_on"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "включи ароматизатор и подсветку салона",
+  "expected": [
+   "fragrance_on",
+   "ambient_light_on"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "какой запас хода и какое давление в шинах",
+  "expected": [
+   "range_query",
+   "tire_pressure_query"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "включи автоматические фары и умный дальний свет",
+  "expected": [
+   "headlights_auto",
+   "auto_high_beam_on"
+  ],
+  "category": "multi_new"
+ },
+ {
+  "text": "включи вентиляцию сиденья пассажира на максимум и выключи подогрев",
+  "expected": [
+   "seat_vent_on",
+   "seat_heat_off"
+  ],
+  "category": "multi_new",
+  "params": [
+   {
+    "zone": "front_right",
+    "level": "3"
+   },
+   {}
+  ]
+ },
+ {
+  "text": "у встречной машины ослепляют фары",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "фары надо помыть",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "массаж мне бы не помешал после работы",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "в шинах камень застрял",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "в салоне пахнет как в лесу",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "габариты у той машины не горят",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "какой красивый свет от фонарей",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "где можно подкачать шины",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "окно сзади кто то разбил вчера",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "сиденья тут очень удобные",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "а противотуманки вообще нужны летом",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "следующую песню",
+  "expected": [
+   "media_next"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи следующий трек",
+  "expected": [
+   "media_next"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "переключи на следующую песню",
+  "expected": [
+   "media_next"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "предыдущую песню",
+  "expected": [
+   "media_previous"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "верни предыдущий трек",
+  "expected": [
+   "media_previous"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "поставь музыку на паузу",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "пауза",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "выключи музыку",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "останови радио",
+  "expected": [
+   "media_pause"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "продолжи играть",
+  "expected": [
+   "media_resume"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "сними музыку с паузы",
+  "expected": [
+   "media_resume"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи музыку",
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи яндекс музыку",
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "давай музыку",
+  "expected": [
+   "media_source_music"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи радио",
+  "expected": [
+   "media_source_radio"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "переключись на радио",
+  "expected": [
+   "media_source_radio"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "включи музыку с телефона",
+  "expected": [
+   "media_source_bluetooth"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "переключи на блютус",
+  "expected": [
+   "media_source_bluetooth"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "музыку с телефона",
+  "expected": [
+   "media_source_bluetooth"
+  ],
+  "category": "media"
+ },
+ {
+  "text": "поставь песню погромче",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "сделай музыку громче",
+  "expected": [],
+  "category": "ood_new"
+ },
+ {
+  "text": "включи режим кемпинга",
+  "expected": [
+   "camp_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "кемпинг",
+  "expected": [
+   "camp_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "буду ночевать в машине",
+  "expected": [
+   "camp_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выключи режим кемпинга",
+  "expected": [
+   "camp_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "заверши кемпинг",
+  "expected": [
+   "camp_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выключи режим отдыха",
+  "expected": [
+   "leisure_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выйди из режима отдыха",
+  "expected": [
+   "leisure_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "не выключай питание",
+  "expected": [
+   "power_hold_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "оставь машину включённой",
+  "expected": [
+   "power_hold_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "выключи режим сохранения питания",
+  "expected": [
+   "power_hold_mode_off"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "режим вечеринки",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "включи режим вечеринки",
+  "expected": [
+   "romantic_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "включи режим сохранения",
+  "expected": [
+   "save_soc_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "включи режим отдыха",
+  "expected": [
+   "leisure_smart_mode"
+  ],
+  "category": "scenes"
+ },
+ {
+  "text": "легкий выход",
+  "expected": [
+   "easy_exit_lower"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "опусти подвеску",
+  "expected": [
+   "easy_exit_lower"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "включи легкий выход",
+  "expected": [
+   "easy_exit_lower"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "подними подвеску",
+  "expected": [
+   "easy_exit_restore"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "восстанови высоту подвески",
+  "expected": [
+   "easy_exit_restore"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "включи термоподготовку батареи",
+  "expected": [
+   "battery_precondition_on"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "подготовь батарею к зарядке",
+  "expected": [
+   "battery_precondition_on"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "едем на зарядку",
+  "expected": [
+   "battery_precondition_on"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "выключи термоподготовку",
+  "expected": [
+   "battery_precondition_off"
+  ],
+  "category": "suspension_battery"
+ },
+ {
+  "text": "какой заряд батареи",
+  "expected": [
+   "battery_level_query"
+  ],
+  "category": "suspension_battery"
+ }
+]
