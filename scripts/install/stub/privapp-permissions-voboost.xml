@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- /system/etc/permissions/privapp-permissions-voboost.xml
+     ro.control_privapp_permissions=enforce: каждое privileged-разрешение privileged-приложения должно быть здесь,
+     иначе system_server падает при загрузке. -->
+<permissions>
+    <privapp-permissions package="ru.voboost.voice">
+        <permission name="android.permission.CAPTURE_AUDIO_HOTWORD" />
+        <permission name="android.car.permission.CAR_POWER" />
+        <permission name="android.car.permission.CAR_VENDOR_EXTENSION" />
+        <permission name="android.car.permission.CAR_CONTROL_AUDIO_VOLUME" />
+    </privapp-permissions>
+</permissions>
