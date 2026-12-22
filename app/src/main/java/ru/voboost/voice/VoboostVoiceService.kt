@@ -49,7 +49,6 @@ import ru.voboost.voice.services.homeassistant.HomeAssistantClient
 import ru.voboost.voice.nlu.INLUEngine
 import ru.voboost.voice.nlu.NLUEngineFactory
 import ru.voboost.voice.services.recognition.RecognitionServiceFactory
-import ru.voboost.voice.services.recognition.RecognitionServiceFactory.RecognitionEngine
 import ru.voboost.voice.services.speech.ISpeechService
 import ru.voboost.voice.services.speech.SpeechService
 import ru.voboost.voice.ui.ToastMessengerManager
@@ -68,7 +67,6 @@ class VoboostVoiceService : Service() {
         fun getInstance(): VoboostVoiceService? = instance
         const val ACTION_CANCEL = "ru.voboost.voice.CANCEL"
         const val ACTION_ACTIVATE = "ru.voboost.voice.ACTIVATE"
-        val ASR_ENGINE_TYPE = RecognitionEngine.VOSK
         // Отладка: adb shell am broadcast -a ru.voboost.voice.DUMP_AUDIO --ei seconds 10 [--es label front_left]
         // (голосом — команда audio_dump в config.json)
         const val ACTION_DUMP_AUDIO = "ru.voboost.voice.DUMP_AUDIO"
@@ -237,8 +235,7 @@ class VoboostVoiceService : Service() {
         Log.i(TAG, "CommandHandler initialized")
         // SpeechRecognizer - распознавание речи (утилита без состояний)
         // Зона определяется автоматически через MultiChannelAudioSource или TDOA
-        recognitionService = RecognitionServiceFactory.create(engine = ASR_ENGINE_TYPE,
-                                                              audioSource = audioSource,
+        recognitionService = RecognitionServiceFactory.create(audioSource = audioSource,
                                                               configManager = configManager)
         Log.i(TAG, "SpeechRecognizer initialized")
         // Phone Call Poller - поллинг состояния телефона через AudioPolicyManager

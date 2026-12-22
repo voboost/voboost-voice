@@ -9,7 +9,7 @@ object NLUEngineFactory {
     const val TAG = "NLUEngineFactory"
 
     enum class NLUEngineType {
-        PARSER, ONNX, SLOTS
+        PARSER, SLOTS
     }
 
     fun create(context: Context, configManager: ConfigManager): INLUEngine {
@@ -20,11 +20,6 @@ object NLUEngineFactory {
                 NLUEngineType.PARSER
             }
 
-            "onnx" -> {
-                Log.i(TAG, "NLU engine from config: ONNX")
-                NLUEngineType.ONNX
-            }
-
             else -> {
                 Log.i(TAG, "NLU engine from config: SLOTS")
                 NLUEngineType.SLOTS
@@ -33,7 +28,6 @@ object NLUEngineFactory {
 
         return when (nluEngineType) {
             NLUEngineType.PARSER -> NLUParserEngine(configManager)
-            NLUEngineType.ONNX -> NLUOrtEngine(configManager)
             NLUEngineType.SLOTS -> NLUSlotEngine(configManager)
         }
     }

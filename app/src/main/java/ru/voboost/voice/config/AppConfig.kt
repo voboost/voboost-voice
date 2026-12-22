@@ -109,16 +109,14 @@ data class TtsConfig(@SerializedName("offline") val offline: OfflineTtsConfig = 
  * Конфигурация NLU
  */
 data class NLUConfig(
-    // "slots" — разбор по слотам + нейросеть для идиом; "onnx" — старый поиск по эмбеддингам; "parser" — regex
+    // "slots" — разбор по слотам + нейросеть для идиом; "parser" — regex
     @SerializedName("engine") val engine: String = "slots",
     // Порог близости для нейросети (если слоты не собрали команду), подобран на scripts/nlu_bench
     @SerializedName("embedding_threshold") val embeddingThreshold: Float = 0.85f,
     @SerializedName("embedding_margin") val embeddingMargin: Float = 0.03f,
     // Контекст между фразами: продолжение ("и руля") и отмена ("ой не надо")
     @SerializedName("continuation_ttl_sec") val continuationTtlSec: Int = 30,
-    @SerializedName("undo_ttl_sec") val undoTtlSec: Int = 60,
-    @SerializedName("antonyms") val antonyms: List<AntonymPair> = emptyList(),
-    @SerializedName("penalty_for_antonyms") val penaltyForAntonyms: Float = 0.5f
+    @SerializedName("undo_ttl_sec") val undoTtlSec: Int = 60
 )
 
 

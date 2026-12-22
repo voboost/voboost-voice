@@ -73,18 +73,15 @@ git push origin main --tags
 
 ### Модели (не хранятся в git)
 
-Модели STT/TTS загружаются автоматически при первом запуске:
+Скачать, распаковать и скопировать в `/storage/emulated/0/Android/data/ru.voboost.voice/files/models/`:
 
-```bash
-# Скачать моделиSherpa TTS/ASR
-scripts/download/download-sherpa-models.bat
+| Модель | Ссылка | Папка в `models/` |
+|--------|--------|-------------------|
+| Vosk (распознавание речи) | [vosk-model-small-ru-0.22.zip](https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip) | `vosk/vosk-model-small-ru-0.22/` |
+| Sherpa TTS (голос) | [vits-piper-ru_RU-ruslan-medium.tar.bz2](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-ruslan-medium.tar.bz2) | `sherpa/tts-ru-model/` |
 
-# Скачать модель Vosk ASR
-scripts/download/download-vosk-models.bat
-
-# Скачать модели LLM/NLU (опционально)
-scripts/download/download-llm-models.bat
-```
+С компьютера: положить модели в такие же папки в `models/` проекта и запустить `scripts/install/VoboostVoiceAssistant-install.bat`.
+Модель понимания команд (rubert-tiny2) уже в APK: `app/src/main/assets/nlu/`.
 
 ---
 

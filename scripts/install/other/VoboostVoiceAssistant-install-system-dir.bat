@@ -63,7 +63,6 @@ echo.
 REM --- Шаг 5: Копирование моделей ---
 echo [5/6] Копирование моделей и конфига...
 adb shell "mkdir -p %EXTERNAL_DIR%/models/vosk" >nul 2>&1
-adb shell "mkdir -p %EXTERNAL_DIR%/models/sherpa/asr-ru-model" >nul 2>&1
 adb shell "mkdir -p %EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
 
 if exist "models\vosk\vosk-model-small-ru-0.22" (
@@ -71,13 +70,6 @@ if exist "models\vosk\vosk-model-small-ru-0.22" (
     echo   [OK] Vosk модель скопирована
 ) else (
     echo   [WARN] Vosk модель не найдена: models\vosk\vosk-model-small-ru-0.22
-)
-
-if exist "models\sherpa\asr-ru-model" (
-    adb push "models\sherpa\asr-ru-model" "%EXTERNAL_DIR%/models/sherpa/asr-ru-model/" >nul 2>&1
-    echo   [OK] Sherpa ASR модель скопирована
-) else (
-    echo   [WARN] Sherpa ASR модель не найдена: models\sherpa\asr-ru-model
 )
 
 if exist "models\sherpa\tts-ru-model-temp\tts-ru-model" (

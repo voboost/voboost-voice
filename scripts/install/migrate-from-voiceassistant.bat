@@ -66,35 +66,11 @@ if %ERRORLEVEL% EQU 0 (
     set "FILES_MIGRATED=1"
 )
 
-REM Sherpa ASR
-adb shell "test -d '%OLD_EXTERNAL_DIR%/models/sherpa/asr-ru-model'"
-if %ERRORLEVEL% EQU 0 (
-    echo   [MIGRATE] Sherpa ASR модель...
-    adb shell "cp -r '%OLD_EXTERNAL_DIR%/models/sherpa/asr-ru-model' '%NEW_EXTERNAL_DIR%/models/sherpa/'"
-    set "FILES_MIGRATED=1"
-)
-
 REM Sherpa TTS
 adb shell "test -d '%OLD_EXTERNAL_DIR%/models/sherpa/tts-ru-model'"
 if %ERRORLEVEL% EQU 0 (
     echo   [MIGRATE] Sherpa TTS модель...
     adb shell "cp -r '%OLD_EXTERNAL_DIR%/models/sherpa/tts-ru-model' '%NEW_EXTERNAL_DIR%/models/sherpa/'"
-    set "FILES_MIGRATED=1"
-)
-
-REM NLU
-adb shell "test -f '%OLD_EXTERNAL_DIR%/models/nlu/model.onnx'"
-if %ERRORLEVEL% EQU 0 (
-    echo   [MIGRATE] NLU модель...
-    adb shell "cp -r '%OLD_EXTERNAL_DIR%/models/nlu' '%NEW_EXTERNAL_DIR%/models/'"
-    set "FILES_MIGRATED=1"
-)
-
-REM LLM
-adb shell "test -d '%OLD_EXTERNAL_DIR%/models/llm'"
-if %ERRORLEVEL% EQU 0 (
-    echo   [MIGRATE] LLM модель...
-    adb shell "cp -r '%OLD_EXTERNAL_DIR%/models/llm' '%NEW_EXTERNAL_DIR%/models/'"
     set "FILES_MIGRATED=1"
 )
 

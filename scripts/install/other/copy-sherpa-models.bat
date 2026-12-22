@@ -30,30 +30,12 @@ if errorlevel 1 (
 
 REM Создание директории
 echo [1/3] Создание директорий для моделей...
-adb shell "mkdir -p /storage/emulated/0/Android/data/%PKG%/files/models/sherpa/asr-ru-model"
 adb shell "mkdir -p /storage/emulated/0/Android/data/%PKG%/files/models/sherpa/tts-ru-model"
 echo [OK] Директории созданы
 echo.
 
-REM Копирование ASR модели
-echo [2/3] Копирование ASR модели...
-if exist "models\sherpa\asr-ru-model" (
-    adb push "models\sherpa\asr-ru-model" "/storage/emulated/0/Android/data/%PKG%/files/models/sherpa/asr-ru-model"
-    if errorlevel 1 (
-        echo [ERROR] Ошибка копирования ASR модели!
-        pause
-        exit /b 1
-    )
-    echo [OK] ASR модель скопирована
-) else (
-    echo [ERROR] ASR модель не найдена: models\sherpa\asr-ru-model
-    pause
-    exit /b 1
-)
-echo.
-
 REM Копирование TTS модели
-echo [3/4] Копирование TTS модели...
+echo [2/3] Копирование TTS модели...
 if exist "models\sherpa\tts-ru-model" (
     adb push "models\sherpa\tts-ru-model" "/storage/emulated/0/Android/data/%PKG%/files/models/sherpa/tts-ru-model"
     if errorlevel 1 (
@@ -69,14 +51,13 @@ if exist "models\sherpa\tts-ru-model" (
 echo.
 
 REM Исправление разрешений для всех моделей Sherpa (критично для работы TTS!)
-echo [4/4] Fixing rights for all Sherpa models...
+echo [3/3] Fixing rights for all Sherpa models...
 adb shell "chmod -R 755 /storage/emulated/0/Android/data/%PKG%/files/models/sherpa/tts-ru-model/"
 echo [OK] Rights fixed (755)
 echo.
 
 REM Проверка
 echo Проверка установленных моделей:
-adb shell "ls -la /storage/emulated/0/Android/data/%PKG%/files/models/sherpa/asr-ru-model/"
 adb shell "ls -la /storage/emulated/0/Android/data/%PKG%/files/models/sherpa/tts-ru-model/"
 echo.
 echo Проверка разрешений espeak-ng-data:

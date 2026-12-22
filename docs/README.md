@@ -80,7 +80,7 @@ VoboostVoiceAssistant/
 │   │   └── SpeechEngineFactory.kt          # Фабрика движков
 │   │
 │   ├── engine/                             # Движки STT/TTS (10+ файлов)
-│   │   ├── sherpa/                         # Sherpa-ONNX (TTS + STT)
+│   │   ├── sherpa/                         # Sherpa-ONNX (TTS)
 │   │   ├── vosk/                           # Vosk (STT)
 │   │   └── system/                         # Системный TTS (fallback)
 │   │
@@ -111,7 +111,6 @@ VoboostVoiceAssistant/
 └── models/                                 # Модели распознавания
     ├── vosk/vosk-model-small-ru-0.22/     # Vosk STT модель (50MB)
     └── sherpa/
-        ├── asr-ru-model/                   # Sherpa STT (в разработке)
         └── tts-ru-model/                   # Sherpa TTS (100MB)
 ```
 
