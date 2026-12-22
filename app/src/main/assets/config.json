@@ -173,7 +173,7 @@
       "confirmation": {
         "required": false,
         "timeout_sec": 5,
-        "question": "Открыть лючок зарядки?",
+        "question": "Подтверждаете?",
         "yes_patterns": [
           "да",
           "подтверждаю",
@@ -3785,7 +3785,7 @@
       "confirmation": {
         "required": true,
         "timeout_sec": 5,
-        "question": "Открыть ворота?",
+        "question": "Подтверждаете?",
         "yes_patterns": [
           "да",
           "подтверждаю",

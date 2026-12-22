@@ -289,9 +289,11 @@ const val YANDEX_FOLDER_ID = "your_folder_id"
 
 ## 📚 Дополнительная документация
 
+- [TECH_DEBT.md](./TECH_DEBT.md) - Технический долг: приоритеты, риски, решения
+- [ROADMAP.md](./ROADMAP.md) - План развития
 - [ARCHITECTURE/](./ARCHITECTURE/) - Архитектурные документы
 - [FEATURES/](./FEATURES/) - Описание функций
-- [SETUP/](./SETUP/) - Установка и настройка  
+- [SETUP/](./SETUP/) - Установка и настройка
 - [TECHNICAL_ANALYSIS/](./TECHNICAL_ANALYSIS/) - Технические детали
 
 ---
