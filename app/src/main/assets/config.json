@@ -31,7 +31,7 @@
     "keyword_full_asr": false,
     "follow_up_ms": 0,
     "follow_up_duck": true,
-    "context_ms": 20000
+    "context_ms": 8000
   },
   "speech": {
     "offline": {

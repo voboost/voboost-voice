@@ -82,7 +82,7 @@ data class ActivationConfig(
     @SerializedName("follow_up_duck") val followUpDuck: Boolean = true,
     // Сколько после команды жив контекст: на нажатие кнопки в этом окне отвечает listening_continue.
     // Меньше nlu.continuation_ttl_sec: на ответ и новую фразу тоже уходит время
-    @SerializedName("context_ms") val contextMs: Long = 20000,
+    @SerializedName("context_ms") val contextMs: Long = 8000,
                            )
 
 /**
