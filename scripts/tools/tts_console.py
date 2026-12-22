@@ -3,12 +3,14 @@
 
 Установка:  python -m pip install sherpa-onnx==1.13.2 sounddevice numpy
             (как в приложении; в 2.x голоса Piper не работают)
+            python -m pip install "tiny-voca-ru[onnx]"     — для голоса tiny-voca-ru
 Запуск:     python scripts/tools/tts_console.py
 
 Голоса ищутся в models/sherpa/ и models/tts-test/ (скачать и распаковать туда):
 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
+tiny-voca-ru: файлы model.onnx и model.json из https://huggingface.co/egnch/tiny-voca-ru/tree/main/onnx
 
-Знаки ударения голоса Piper не понимают; помогает буква ё ("стёкла", "ребёнок") или другое слово.
+Ударение: tiny-voca-ru понимает плюс перед гласной ("зам+ок"), голоса Piper — нет; помогает буква ё ("стёкла", "ребёнок") или другое слово.
 """
 import argparse
 import re
@@ -28,7 +30,7 @@ PHRASES = [
 ]
 HELP = """Команды:
   /voices            список голосов        /voice N        выбрать голос
-  /sid N             диктор внутри голоса (Supertonic: 0-9)
+  /sid N             диктор внутри голоса (tiny-voca-ru: 0 женский, 1 мужской)
   /speed 1.0         скорость              /pause 300      пауза между предложениями, мс
   /silence 0.5       длина пауз внутри предложения (0.2 — как сейчас в машине)
   /noise 0.667       живость интонации     /noisew 0.8     разброс длительностей
@@ -90,6 +92,25 @@ class Voice:
         return np.concatenate(chunks), audio.sample_rate, time.perf_counter() - started
 
 
+class TinyVoca:
+    """tiny-voca-ru: сеть без sherpa, текст готовит пакет автора."""
+
+    def __init__(self, path):
+        import onnxruntime
+        from tiny_voca_ru.infer import OnnxSynthesizer
+        self.tts = OnnxSynthesizer(path / "model.onnx")
+        # Два потока, как у остальных голосов: иначе скорость не сравнить
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = 2
+        self.tts.session = onnxruntime.InferenceSession(
+            str(path / "model.onnx"), options, providers=["CPUExecutionProvider"])
+
+    def say(self, text, sid=0, speed=1.0, silence=0.5, steps=8, pause=0):
+        started = time.perf_counter()
+        result = self.tts.synthesize(text, voice=sid, speed=speed, pause_seconds=pause / 1000)
+        return result.audio, result.sample_rate, time.perf_counter() - started
+
+
 def main():
     sys.stdin.reconfigure(encoding=sys.stdin.encoding if sys.stdin.isatty() else "utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
@@ -112,7 +133,8 @@ def main():
     def get(path):
         key = (path, params["noise"], params["noisew"])
         if key not in loaded:
-            loaded[key] = Voice(path, params["noise"], params["noisew"])
+            loaded[key] = TinyVoca(path) if path.name == "tiny-voca-ru" \
+                else Voice(path, params["noise"], params["noisew"])
         return loaded[key]
 
     def play(path, text):
@@ -126,7 +148,8 @@ def main():
         rate = 24000 if car else rate
         print(f"  {path.name}: {len(samples) / rate:.1f} с звука за {spent:.2f} с")
         last = (samples, rate)
-        sounddevice.play(samples, rate)
+        # Тишина в конце, иначе проигрыватель может обрезать последний звук
+        sounddevice.play(np.concatenate([samples, np.zeros(int(rate * 0.3), dtype=np.float32)]), rate)
         sounddevice.wait()
 
     def show_voices():

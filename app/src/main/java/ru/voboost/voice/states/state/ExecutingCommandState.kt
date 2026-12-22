@@ -117,7 +117,7 @@ class ExecutingCommandState(private val context: StateContext,
 
     private fun substituteRequired(phrase: String, params: Map<String, String>): String {
         val withPlurals = PLURAL_REGEX.replace(phrase) { match ->
-            val number = params[match.groupValues[1]]?.toLongOrNull()
+            val number = params[match.groupValues[1]]?.replace(',', '.')?.toDoubleOrNull()
             val forms = match.groupValues[2].split(',').map { it.trim() }
             if (number == null || forms.size != 3) match.value else pluralForm(number, forms)
         }
@@ -128,9 +128,10 @@ class ExecutingCommandState(private val context: StateContext,
         return result
     }
 
-    /** 1 процент, 2 процента, 5 процентов, 11 процентов, 21 процент */
-    private fun pluralForm(number: Long, forms: List<String>): String {
-        val n = kotlin.math.abs(number)
+    /** 1 процент, 2 процента, 5 процентов, 11 процентов, 21 процент, 22,5 процента */
+    private fun pluralForm(number: Double, forms: List<String>): String {
+        if (number % 1.0 != 0.0) return forms[1]
+        val n = kotlin.math.abs(number.toLong())
         return when {
             n % 100 in 11..14 -> forms[2]
             n % 10 == 1L -> forms[0]

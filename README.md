@@ -78,11 +78,16 @@ git push origin main --tags
 | Модель | Ссылка | Папка в `models/` |
 |--------|--------|-------------------|
 | Vosk (распознавание речи) | [vosk-model-small-ru-0.22.zip](https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip) | `vosk/vosk-model-small-ru-0.22/` |
-| Sherpa TTS (голос Dmitri) | [vits-piper-ru_RU-dmitri-medium.tar.bz2](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-dmitri-medium.tar.bz2) | `sherpa/vits-piper-ru_RU-dmitri-medium/` |
-| Запасной голос (ruslan) | [vits-piper-ru_RU-ruslan-medium.tar.bz2](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-ruslan-medium.tar.bz2) | `sherpa/tts-ru-model/` |
+| Запасной голос Dmitri (Sherpa) | [vits-piper-ru_RU-dmitri-medium.tar.bz2](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-dmitri-medium.tar.bz2) | `sherpa/vits-piper-ru_RU-dmitri-medium/` |
+| Запасной голос ruslan (Sherpa) | [vits-piper-ru_RU-ruslan-medium.tar.bz2](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-ruslan-medium.tar.bz2) | `sherpa/tts-ru-model/` |
 
 С компьютера: положить модели в такие же папки в `models/` проекта и запустить `scripts/install/VoboostVoiceAssistant-install.bat`.
 Модель понимания команд (rubert-tiny2) уже в APK: `app/src/main/assets/nlu/`.
+
+Голос тоже в APK: `app/src/main/assets/tts/`, модель [tiny-voca-ru](https://huggingface.co/egnch/tiny-voca-ru) (Apache-2.0),
+файлы готовит `scripts/tools/export_tiny_voca.py`. Настройки — `tts.offline` в `config.json`: `voice` (`male`/`female`),
+`rate` (скорость), `pitch` (высота), `intonation` (живость), `sentence_pause_ms` (пауза между предложениями),
+`pronunciation` (как читать слово: `"замок": "зам+ок"`).
 
 ---
 
