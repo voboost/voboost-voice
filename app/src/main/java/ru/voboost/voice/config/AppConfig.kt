@@ -129,7 +129,7 @@ data class OfflineTtsConfig(@SerializedName("enabled") val enabled: Boolean = tr
                             @SerializedName("pitch") val pitch: Float = 1.0f,
                             // Живость интонации voca: 0 — монотонно, 1 — обычно, до 3
                             @SerializedName("intonation") val intonation: Float = 1.0f,
-                            // Как читать слово: "стекла" → "стёкла", "замок" → "зам+ок"
+                            // Как читать слово: "замок" → "зам+ок"
                             @SerializedName("pronunciation") val pronunciation: Map<String, String> = emptyMap(),
                             @SerializedName("speaker") val speaker: Int = 0,
                             // Папка голоса в models/sherpa
