@@ -6,7 +6,7 @@ REM ============================================================================
 REM  Этот скрипт:
 REM    1. Отключает стандартные ассистенты
 REM    2. Установка APK
-REM    3. Копирует модели (Vosk + Sherpa TTS)
+REM    3. Копирует модели (Vosk; голос и NLU в APK)
 REM    4. Копирует NLU модель и токенайзер
 REM    5. Копирует config.json
 REM    6. Выдаёт разрешения (роль ассистента, appops; CAPTURE_AUDIO_HOTWORD — после install-system-stub.bat)
@@ -75,7 +75,6 @@ echo [5/6] Копирование моделей и конфига...
 
 REM Создаём директории
 adb shell "mkdir -p %EXTERNAL_DIR%/models/vosk" >nul 2>&1
-adb shell "mkdir -p %EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
 
 REM Копируем Vosk модель
 if exist "models\vosk\vosk-model-small-ru-0.22" (
@@ -86,33 +85,12 @@ if exist "models\vosk\vosk-model-small-ru-0.22" (
     echo   [WARN] Vosk модель не найдена: models\vosk\vosk-model-small-ru-0.22
 )
 
-REM Копируем Sherpa TTS модель (models\sherpa\tts-ru-model или старое место tts-ru-model-temp\tts-ru-model).
-REM Папка пушится в models/sherpa/: push в существующую tts-ru-model положил бы её внутрь
-set "TTS_SRC=models\sherpa\tts-ru-model"
-if not exist "%TTS_SRC%" set "TTS_SRC=models\sherpa\tts-ru-model-temp\tts-ru-model"
-if exist "%TTS_SRC%" (
-    adb shell "rm -rf %EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
-    adb push "%TTS_SRC%" "%EXTERNAL_DIR%/models/sherpa/" >nul 2>&1
-    echo   [OK] Sherpa TTS модель скопирована
-) else (
-    echo   [WARN] Sherpa TTS модель не найдена: models\sherpa\tts-ru-model-temp\tts-ru-model
-)
-
-REM Основной голос (tts.offline.model в config.json), tts-ru-model — запасной
-if exist "models\sherpa\vits-piper-ru_RU-dmitri-medium" (
-    adb push "models\sherpa\vits-piper-ru_RU-dmitri-medium" "%EXTERNAL_DIR%/models/sherpa/" >nul 2>&1
-    echo   [OK] Голос Dmitri скопирован
-) else (
-    echo   [WARN] Голос не найден: models\sherpa\vits-piper-ru_RU-dmitri-medium
-)
+REM Голос теперь в APK — удаляем старые модели Sherpa
+adb shell "rm -rf %EXTERNAL_DIR%/models/sherpa" >nul 2>&1
 
 REM NLU-модель (rubert-tiny2) теперь в APK — удаляем старую MiniLM (~470 МБ)
 adb shell "rm -rf %EXTERNAL_DIR%/models/nlu" >nul 2>&1
 echo   [OK] Старая NLU модель удалена (новая в APK)
-
-REM Исправление разрешений для всех моделей (критично для работы TTS!)
-adb shell "chmod -R 755 %EXTERNAL_DIR%/models/sherpa/tts-ru-model/" >nul 2>&1
-echo   [OK] Rights fixed for TTS model (755)
 
 REM config.json и lexicon.json теперь в APK. Файлы на устройстве перекрывают встроенные,
 REM поэтому старый config.json удаляем (для экспериментов можно положить свой вручную)

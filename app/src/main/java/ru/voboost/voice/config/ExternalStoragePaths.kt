@@ -15,10 +15,6 @@ import java.io.File
  * └── models/
  *     ├── vosk/
  *     │   └── vosk-model-small-ru-0.22/
- *     ├── sherpa/
- *         ├── <голос>/            # Голос из config.json (tts.offline.model), например vits-piper-ru_RU-dmitri-medium
- *         └── tts-ru-model/       # Sherpa TTS модель (запасная)
-
  */
 object ExternalStoragePaths {
     
@@ -41,14 +37,6 @@ object ExternalStoragePaths {
     val voskModelDir: File
         get() = File(modelsDir, "vosk/vosk-model-small-ru-0.22")
     
-    // Sherpa TTS модель
-    val sherpaTtsModelDir: File
-        get() = File(modelsDir, "sherpa/tts-ru-model")
-
-    // Папка голосов: голос выбирается в config.json (tts.offline.model)
-    val sherpaDir: File
-        get() = File(modelsDir, "sherpa")
-    
     // Файл конфигурации
     val configFile: File
         get() = File(baseDir, "config.json")
@@ -60,8 +48,7 @@ object ExternalStoragePaths {
         return mapOf(
             "baseDir" to baseDir.exists(),
             "config.json" to configFile.exists(),
-            "vosk-model" to voskModelDir.exists(),
-            "sherpa-tts" to sherpaTtsModelDir.exists()
+            "vosk-model" to voskModelDir.exists()
         )
     }
     
@@ -73,7 +60,6 @@ object ExternalStoragePaths {
             baseDir.mkdirs()
             modelsDir.mkdirs()
             File(modelsDir, "vosk").mkdirs()
-            File(modelsDir, "sherpa").mkdirs()
             true
         } catch (e: Exception) {
             android.util.Log.e("ExternalStoragePaths", "Failed to create directories", e)

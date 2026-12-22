@@ -184,16 +184,7 @@ class VoboostVoiceService : Service() {
      * Инициализация движков в фоне
      */
     private suspend fun initializeEngines() {
-        // TTS Engine — выбираем согласно конфигу
-        val speechConfig = configManager.getConfig().tts
-        // TTS Engine (используем системный как стабильный, можно заменить на Sherpa)
-        try {
-            speechService = SpeechServiceFactory.create(this, configManager)
-            Log.i(TAG,"TTS engine initialized (engine=${speechConfig.offline.engine}, rate=${speechConfig.offline.rate}, pitch=${speechConfig.offline.pitch})")
-        }
-        catch (e: Exception) {
-            Log.e(TAG, "Failed to initialize TTS engine", e)
-        }
+        speechService = SpeechServiceFactory.create(this, configManager)
 
         nluEngine = NLUEngineFactory.create(this, configManager)
         voceAnimationManager = VoceAnimationManager(this)

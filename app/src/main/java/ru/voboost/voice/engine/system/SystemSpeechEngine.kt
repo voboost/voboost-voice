@@ -66,7 +66,8 @@ class SystemSpeechEngine(private val context: Context)
         }
 
         if (!isInitialized) {
-            Log.w(TAG, "TTS not initialized, adding to queue")
+            Log.w(TAG, "TTS not initialized")
+            onSpeechFinish()
             return
         }
         Log.d(TAG, "Speaking: $text")

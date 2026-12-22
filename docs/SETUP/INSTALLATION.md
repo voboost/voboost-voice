@@ -24,7 +24,7 @@ scripts/install/VoboostVoiceAssistant-install.bat
 **Что делает скрипт:**
 1. Отключает стандартные ассистенты (IVoka, QGSpeechService)
 2. Устанавливает APK
-3. Копирует модели (Vosk + Sherpa TTS + NLU + LLM)
+3. Копирует модели (Vosk; голос и NLU уже в APK)
 4. Выдает разрешения
 5. **Устанавливает Hidden API Policy для AIDL**
 6. Запускает сервис

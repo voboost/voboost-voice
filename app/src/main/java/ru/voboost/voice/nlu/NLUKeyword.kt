@@ -7,7 +7,7 @@ import ru.voboost.voice.config.ConfigManager
  * Универсальная проверка ключевых слов для активации
  * Отвечает ТОЛЬКО за определение является ли текст ключевым словом
  *
- * НЕ зависит от движка распознавания (Vosk, Sherpa, и т.д.)
+ * НЕ зависит от движка распознавания (Vosk и т.д.)
  */
 class NLUKeyword(private val configManager: ConfigManager) {
 

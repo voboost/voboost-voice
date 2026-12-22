@@ -58,8 +58,8 @@ class VocaSpeechEngine(private val context: Context, private val config: Offline
     }
 
     override fun release() {
-        voiceNet.close()
-        accentNet.close()
+        if (::voiceNet.isInitialized) voiceNet.close()
+        if (::accentNet.isInitialized) accentNet.close()
     }
 
     private fun predictAccent(word: String): String? {

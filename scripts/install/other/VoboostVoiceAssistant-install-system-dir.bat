@@ -63,7 +63,6 @@ echo.
 REM --- Шаг 5: Копирование моделей ---
 echo [5/6] Копирование моделей и конфига...
 adb shell "mkdir -p %EXTERNAL_DIR%/models/vosk" >nul 2>&1
-adb shell "mkdir -p %EXTERNAL_DIR%/models/sherpa/tts-ru-model" >nul 2>&1
 
 if exist "models\vosk\vosk-model-small-ru-0.22" (
     adb push "models\vosk\vosk-model-small-ru-0.22" "%EXTERNAL_DIR%/models/vosk/" >nul 2>&1
@@ -72,16 +71,7 @@ if exist "models\vosk\vosk-model-small-ru-0.22" (
     echo   [WARN] Vosk модель не найдена: models\vosk\vosk-model-small-ru-0.22
 )
 
-if exist "models\sherpa\tts-ru-model-temp\tts-ru-model" (
-    adb push "models\sherpa\tts-ru-model-temp\tts-ru-model" "%EXTERNAL_DIR%/models/sherpa/tts-ru-model/" >nul 2>&1
-    echo   [OK] Sherpa TTS модель скопирована
-) else (
-    echo   [WARN] Sherpa TTS модель не найдена: models\sherpa\tts-ru-model-temp\tts-ru-model
-)
 
-REM Note: Android 10+ chmod for /storage/emulated/ is often ignored by OS
-adb shell "chmod -R 755 %EXTERNAL_DIR%/models/sherpa/tts-ru-model/" >nul 2>&1
-echo   [OK] Rights fixed for TTS model (755)
 
 if exist "%CONFIG_PATH%" (
     adb push "%CONFIG_PATH%" "%EXTERNAL_DIR%/config.json" >nul 2>&1

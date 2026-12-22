@@ -28,7 +28,7 @@ adb shell settings put secure accessibility_enabled 1
 
 ### Проблема 2: Модели не найдены
 
-**Симптомы:** `Vosk model not found` или `Sherpa TTS model not found`
+**Симптомы:** `Vosk model not found`
 
 **Решение:**
 ```bash
@@ -89,7 +89,7 @@ adb shell appops set ru.voboost.voice RECEIVE_BOOT_COMPLETED allow
 
 ### Проблема 7: Ошибки инициализации движков
 
-**Симптомы:** Ошибки Vosk или Sherpa в логах
+**Симптомы:** Ошибки Vosk в логах
 
 **Решение:**
 ```bash

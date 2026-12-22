@@ -71,7 +71,6 @@ echo       Это может занять несколько минут...
 
 REM Создаём директорию на SD-карте
 adb shell "mkdir -p /sdcard/Android/data/ru.voboost.voice/files/models/vosk"
-adb shell "mkdir -p /sdcard/Android/data/ru.voboost.voice/files/models/sherpa"
 
 REM Копирование config.json
 echo       Копирование config.json...
@@ -105,24 +104,6 @@ if exist "models\vosk\vosk-model-small-ru-0.22" (
     echo [WARNING] Vosk модель не найдена в models/
 )
 
-REM Копирование Sherpa TTS модели
-echo       Копирование Sherpa TTS модели...
-if exist "models\sherpa\tts-ru-model" (
-    adb push "models\sherpa\tts-ru-model" "/sdcard/Android/data/ru.voboost.voice/files/models/sherpa/tts-ru-model"
-    if errorlevel 1 (
-        echo [WARNING] Ошибка копирования Sherpa модели, пробуем архивом...
-        goto :copy_sherpa_archive
-    )
-    echo [OK] Sherpa TTS модель скопирована
-) else if exist "models\sherpa\tts-ru-model.tar.gz.bin" (
-    :copy_sherpa_archive
-    echo       Копирование архива Sherpa...
-    adb push "models\sherpa\tts-ru-model.tar.gz.bin" "/sdcard/Android/data/ru.voboost.voice/files/models/sherpa/"
-    adb shell "cd /sdcard/Android/data/ru.voboost.voice/files/models/sherpa && mv tts-ru-model.tar.gz.bin tts-ru-model.tar.gz && tar -xzf tts-ru-model.tar.gz && rm tts-ru-model.tar.gz"
-    echo [OK] Sherpa TTS модель распакована
-) else (
-    echo [WARNING] Sherpa TTS модель не найдена в models/
-)
 
 echo [OK] Копирование завершено
 echo.

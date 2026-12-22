@@ -61,9 +61,7 @@
         "полосы": "полос+ы",
         "остановитесь": "останов+итесь",
         "устали": "уст+али"
-      },
-      "model": "vits-piper-ru_RU-dmitri-medium",
-      "speaker": 0
+      }
     },
     "online": {
       "enabled": false,

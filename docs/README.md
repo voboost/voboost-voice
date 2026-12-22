@@ -25,7 +25,7 @@
 | 🎤 Голосовое управление | ✅ | Распознавание русской речи (офлайн + онлайн) |
 | 🚗 Управление автомобилем | ✅ | **121 команда** — полный список по группам: [COMMANDS.md](COMMANDS.md) |
 | 📞 Телефон | ✅ | Звонки по контактам и номерам |
-| 🔊 TTS ответы | ✅ | Синтез речи (Sherpa-ONNX) |
+| 🔊 TTS ответы | ✅ | Синтез речи (tiny-voca-ru на ONNX Runtime) |
 | 👀 Визуальные эффекты | ✅ | Анимация микрофона |
 | 🛣️ TSR (распознавание знаков) | ✅ | Предупреждения о превышении скорости |
 | 🎯 Zone Detection | ✅ | Определение зоны говорящего |
@@ -80,7 +80,7 @@ VoboostVoiceAssistant/
 │   │   └── SpeechEngineFactory.kt          # Фабрика движков
 │   │
 │   ├── engine/                             # Движки STT/TTS (10+ файлов)
-│   │   ├── sherpa/                         # Sherpa-ONNX (TTS)
+│   │   ├── voca/                           # Голос tiny-voca-ru (TTS)
 │   │   ├── vosk/                           # Vosk (STT)
 │   │   └── system/                         # Системный TTS (fallback)
 │   │
@@ -109,9 +109,7 @@ VoboostVoiceAssistant/
 │   └── config.json                         # Конфигурация команд (26 команд)
 │
 └── models/                                 # Модели распознавания
-    ├── vosk/vosk-model-small-ru-0.22/     # Vosk STT модель (50MB)
-    └── sherpa/
-        └── tts-ru-model/                   # Sherpa TTS (100MB)
+    └── vosk/vosk-model-small-ru-0.22/     # Vosk STT модель (50MB)
 ```
 
 **Всего:** 103 Kotlin файла, ~5000+ строк кода
@@ -140,9 +138,9 @@ TIMEOUT                | Таймаут
 
 Выбор движков по приоритету:
 
-1. **Sherpa TTS** → SherpaSpeechSynthesis (приоритет)
+1. **tiny-voca-ru** → VocaSpeechEngine, модель в APK
 2. **Vosk STT** → VoskRecognition  
-3. **System TTS** → SystemSpeechSynthesis (fallback)
+3. **System TTS** → SystemSpeechEngine (`engine: "system"`)
 
 ### Executor Pattern для команд
 

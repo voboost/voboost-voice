@@ -66,14 +66,6 @@ if %ERRORLEVEL% EQU 0 (
     set "FILES_MIGRATED=1"
 )
 
-REM Sherpa TTS
-adb shell "test -d '%OLD_EXTERNAL_DIR%/models/sherpa/tts-ru-model'"
-if %ERRORLEVEL% EQU 0 (
-    echo   [MIGRATE] Sherpa TTS модель...
-    adb shell "cp -r '%OLD_EXTERNAL_DIR%/models/sherpa/tts-ru-model' '%NEW_EXTERNAL_DIR%/models/sherpa/'"
-    set "FILES_MIGRATED=1"
-)
-
 REM config.json
 adb shell "test -f '%OLD_EXTERNAL_DIR%/config.json'"
 if %ERRORLEVEL% EQU 0 (
@@ -151,6 +143,6 @@ echo ===========================================================================
 echo  Миграция завершена!
 echo ============================================================================
 echo.
-echo Логи: adb logcat -s VoboostVoiceService:* Sherpa:* Vosk:* NLU:*
+echo Логи: adb logcat -s VoboostVoiceService:* Vosk:* NLU:*
 echo.
 pause

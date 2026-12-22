@@ -50,7 +50,7 @@ android {
 
     androidResources {
         noCompress += ['wav', 'amr', 'ogg', 'json', 'mdl', 'fst', 'int', 'conf', 'stats', 'mat', 'ie', 'dubm', 'tar.gz']
-        ignoreAssetsPattern 'vosk-model-small-ru-0.22:tts-ru-model'
+        ignoreAssetsPattern 'vosk-model-small-ru-0.22'
     }
 
     testOptions {
@@ -76,7 +76,7 @@ android {
             excludes += ['native/lib/win-*/**', 'native/lib/osx-*/**', 'native/lib/linux-*/**']
         }
         jniLibs {
-            // Для ONNX + Sherpa
+            // Для ONNX
             pickFirst '**/libonnxruntime.so'
             pickFirst '**/libonnxruntime4j_jni.so'
             // 🔥 Для DJL Tokenizer
@@ -93,9 +93,6 @@ dependencies {
         exclude group: 'net.java.dev.jna', module: 'jna'
     }
 
-    // Sherpa-ONNX (офлайн STT + TTS) - основной движок
-    //implementation files('libs/sherpa-onnx-v1.12.4-java8.jar')
-    implementation files('libs/sherpa-onnx-v1.13.2-java8.jar')
     //NLU семантическое распознавание
     implementation('ai.djl.huggingface:tokenizers:0.33.0') {
         exclude group: 'net.java.dev.jna', module: 'jna'

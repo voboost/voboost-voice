@@ -121,7 +121,7 @@ data class NLUConfig(
 
 
 data class OfflineTtsConfig(@SerializedName("enabled") val enabled: Boolean = true,
-                            // "voca" — голос в APK; "sherpa" — папка model; "system" — Android
+                            // "voca" — голос в APK, "system" — системный Android
                             @SerializedName("engine") val engine: String = "voca",
                             // Голос voca: "male" или "female"
                             @SerializedName("voice") val voice: String = "male",
@@ -131,9 +131,6 @@ data class OfflineTtsConfig(@SerializedName("enabled") val enabled: Boolean = tr
                             @SerializedName("intonation") val intonation: Float = 1.0f,
                             // Как читать слово: "замок" → "зам+ок"
                             @SerializedName("pronunciation") val pronunciation: Map<String, String> = emptyMap(),
-                            @SerializedName("speaker") val speaker: Int = 0,
-                            // Папка голоса в models/sherpa
-                            @SerializedName("model") val model: String = "tts-ru-model",
                             @SerializedName("sentence_pause_ms") val sentencePauseMs: Int = 300)
 
 data class OnlineTtsConfig(@SerializedName("enabled") val enabled: Boolean = false,

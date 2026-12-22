@@ -80,19 +80,7 @@ if errorlevel 1 (
     exit /b 1
 )
 "%ADB%" shell "rm -rf %OUT_DIR%/models/nlu" >nul 2>&1
-"%ADB%" shell "mkdir -p %OUT_DIR%/models/sherpa" >nul 2>&1
-for %%V in (vits-piper-ru_RU-dmitri-medium) do (
-    "%ADB%" shell "test -f %OUT_DIR%/models/sherpa/%%V/.complete" >nul 2>&1
-    if errorlevel 1 (
-        echo   Копирование голоса %%V, один раз...
-        "%ADB%" push "%PROJECT_DIR%\models\sherpa\%%V" "%OUT_DIR%/models/sherpa/"
-        if errorlevel 1 (
-            echo   [WARN] Голос %%V не скопирован
-        ) else (
-            "%ADB%" shell "chmod -R 755 %OUT_DIR%/models/sherpa/%%V && touch %OUT_DIR%/models/sherpa/%%V/.complete" >nul 2>&1
-        )
-    )
-)
+"%ADB%" shell "rm -rf %OUT_DIR%/models/sherpa" >nul 2>&1
 "%ADB%" shell "ls %OUT_DIR%/config.json" >nul 2>&1
 if not errorlevel 1 echo   [WARN] На устройстве есть свой config.json, он перекрывает настройки голоса из APK
 echo   [OK]

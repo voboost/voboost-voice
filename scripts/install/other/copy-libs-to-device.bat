@@ -35,10 +35,6 @@ if not exist "%LIBS_DIR%\libonnxruntime.so" (
     echo [ERROR] %LIBS_DIR%\libonnxruntime.so не найден!
     exit /b 1
 )
-if not exist "%LIBS_DIR%\libsherpa-onnx-jni.so" (
-    echo [ERROR] %LIBS_DIR%\libsherpa-onnx-jni.so не найден!
-    exit /b 1
-)
 if not exist "%LIBS_DIR%\libvosk.so" (
     echo [ERROR] %LIBS_DIR%\libvosk.so не найден!
     exit /b 1
@@ -58,13 +54,11 @@ adb shell mkdir -p %DEVICE_PATH%
 echo [4/6] Копирование библиотек...
 adb push %LIBS_DIR%\libjnidispatch.so %DEVICE_PATH%/
 adb push %LIBS_DIR%\libonnxruntime.so %DEVICE_PATH%/
-adb push %LIBS_DIR%\libsherpa-onnx-jni.so %DEVICE_PATH%/
 adb push %LIBS_DIR%\libvosk.so %DEVICE_PATH%/
 
 echo [5/6] Установка прав доступа (chmod 644)...
 adb shell chmod 644 %DEVICE_PATH%/libjnidispatch.so
 adb shell chmod 644 %DEVICE_PATH%/libonnxruntime.so
-adb shell chmod 644 %DEVICE_PATH%/libsherpa-onnx-jni.so
 adb shell chmod 644 %DEVICE_PATH%/libvosk.so
 
 echo [6/6] Проверка загрузки...

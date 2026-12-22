@@ -55,7 +55,6 @@ if not exist "%OUTPUT_DIR%" mkdir "%OUTPUT_DIR%"
 
 copy "%TEMP_DIR%\lib\arm64-v8a\libjnidispatch.so" "%OUTPUT_DIR%\" >nul 2>&1 && echo   + libjnidispatch.so
 copy "%TEMP_DIR%\lib\arm64-v8a\libonnxruntime.so" "%OUTPUT_DIR%\" >nul 2>&1 && echo   + libonnxruntime.so
-copy "%TEMP_DIR%\lib\arm64-v8a\libsherpa-onnx-jni.so" "%OUTPUT_DIR%\" >nul 2>&1 && echo   + libsherpa-onnx-jni.so
 copy "%TEMP_DIR%\lib\arm64-v8a\libvosk.so" "%OUTPUT_DIR%\" >nul 2>&1 && echo   + libvosk.so
 
 echo [4/4] Очистка временных файлов...

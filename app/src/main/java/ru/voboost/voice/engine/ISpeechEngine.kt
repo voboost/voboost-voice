@@ -4,7 +4,7 @@ import ru.voboost.voice.services.speech.ISpeechServiceCallback
 
 /**
  * Интерфейс для модуля синтеза речи (TTS)
- * Позволяет легко менять реализации (Sherpa-ONNX, Vosk TTS, System TTS, Yandex SpeechKit)
+ * Позволяет легко менять реализации (tiny-voca, системный TTS)
  */
 interface ISpeechEngine {
     suspend fun initialize(rate: Float, pitch: Float)
