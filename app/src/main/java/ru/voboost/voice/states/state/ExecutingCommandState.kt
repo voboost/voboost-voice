@@ -90,7 +90,7 @@ class ExecutingCommandState(private val context: StateContext,
             return
         }
         // После ответа сразу в ожидание кнопки: распознавание выключено, музыка возвращается.
-        // Контекст команды сохраняем — нажатие кнопки в течение contextMs продолжит диалог без "Слушаю".
+        // Контекст команды сохраняем — нажатие кнопки в течение contextMs продолжит диалог.
         if (commandResult.result) {
             context.lastContextCmd = listOf(commandData.data.id)
             context.lastCommandTime = System.currentTimeMillis()

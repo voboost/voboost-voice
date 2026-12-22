@@ -21,7 +21,7 @@ import ru.voboost.voice.ui.VoceAnimationManager
  * Логика:
  * 1. Показать анимацию
  * 2. Приглушить музыку
- * 3. Добавить "Слушаю вас" в очередь (низкий приоритет)
+ * 3. Сказать "Слушаю", а если прошлая команда ещё в памяти — "Да?"
  * 4. > finish(StateResult.Next(StateType.LISTENING_COMMAND))
  */
 class ActivatedState(private val context: StateContext,
@@ -41,7 +41,7 @@ class ActivatedState(private val context: StateContext,
         Log.i(TAG, "Entering state")
         context.attemptsCount = 0
         context.followUp = false
-        // Контекст недавней команды жив contextMs: в этом окне продолжаем диалог без "Слушаю"
+        // Контекст недавней команды жив contextMs: в этом окне продолжаем диалог
         val contextMs = configManager.getConfig().activation.contextMs
         val contextFresh = context.lastContextCmd.isNotEmpty() &&
                            System.currentTimeMillis() - context.lastCommandTime < contextMs
@@ -60,15 +60,9 @@ class ActivatedState(private val context: StateContext,
         }
         else {
             context.lastContextCmd = emptyList()
-            // Сказать что слушаем (опционально)
-            val listeningPhrase = configManager.getDefaultPhrase(PhraseType.LISTENING)
-            if (listeningPhrase.isNotEmpty()) { // Низкий приоритет, так как это обычная фраза
-                speechService.enqueueAsync(listeningPhrase, SpeechService.PRIOR_LOW)
-            }
-            else {
-                Log.w(TAG, "Listening phrase is null or empty")
-            }
         }
+        val phrase = if (context.lastContextCmd.isEmpty()) PhraseType.LISTENING else PhraseType.LISTENING_CONTINUE
+        speechService.enqueueAsync(configManager.getDefaultPhrase(phrase), SpeechService.PRIOR_LOW)
         // Переходим к слушанию команды
         onComplite(StateResult(StateType.LISTENING_COMMAND))
     }

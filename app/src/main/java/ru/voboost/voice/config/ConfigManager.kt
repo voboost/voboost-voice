@@ -235,6 +235,7 @@ class ConfigManager private constructor(private val context: Context) {
                     ?: "Вы уверены?"
                 PhraseType.LISTENING -> phrases.listening.takeUnless { it.isNullOrEmpty() }
                     ?: "Слушаю"
+                PhraseType.LISTENING_CONTINUE -> phrases.listeningContinue.takeUnless { it.isNullOrEmpty() } ?: "Да?"
                 PhraseType.CANCEL -> phrases.cancel.takeUnless { it.isNullOrEmpty() } ?: "Отмена"
                 PhraseType.CLARIFY -> phrases.clarify.takeUnless { it.isNullOrEmpty() } ?: "Уточните, что сделать?"
                 PhraseType.UNSUPPORTED -> phrases.unsupported.takeUnless { it.isNullOrEmpty() }
@@ -252,6 +253,7 @@ class ConfigManager private constructor(private val context: Context) {
                 PhraseType.NOT_UNDERSTOOD_RETRY -> "Не понял, повторите команду"
                 PhraseType.CONFIRM_QUESTION -> "Вы уверены?"
                 PhraseType.LISTENING -> "Слушаю"
+                PhraseType.LISTENING_CONTINUE -> "Да?"
                 PhraseType.CANCEL -> "Отмена"
                 PhraseType.CLARIFY -> "Уточните, что сделать?"
                 PhraseType.UNSUPPORTED -> "Этого я пока не умею"
@@ -300,6 +302,7 @@ class ConfigManager private constructor(private val context: Context) {
         NOT_UNDERSTOOD_RETRY,
         CONFIRM_QUESTION,
         LISTENING,
+        LISTENING_CONTINUE,
         CANCEL,
         CLARIFY,
         UNSUPPORTED

@@ -80,8 +80,9 @@ data class ActivationConfig(
     @SerializedName("follow_up_ms") val followUpMs: Long = 6000,
     // Приглушать музыку в ожидании; false — громкость возвращается, а ожидание есть и после команд музыки
     @SerializedName("follow_up_duck") val followUpDuck: Boolean = true,
-    // Сколько после команды жив контекст: нажатие кнопки в этом окне продолжает диалог без "Слушаю"
-    @SerializedName("context_ms") val contextMs: Long = 8000,
+    // Сколько после команды жив контекст: на нажатие кнопки в этом окне отвечает listening_continue.
+    // Меньше nlu.continuation_ttl_sec: на ответ и новую фразу тоже уходит время
+    @SerializedName("context_ms") val contextMs: Long = 20000,
                            )
 
 /**
@@ -160,5 +161,7 @@ data class DefaultPhrases(@SerializedName("success") val success: String = "Вы
                           @SerializedName("undo") val undo: String = "Отменяю",
                           @SerializedName("undo_nothing") val undoNothing: String = "Нечего отменять",
                           @SerializedName("listening") val listening: String = "Слушаю",
+                          // Кнопка сразу после команды: ассистент помнит её и ждёт продолжения
+                          @SerializedName("listening_continue") val listeningContinue: String = "Да?",
                           @SerializedName("cancel") val cancel: String = "Отмена")
 
