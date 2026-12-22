@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Системная заглушка ru.voboost.voice для /system/priv-app (на системном разделе нет места для полного APK).
+  Полное приложение ставится обычным adb install поверх как обновление системного приложения:
+  живёт в /data, но остаётся privileged и получает privileged-разрешения, которые запрошены здесь.
+
+  Должно совпадать с полным приложением: пакет, подпись (debug.keystore), versionCode ниже (заглушка 1).
+  Список privileged-разрешений = privapp-permissions-voboost.xml = privileged-разрешения AndroidManifest приложения.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ru.voboost.voice"
+    android:versionCode="1"
+    android:versionName="stub">
+
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_HOTWORD" />
+    <uses-permission android:name="android.car.permission.CAR_POWER" />
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
+    <uses-permission android:name="android.car.permission.CAR_CONTROL_AUDIO_VOLUME" />
+
+    <application android:hasCode="false" android:label="Voboost Voice" />
+</manifest>

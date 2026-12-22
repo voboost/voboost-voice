@@ -1,0 +1,656 @@
+[
+ {
+  "code": 0,
+  "zh": "无效值",
+  "ru": "нет манёвра",
+  "icon": "nsdk_drawable_rg_ic_turn_back"
+ },
+ {
+  "code": 1,
+  "zh": "直行",
+  "ru": "прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_front"
+ },
+ {
+  "code": 2,
+  "zh": "右前方转弯",
+  "ru": "плавно направо",
+  "icon": "nsdk_drawable_rg_ic_turn_right_front"
+ },
+ {
+  "code": 3,
+  "zh": "右转",
+  "ru": "направо",
+  "icon": "nsdk_drawable_rg_ic_turn_right"
+ },
+ {
+  "code": 4,
+  "zh": "右后方转弯",
+  "ru": "резко направо",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back"
+ },
+ {
+  "code": 5,
+  "zh": "掉头",
+  "ru": "разворот",
+  "icon": "nsdk_drawable_rg_ic_turn_back"
+ },
+ {
+  "code": 6,
+  "zh": "左后方转弯",
+  "ru": "резко налево",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back"
+ },
+ {
+  "code": 7,
+  "zh": "左转",
+  "ru": "налево",
+  "icon": "nsdk_drawable_rg_ic_turn_left"
+ },
+ {
+  "code": 8,
+  "zh": "左前方转弯",
+  "ru": "плавно налево",
+  "icon": "nsdk_drawable_rg_ic_turn_left_front"
+ },
+ {
+  "code": 9,
+  "zh": "环岛",
+  "ru": "кольцо",
+  "icon": "nsdk_drawable_rg_ic_turn_ring"
+ },
+ {
+  "code": 10,
+  "zh": "环岛出口",
+  "ru": "съезд с кольца",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_out"
+ },
+ {
+  "code": 11,
+  "zh": "靠左",
+  "ru": "левее",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side"
+ },
+ {
+  "code": 12,
+  "zh": "靠右",
+  "ru": "правее",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side"
+ },
+ {
+  "code": 13,
+  "zh": "靠左直行",
+  "ru": "левее, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side_main"
+ },
+ {
+  "code": 14,
+  "zh": "靠最左直行",
+  "ru": "крайний левый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left_straight"
+ },
+ {
+  "code": 15,
+  "zh": "靠右直行",
+  "ru": "правее, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side_main"
+ },
+ {
+  "code": 16,
+  "zh": "靠最右直行",
+  "ru": "крайний правый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right_straight"
+ },
+ {
+  "code": 17,
+  "zh": "直行",
+  "ru": "прямо (развилка)",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 18,
+  "zh": "靠左",
+  "ru": "левее (съезд)",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side_ic"
+ },
+ {
+  "code": 19,
+  "zh": "靠右",
+  "ru": "правее (съезд)",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side_ic"
+ },
+ {
+  "code": 20,
+  "zh": "靠最左",
+  "ru": "крайний левый",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left"
+ },
+ {
+  "code": 21,
+  "zh": "靠最右",
+  "ru": "крайний правый",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right"
+ },
+ {
+  "code": 22,
+  "zh": "靠中间",
+  "ru": "по центру",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 23,
+  "zh": "起始地",
+  "ru": "старт",
+  "icon": "nsdk_drawable_rg_ic_turn_start"
+ },
+ {
+  "code": 24,
+  "zh": "目的地",
+  "ru": "финиш",
+  "icon": "nsdk_drawable_rg_ic_turn_dest"
+ },
+ {
+  "code": 25,
+  "zh": "途经点1",
+  "ru": "промежуточная точка 1",
+  "icon": "nsdk_drawable_rg_ic_turn_via_1"
+ },
+ {
+  "code": 26,
+  "zh": "途经点2",
+  "ru": "промежуточная точка 2",
+  "icon": "nsdk_drawable_rg_ic_turn_via_1"
+ },
+ {
+  "code": 27,
+  "zh": "途经点3",
+  "ru": "промежуточная точка 3",
+  "icon": "nsdk_drawable_rg_ic_turn_via_1"
+ },
+ {
+  "code": 28,
+  "zh": "途经点4",
+  "ru": "промежуточная точка 4",
+  "icon": "nsdk_drawable_rg_ic_turn_via_1"
+ },
+ {
+  "code": 29,
+  "zh": "进入渡口",
+  "ru": "въезд на паром",
+  "icon": "nsdk_drawable_rg_ic_turn_inferry"
+ },
+ {
+  "code": 30,
+  "zh": "脱出渡口",
+  "ru": "съезд с парома",
+  "icon": "nsdk_drawable_rg_ic_turn_inferry"
+ },
+ {
+  "code": 31,
+  "zh": "收费站",
+  "ru": "платный пункт",
+  "icon": "nsdk_drawable_rg_ic_turn_tollgate"
+ },
+ {
+  "code": 32,
+  "zh": "靠左直行",
+  "ru": "левее, прямо (основная)",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side_main"
+ },
+ {
+  "code": 33,
+  "zh": "靠右直行",
+  "ru": "правее, прямо (основная)",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side_main"
+ },
+ {
+  "code": 34,
+  "zh": "靠左直行",
+  "ru": "левее, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side_main"
+ },
+ {
+  "code": 35,
+  "zh": "靠右直行",
+  "ru": "правее, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side_main"
+ },
+ {
+  "code": 36,
+  "zh": "靠最左直行",
+  "ru": "крайний левый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left_straight"
+ },
+ {
+  "code": 37,
+  "zh": "直行",
+  "ru": "прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 38,
+  "zh": "靠最右直行",
+  "ru": "крайний правый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right_straight"
+ },
+ {
+  "code": 39,
+  "zh": "靠最左直行",
+  "ru": "крайний левый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left"
+ },
+ {
+  "code": 40,
+  "zh": "直行",
+  "ru": "прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 41,
+  "zh": "靠最右直行",
+  "ru": "крайний правый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right"
+ },
+ {
+  "code": 42,
+  "zh": "靠最左直行",
+  "ru": "крайний левый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left_straight"
+ },
+ {
+  "code": 43,
+  "zh": "直行",
+  "ru": "прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 44,
+  "zh": "靠最右直行",
+  "ru": "крайний правый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right_straight"
+ },
+ {
+  "code": 45,
+  "zh": "靠左直行",
+  "ru": "левее, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side_main"
+ },
+ {
+  "code": 46,
+  "zh": "靠右直行",
+  "ru": "правее, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side_main"
+ },
+ {
+  "code": 47,
+  "zh": "靠最左侧直行",
+  "ru": "крайний левый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left_straight"
+ },
+ {
+  "code": 48,
+  "zh": "沿中间直行",
+  "ru": "по центру, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 49,
+  "zh": "靠最右侧直行",
+  "ru": "крайний правый, прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right_straight"
+ },
+ {
+  "code": 50,
+  "zh": "左转,随后靠左",
+  "ru": "налево, затем левее",
+  "icon": "nsdk_drawable_rg_ic_turn_left_2branch_left"
+ },
+ {
+  "code": 51,
+  "zh": "左转,随后靠右",
+  "ru": "налево, затем правее",
+  "icon": "nsdk_drawable_rg_ic_turn_left_2branch_right"
+ },
+ {
+  "code": 52,
+  "zh": "左转,随后靠最左",
+  "ru": "налево, затем крайний левый",
+  "icon": "nsdk_drawable_rg_ic_turn_left_3branch_left"
+ },
+ {
+  "code": 53,
+  "zh": "左转,随后沿中间",
+  "ru": "налево, затем по центру",
+  "icon": "nsdk_drawable_rg_ic_turn_left_3branch_center"
+ },
+ {
+  "code": 54,
+  "zh": "左转,随后靠最右",
+  "ru": "налево, затем крайний правый",
+  "icon": "nsdk_drawable_rg_ic_turn_left_3branch_right"
+ },
+ {
+  "code": 55,
+  "zh": "右转,随后靠左",
+  "ru": "направо, затем левее",
+  "icon": "nsdk_drawable_rg_ic_turn_right_2branch_left"
+ },
+ {
+  "code": 56,
+  "zh": "右转,随后靠右",
+  "ru": "направо, затем правее",
+  "icon": "nsdk_drawable_rg_ic_turn_right_2branch_right"
+ },
+ {
+  "code": 57,
+  "zh": "右转,随后靠最左",
+  "ru": "направо, затем крайний левый",
+  "icon": "nsdk_drawable_rg_ic_turn_right_3branch_left"
+ },
+ {
+  "code": 58,
+  "zh": "右转,随后沿中间",
+  "ru": "направо, затем по центру",
+  "icon": "nsdk_drawable_rg_ic_turn_right_3branch_center"
+ },
+ {
+  "code": 59,
+  "zh": "右转,随后靠最右",
+  "ru": "направо, затем крайний правый",
+  "icon": "nsdk_drawable_rg_ic_turn_right_3branch_right"
+ },
+ {
+  "code": 60,
+  "zh": "靠左",
+  "ru": "левее",
+  "icon": "nsdk_drawable_rg_ic_turn_lf_2branch_left"
+ },
+ {
+  "code": 61,
+  "zh": "靠右",
+  "ru": "правее",
+  "icon": "nsdk_drawable_rg_ic_turn_lf_2branch_right"
+ },
+ {
+  "code": 62,
+  "zh": "靠左",
+  "ru": "левее",
+  "icon": "nsdk_drawable_rg_ic_turn_rf_2branch_left"
+ },
+ {
+  "code": 63,
+  "zh": "靠右",
+  "ru": "правее",
+  "icon": "nsdk_drawable_rg_ic_turn_rf_2branch_right"
+ },
+ {
+  "code": 64,
+  "zh": "掉头,随后靠左",
+  "ru": "разворот, затем левее",
+  "icon": "nsdk_drawable_rg_ic_turn_back_2branch_left"
+ },
+ {
+  "code": 65,
+  "zh": "掉头,随后靠右",
+  "ru": "разворот, затем правее",
+  "icon": "nsdk_drawable_rg_ic_turn_back_2branch_right"
+ },
+ {
+  "code": 66,
+  "zh": "掉头,随后靠最左",
+  "ru": "разворот, затем крайний левый",
+  "icon": "nsdk_drawable_rg_ic_turn_back_3branch_left"
+ },
+ {
+  "code": 67,
+  "zh": "掉头,随后沿中间",
+  "ru": "разворот, затем по центру",
+  "icon": "nsdk_drawable_rg_ic_turn_back_3branch_center"
+ },
+ {
+  "code": 68,
+  "zh": "掉头,随后靠最右",
+  "ru": "разворот, затем крайний правый",
+  "icon": "nsdk_drawable_rg_ic_turn_back_3branch_right"
+ },
+ {
+  "code": 69,
+  "zh": "多岔路",
+  "ru": "многоветочная развилка",
+  "icon": "nsdk_drawable_rg_ic_turn_back"
+ },
+ {
+  "code": 70,
+  "zh": "室内停车位导航 楼层机动点",
+  "ru": "манёвр в паркинге (этаж)",
+  "icon": "nsdk_drawable_rg_ic_turn_back"
+ },
+ {
+  "code": 71,
+  "zh": "向左前方行驶，注意不是左转",
+  "ru": "левее вперёд (не поворот налево)",
+  "icon": "nsdk_drawable_rg_ic_turn_left_front_not_left"
+ },
+ {
+  "code": 72,
+  "zh": "向右前方行驶，注意不是右转",
+  "ru": "правее вперёд (не поворот направо)",
+  "icon": "nsdk_drawable_rg_ic_turn_right_front_not_right"
+ },
+ {
+  "code": 73,
+  "zh": "向左后方行驶，注意不是掉头",
+  "ru": "налево назад (не разворот)",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back_not_back"
+ },
+ {
+  "code": 74,
+  "zh": "向左前方行驶，进入最左侧道路",
+  "ru": "плавно налево, в крайнюю левую",
+  "icon": "nsdk_drawable_rg_ic_turn_left_front_3branch_left"
+ },
+ {
+  "code": 75,
+  "zh": "向左前方行驶，进入中间道路",
+  "ru": "плавно налево, в среднюю",
+  "icon": "nsdk_drawable_rg_ic_turn_left_front_3branch_middle"
+ },
+ {
+  "code": 76,
+  "zh": "向左前方行驶，进入最右侧道路",
+  "ru": "плавно налево, в крайнюю правую",
+  "icon": "nsdk_drawable_rg_ic_turn_left_front_3branch_right"
+ },
+ {
+  "code": 77,
+  "zh": "向右前方行驶，进入最左侧道路",
+  "ru": "плавно направо, в крайнюю левую",
+  "icon": "nsdk_drawable_rg_ic_turn_right_front_3branch_left"
+ },
+ {
+  "code": 78,
+  "zh": "向右前方行驶，进入中间道路",
+  "ru": "плавно направо, в среднюю",
+  "icon": "nsdk_drawable_rg_ic_turn_right_front_3branch_middle"
+ },
+ {
+  "code": 79,
+  "zh": "向右前方行驶，进入最右侧道路",
+  "ru": "плавно направо, в крайнюю правую",
+  "icon": "nsdk_drawable_rg_ic_turn_right_front_3branch_right"
+ },
+ {
+  "code": 80,
+  "zh": "向左后方行驶，进入左侧道路",
+  "ru": "резко налево, в левую",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back_2branch_left"
+ },
+ {
+  "code": 81,
+  "zh": "向左后方行驶，进入右侧道路",
+  "ru": "резко налево, в правую",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back_2branch_right"
+ },
+ {
+  "code": 82,
+  "zh": "向左后方行驶，进入最左侧道路",
+  "ru": "резко налево, в крайнюю левую",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back_3branch_left"
+ },
+ {
+  "code": 83,
+  "zh": "向左后方行驶，进入中间道路",
+  "ru": "резко налево, в среднюю",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back_3branch_middle"
+ },
+ {
+  "code": 84,
+  "zh": "向左后方行驶，进入最右侧道路",
+  "ru": "резко налево, в крайнюю правую",
+  "icon": "nsdk_drawable_rg_ic_turn_left_back_3branch_right"
+ },
+ {
+  "code": 85,
+  "zh": "向右后方行驶，进入左侧道路",
+  "ru": "резко направо, в левую",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back_2branch_left"
+ },
+ {
+  "code": 86,
+  "zh": "向右后方行驶，进入右侧道路",
+  "ru": "резко направо, в правую",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back_2branch_right"
+ },
+ {
+  "code": 87,
+  "zh": "向右后方行驶，进入最左侧道路",
+  "ru": "резко направо, в крайнюю левую",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back_3branch_left"
+ },
+ {
+  "code": 88,
+  "zh": "向右后方行驶，进入中间道路",
+  "ru": "резко направо, в среднюю",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back_3branch_middle"
+ },
+ {
+  "code": 89,
+  "zh": "向右后方行驶，进入最右侧道路",
+  "ru": "резко направо, в крайнюю правую",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back_3branch_right"
+ },
+ {
+  "code": 90,
+  "zh": "环岛向前",
+  "ru": "кольцо: прямо",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_front"
+ },
+ {
+  "code": 91,
+  "zh": "环岛向右前",
+  "ru": "кольцо: плавно направо",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_rightfront"
+ },
+ {
+  "code": 92,
+  "zh": "环岛向右",
+  "ru": "кольцо: направо",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_right"
+ },
+ {
+  "code": 93,
+  "zh": "环岛向右后",
+  "ru": "кольцо: резко направо",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_rightback"
+ },
+ {
+  "code": 94,
+  "zh": "环岛向后",
+  "ru": "кольцо: разворот",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_turnback"
+ },
+ {
+  "code": 95,
+  "zh": "环岛向左后",
+  "ru": "кольцо: резко налево",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_leftback"
+ },
+ {
+  "code": 96,
+  "zh": "环岛向左",
+  "ru": "кольцо: налево",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_left"
+ },
+ {
+  "code": 97,
+  "zh": "环岛向左前",
+  "ru": "кольцо: плавно налево",
+  "icon": "nsdk_drawable_rg_ic_turn_ring_leftfront"
+ },
+ {
+  "code": 100,
+  "zh": "右后方掉头",
+  "ru": "разворот через правую сторону",
+  "icon": "nsdk_drawable_rg_ic_turn_back_right"
+ },
+ {
+  "code": 101,
+  "zh": "右后方不是掉头",
+  "ru": "резко направо назад (не разворот)",
+  "icon": "nsdk_drawable_rg_ic_turn_right_back_not_back"
+ },
+ {
+  "code": 150,
+  "zh": "辅助直行",
+  "ru": "прямо (дублёр)",
+  "icon": "nsdk_drawable_rg_ic_turn_front"
+ },
+ {
+  "code": 151,
+  "zh": "辅助直行二分歧靠左",
+  "ru": "дублёр, развилка: левее",
+  "icon": "nsdk_drawable_rg_ic_turn_left_side_main"
+ },
+ {
+  "code": 152,
+  "zh": "辅助直行二分歧靠右",
+  "ru": "дублёр, развилка: правее",
+  "icon": "nsdk_drawable_rg_ic_turn_right_side_main"
+ },
+ {
+  "code": 153,
+  "zh": "辅助直行三分歧靠左",
+  "ru": "дублёр, 3 ветки: левее",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_left"
+ },
+ {
+  "code": 154,
+  "zh": "辅助直行三分歧靠右",
+  "ru": "дублёр, 3 ветки: правее",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_right"
+ },
+ {
+  "code": 155,
+  "zh": "辅助直行三分歧靠中间",
+  "ru": "дублёр, 3 ветки: по центру",
+  "icon": "nsdk_drawable_rg_ic_turn_branch_center"
+ },
+ {
+  "code": 500,
+  "zh": "收费站",
+  "ru": "платный пункт",
+  "icon": "nsdk_drawable_rg_ic_turn_tollgate"
+ },
+ {
+  "code": 501,
+  "zh": "特殊标线",
+  "ru": "особая разметка",
+  "icon": "nsdk_drawable_rg_ic_turn_back"
+ },
+ {
+  "code": 102,
+  "zh": "临近路口靠右前方",
+  "ru": "у перекрёстка правее вперёд",
+  "icon": "nsdk_drawable_rg_ic_turn_near_right_front"
+ }
+]
