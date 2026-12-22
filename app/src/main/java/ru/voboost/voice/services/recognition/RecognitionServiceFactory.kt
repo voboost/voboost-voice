@@ -1,7 +1,7 @@
 package ru.voboost.voice.services.recognition
 
+import android.content.Context
 import android.util.Log
-import org.vosk.Model
 import org.vosk.Recognizer
 import ru.voboost.voice.audio.IAudioSource
 import ru.voboost.voice.config.ConfigManager
@@ -20,16 +20,14 @@ object RecognitionServiceFactory {
      * @param defaultZone Зона по умолчанию (опционально, зона теперь определяется в AudioSource callback)
      * @return SpeechRecognizer для управления распознаванием
      */
-    fun create(audioSource: IAudioSource,
+    fun create(context: Context,
+               audioSource: IAudioSource,
                configManager: ConfigManager): IRecognitionService {
         val keywordChecker = NLUKeyword(configManager)
         val activation = configManager.getConfig().activation
 
         Log.i(TAG, "Creating Vosk recognition engine")
-        val model = VoskModelLoader().loadModel()
-        if (model !is Model) {
-            throw IllegalArgumentException("Expected Vosk Model, got ${model::class.simpleName}")
-        }
+        val model = VoskModelLoader(context).loadModel()
         val recognizer = Recognizer(model, 16000f)
         // Ключевая фраза — распознаватель с грамматикой на той же модели (не нужен в режиме «только кнопка»)
         val keywordRecognizer =

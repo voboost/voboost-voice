@@ -1,41 +1,41 @@
 package ru.voboost.voice.engine.vosk
 
+import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import org.vosk.Model
-import ru.voboost.voice.config.ExternalStoragePaths
 import java.io.File
 
-class VoskModelLoader {
+/** Модель лежит в APK, но Vosk читает её с диска, поэтому при первом запуске она распаковывается */
+class VoskModelLoader(private val context: Context) {
 
     companion object {
         const val TAG = "VoskModelLoader"
+        private const val MODEL = "vosk-model-small-ru-0.22"
     }
 
-    /**
-     * Загрузить модель Vosk из указанного пути
-     * @param modelPath Путь к директории модели
-     * @return Model объект Vosk
-     */
-    fun loadModel(): Any {
-        val modelPath = getModelPath()
-        val modelDir = File(modelPath)
+    fun loadModel(): Model {
+        val modelDir = File(context.filesDir, MODEL)
+        if (!modelDir.exists()) unpack(modelDir)
         return Model(modelDir.absolutePath)
     }
 
-    /**
-     * Получить путь к модели Vosk из внешнего хранилища
-     * @return Путь к директории модели
-     */
-    private fun getModelPath(): String {
-        val externalModelDir = ExternalStoragePaths.voskModelDir
+    private fun unpack(modelDir: File) {
+        val started = SystemClock.elapsedRealtime()
+        val unfinished = File(context.filesDir, "$MODEL.tmp")
+        unfinished.deleteRecursively()
+        copy(MODEL, unfinished)
+        check(unfinished.renameTo(modelDir)) { "Cannot move Vosk model to $modelDir" }
+        Log.i(TAG, "Model unpacked in ${SystemClock.elapsedRealtime() - started} ms")
+    }
 
-        if (externalModelDir.exists() && externalModelDir.isDirectory) {
-            Log.i(TAG, "Using Vosk model from external storage: ${externalModelDir.absolutePath}")
-            return externalModelDir.absolutePath
+    private fun copy(asset: String, target: File) {
+        val children = context.assets.list(asset).orEmpty()
+        if (children.isEmpty()) {
+            context.assets.open(asset).use { input -> target.outputStream().use(input::copyTo) }
+            return
         }
-        Log.w(TAG, "Vosk model not found at: ${externalModelDir.absolutePath}")
-        return ""
+        target.mkdirs()
+        for (child in children) copy("$asset/$child", File(target, child))
     }
 }
-
-

@@ -62,14 +62,6 @@ echo.
 
 REM --- Шаг 5: Копирование моделей ---
 echo [5/6] Копирование моделей и конфига...
-adb shell "mkdir -p %EXTERNAL_DIR%/models/vosk" >nul 2>&1
-
-if exist "models\vosk\vosk-model-small-ru-0.22" (
-    adb push "models\vosk\vosk-model-small-ru-0.22" "%EXTERNAL_DIR%/models/vosk/" >nul 2>&1
-    echo   [OK] Vosk модель скопирована
-) else (
-    echo   [WARN] Vosk модель не найдена: models\vosk\vosk-model-small-ru-0.22
-)
 
 
 

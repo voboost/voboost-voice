@@ -64,11 +64,10 @@ echo ========================================
 echo  ? APK обновлён и перезапущен
 echo ========================================
 echo.
-echo Полная установка с моделями:
+echo Полная установка с нуля:
 echo   VoboostVoiceAssistant-install.bat
 echo.
-echo Модели Vosk/TTS хранятся на внешнем хранилище, config.json, lexicon.json и NLU-модель — в APK:
-echo   /storage/emulated/0/Android/data/ru.voboost.voice/files/
+echo Модели, config.json, lexicon.json и NLU-модель — в APK
 echo.
 pause
 

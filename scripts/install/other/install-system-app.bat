@@ -70,7 +70,6 @@ echo [3/9] Копирование файлов на SD-карту...
 echo       Это может занять несколько минут...
 
 REM Создаём директорию на SD-карте
-adb shell "mkdir -p /sdcard/Android/data/ru.voboost.voice/files/models/vosk"
 
 REM Копирование config.json
 echo       Копирование config.json...
@@ -85,24 +84,6 @@ if exist "app\src\main\assets\config.json" (
     echo [WARNING] config.json не найден в assets
 )
 
-REM Копирование Vosk модели
-echo       Копирование Vosk модели...
-if exist "models\vosk\vosk-model-small-ru-0.22" (
-    adb push "models\vosk\vosk-model-small-ru-0.22" "/sdcard/Android/data/ru.voboost.voice/files/models/vosk/vosk-model-small-ru-0.22"
-    if errorlevel 1 (
-        echo [WARNING] Ошибка копирования Vosk модели, пробуем архивом...
-        goto :copy_vosk_archive
-    )
-    echo [OK] Vosk модель скопирована
-) else if exist "models\vosk-model-small-ru-0.22.tar.gz" (
-    :copy_vosk_archive
-    echo       Копирование архива Vosk...
-    adb push "models\vosk-model-small-ru-0.22.tar.gz" "/sdcard/Android/data/ru.voboost.voice/files/models/vosk/"
-    adb shell "cd /sdcard/Android/data/ru.voboost.voice/files/models/vosk && tar -xzf vosk-model-small-ru-0.22.tar.gz && rm vosk-model-small-ru-0.22.tar.gz"
-    echo [OK] Vosk модель распакована
-) else (
-    echo [WARNING] Vosk модель не найдена в models/
-)
 
 
 echo [OK] Копирование завершено

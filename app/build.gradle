@@ -46,11 +46,8 @@ android {
         }
     }
 
-    // Большие модели ASR/TTS не кладём в APK (они на SD-карте); config.json, lexicon.json и NLU-модель — в APK
-
     androidResources {
-        noCompress += ['wav', 'amr', 'ogg', 'json', 'mdl', 'fst', 'int', 'conf', 'stats', 'mat', 'ie', 'dubm', 'tar.gz']
-        ignoreAssetsPattern 'vosk-model-small-ru-0.22'
+        noCompress += ['wav', 'amr', 'ogg', 'json']
     }
 
     testOptions {
@@ -99,13 +96,8 @@ dependencies {
     }
     implementation "ai.djl.android:tokenizer-native:0.33.0"
     implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.26.0'
-    //implementation files('libs/onnxruntime-genai-android-0.13.1.aar')
-
-    //implementation 'com.microsoft.onnxruntime:onnxruntime-genai-android:0.5.0'
     // JNA (требуется для Vosk)
     implementation 'net.java.dev.jna:jna:5.13.0@aar'
-    //LLM
-    //implementation 'com.google.mediapipe:tasks-genai:0.10.35'
 
     // ==================== ANDROIDX ====================
     // Kotlin coroutines

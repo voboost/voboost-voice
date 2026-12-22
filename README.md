@@ -71,19 +71,17 @@ git push origin main --tags
 
 ## ⚙️ Установка зависимостей
 
-### Модели (не хранятся в git)
+### Модели
 
-Скачать, распаковать и скопировать в `/storage/emulated/0/Android/data/ru.voboost.voice/files/models/`:
+Все модели лежат в APK и в git, отдельно ничего копировать не нужно:
 
-| Модель | Ссылка | Папка в `models/` |
-|--------|--------|-------------------|
-| Vosk (распознавание речи) | [vosk-model-small-ru-0.22.zip](https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip) | `vosk/vosk-model-small-ru-0.22/` |
+| Модель | Папка в `app/src/main/assets/` |
+|--------|--------------------------------|
+| Распознавание речи: [vosk-model-small-ru-0.22](https://alphacephei.com/vosk/models) (Apache-2.0) | `vosk-model-small-ru-0.22/`, при первом запуске распаковывается во внутреннюю память |
+| Понимание команд: rubert-tiny2 | `nlu/` |
+| Голос: [tiny-voca-ru](https://huggingface.co/egnch/tiny-voca-ru) (Apache-2.0) | `tts/`, файлы готовит `scripts/tools/export_tiny_voca.py` |
 
-С компьютера: положить модели в такие же папки в `models/` проекта и запустить `scripts/install/VoboostVoiceAssistant-install.bat`.
-Модель понимания команд (rubert-tiny2) уже в APK: `app/src/main/assets/nlu/`.
-
-Голос тоже в APK: `app/src/main/assets/tts/`, модель [tiny-voca-ru](https://huggingface.co/egnch/tiny-voca-ru) (Apache-2.0),
-файлы готовит `scripts/tools/export_tiny_voca.py`. Настройки — `tts.offline` в `config.json`: `voice` (`male`/`female`),
+Настройки голоса — `tts.offline` в `config.json`: `voice` (`male`/`female`),
 `rate` (скорость), `pitch` (высота), `intonation` (живость), `sentence_pause_ms` (пауза между предложениями),
 `pronunciation` (как читать слово: `"замок": "зам+ок"`).
 

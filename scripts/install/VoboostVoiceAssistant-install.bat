@@ -6,7 +6,7 @@ REM ============================================================================
 REM  Этот скрипт:
 REM    1. Отключает стандартные ассистенты
 REM    2. Установка APK
-REM    3. Копирует модели (Vosk; голос и NLU в APK)
+REM    3. Удаляет старые модели (все модели теперь в APK)
 REM    4. Копирует NLU модель и токенайзер
 REM    5. Копирует config.json
 REM    6. Выдаёт разрешения (роль ассистента, appops; CAPTURE_AUDIO_HOTWORD — после install-system-stub.bat)
@@ -71,36 +71,17 @@ echo   [OK] APK installed
 echo.
 
 REM --- Шаг 5: Копирование моделей ---
-echo [5/6] Копирование моделей и конфига...
+echo [5/6] Очистка старых моделей и конфига...
 
-REM Создаём директории
-adb shell "mkdir -p %EXTERNAL_DIR%/models/vosk" >nul 2>&1
-
-REM Копируем Vosk модель
-if exist "models\vosk\vosk-model-small-ru-0.22" (
-    adb push "models\vosk\vosk-model-small-ru-0.22" ^
-      "%EXTERNAL_DIR%/models/vosk/" >nul 2>&1
-    echo   [OK] Vosk модель скопирована
-) else (
-    echo   [WARN] Vosk модель не найдена: models\vosk\vosk-model-small-ru-0.22
-)
-
-REM Голос теперь в APK — удаляем старые модели Sherpa
-adb shell "rm -rf %EXTERNAL_DIR%/models/sherpa" >nul 2>&1
-
-REM NLU-модель (rubert-tiny2) теперь в APK — удаляем старую MiniLM (~470 МБ)
-adb shell "rm -rf %EXTERNAL_DIR%/models/nlu" >nul 2>&1
-echo   [OK] Старая NLU модель удалена (новая в APK)
+REM Все модели теперь в APK — удаляем старые с устройства
+adb shell "rm -rf %EXTERNAL_DIR%/models" >nul 2>&1
 
 REM config.json и lexicon.json теперь в APK. Файлы на устройстве перекрывают встроенные,
 REM поэтому старый config.json удаляем (для экспериментов можно положить свой вручную)
 adb shell "rm -f %EXTERNAL_DIR%/config.json" >nul 2>&1
 echo   [OK] Старый config.json удалён (конфиг в APK)
-echo   [OK] Модели и конфиг скопированы на внешнее хранилище
+echo   [OK] Старые модели удалены (новые в APK)
 
-REM Устанавливаем права на все модели (chmod, chown не нужен для external storage)
-adb shell "chmod -R 755 %EXTERNAL_DIR%/models/" >nul 2>&1
-echo   [OK] Rights installed for all models
 echo.
 
 REM --- Шаг 6: Разрешения и запуск ---

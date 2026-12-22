@@ -106,10 +106,10 @@ VoboostVoiceAssistant/
 │       └── VoiceClickView.kt               # Анимация микрофона
 │
 ├── assets/
-│   └── config.json                         # Конфигурация команд (26 команд)
-│
-└── models/                                 # Модели распознавания
-    └── vosk/vosk-model-small-ru-0.22/     # Vosk STT модель (50MB)
+│   ├── config.json                         # Конфигурация команд
+│   ├── vosk-model-small-ru-0.22/           # Распознавание речи
+│   ├── nlu/                                # Понимание команд
+│   └── tts/                                # Голос
 ```
 
 **Всего:** 103 Kotlin файла, ~5000+ строк кода
@@ -207,18 +207,9 @@ adb shell settings put secure accessibility_enabled 1
 
 Полная инструкция установки доступна в документе: [SETUP/INSTALLATION.md](./SETUP/INSTALLATION.md)
 
-### Двухэтапная установка:
-
-**Этап 1:** Установить APK и библиотеки
+Все модели и конфигурация лежат в APK, поэтому установка в один шаг:
 ```bash
-adb install app/build/outputs/apk/debug/app-debug.apk
 scripts/install/VoboostVoiceAssistant-install.bat
-```
-
-**Этап 2:** После перезагрузки - модели и конфигурация
-```bash
-scripts/install/copy-models-to-sdcard.bat
-scripts/install/copy-config-to-sdcard.bat
 ```
 
 ---

@@ -4,17 +4,15 @@ import android.os.Environment
 import java.io.File
 
 /**
- * Пути к внешнему хранилищу для моделей и конфигурации
+ * Пути к внешнему хранилищу: конфигурация, журналы
  *
  * Используем стандартный Android путь:
  * /storage/emulated/0/Android/data/ru.voboost.voice/files/
  *
  * Структура:
  * /storage/emulated/0/Android/data/ru.voboost.voice/files/
- * ├── config.json
- * └── models/
- *     ├── vosk/
- *     │   └── vosk-model-small-ru-0.22/
+ * ├── config.json          # необязательный, поверх встроенного
+ * └── homeassistant.json
  */
 object ExternalStoragePaths {
     
@@ -29,43 +27,7 @@ object ExternalStoragePaths {
             return File(externalStorage, "Android/data/$PACKAGE_NAME/files")
         }
     
-    // Директория моделей
-    val modelsDir: File
-        get() = File(baseDir, "models")
-    
-    // Vosk модель
-    val voskModelDir: File
-        get() = File(modelsDir, "vosk/vosk-model-small-ru-0.22")
-    
     // Файл конфигурации
     val configFile: File
         get() = File(baseDir, "config.json")
-
-    /**
-     * Проверить существование всех необходимых файлов
-     */
-    fun checkAllPaths(): Map<String, Boolean> {
-        return mapOf(
-            "baseDir" to baseDir.exists(),
-            "config.json" to configFile.exists(),
-            "vosk-model" to voskModelDir.exists()
-        )
-    }
-    
-    /**
-     * Создать все необходимые директории
-     */
-    fun createDirectories(): Boolean {
-        return try {
-            baseDir.mkdirs()
-            modelsDir.mkdirs()
-            File(modelsDir, "vosk").mkdirs()
-            true
-        } catch (e: Exception) {
-            android.util.Log.e("ExternalStoragePaths", "Failed to create directories", e)
-            false
-        }
-    }
 }
-
-

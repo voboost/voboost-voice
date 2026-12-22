@@ -226,7 +226,7 @@ class VoboostVoiceService : Service() {
         Log.i(TAG, "CommandHandler initialized")
         // SpeechRecognizer - распознавание речи (утилита без состояний)
         // Зона определяется автоматически через MultiChannelAudioSource или TDOA
-        recognitionService = RecognitionServiceFactory.create(audioSource = audioSource,
+        recognitionService = RecognitionServiceFactory.create(this, audioSource = audioSource,
                                                               configManager = configManager)
         Log.i(TAG, "SpeechRecognizer initialized")
         // Phone Call Poller - поллинг состояния телефона через AudioPolicyManager

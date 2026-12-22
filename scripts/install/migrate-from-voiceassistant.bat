@@ -58,14 +58,6 @@ if %ERRORLEVEL% NEQ 0 (
 echo   [INFO] Найдена старая папка. Начинаем перенос...
 adb shell "mkdir -p '%NEW_EXTERNAL_DIR%/models'"
 
-REM Vosk
-adb shell "test -d '%OLD_EXTERNAL_DIR%/models/vosk/vosk-model-small-ru-0.22'"
-if %ERRORLEVEL% EQU 0 (
-    echo   [MIGRATE] Vosk модель...
-    adb shell "cp -r '%OLD_EXTERNAL_DIR%/models/vosk/vosk-model-small-ru-0.22' '%NEW_EXTERNAL_DIR%/models/vosk/'"
-    set "FILES_MIGRATED=1"
-)
-
 REM config.json
 adb shell "test -f '%OLD_EXTERNAL_DIR%/config.json'"
 if %ERRORLEVEL% EQU 0 (

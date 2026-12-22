@@ -79,8 +79,7 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-"%ADB%" shell "rm -rf %OUT_DIR%/models/nlu" >nul 2>&1
-"%ADB%" shell "rm -rf %OUT_DIR%/models/sherpa" >nul 2>&1
+"%ADB%" shell "rm -rf %OUT_DIR%/models" >nul 2>&1
 "%ADB%" shell "ls %OUT_DIR%/config.json" >nul 2>&1
 if not errorlevel 1 echo   [WARN] На устройстве есть свой config.json, он перекрывает настройки голоса из APK
 echo   [OK]
