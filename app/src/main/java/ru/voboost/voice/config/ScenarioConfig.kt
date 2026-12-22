@@ -15,7 +15,8 @@ data class ScenariosFile(@SerializedName("scenarios") val scenarios: List<Scenar
  *
  * steps — шаги ActionConfig: ссылка на команду {"command":"seat_heat_on"} (+ zone, params) или любое
  * действие {"type":"vehicle_state",...}; delay_ms — пауза после шага; optional — неудача шага
- * не делает сценарий неудачным (например, обогрев руля только с места водителя).
+ * не делает сценарий неудачным (например, обогрев руля только с места водителя);
+ * неудача обязательного шага останавливает сценарий.
  */
 data class ScenarioConfig(@SerializedName("id") val id: String = "",
                           @SerializedName("enabled") val enabled: Boolean = true,

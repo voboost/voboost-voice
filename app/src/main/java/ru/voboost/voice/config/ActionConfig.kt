@@ -15,7 +15,7 @@ import com.google.gson.annotations.SerializedName
  *  - "ac_state"      — setAirConditionState(state, value)
  *        {"type":"ac_state","state":"AC_FLOW_MODE","value":2}
  *  - "ac_toggle"     — кнопочный сигнал климата: отправляет 1, только если
- *                      текущее значение геттера AirCondition (status) != target; повторно — только
+ *                      текущее значение AirCondition (status, список — CanValues.kt) != target; повторно — только
  *                      после смены состояния и если оно не target (AcButton, как штатный VehicleAir)
  *        {"type":"ac_toggle","state":"AC_RECIRC_AIR","status":"getAirCirculationMode","target":1}
  *  - "vehicle_toggle" — кнопочный сигнал кузова/света: отправляет value (по умолчанию 1), только если
@@ -58,11 +58,12 @@ import com.google.gson.annotations.SerializedName
  *                      zone — для какого места (по умолчанию место говорящего), params — параметры команды
  *        {"command":"seat_heat_on","zone":"front_right"}
  *  - "sequence"      — последовательность шагов steps с паузой delay_ms после каждого;
- *                      optional у шага — его неудача не делает последовательность неудачной
+ *                      неудача шага останавливает последовательность; optional у шага — его неудача пропускается
  *  - "say"           — ничего не выполняет, только произносит phrases.success
  *
  * query source: vehicle_state, ac, ambient_temperature, time, date,
- *               odometer (поле Odometer, например mCanTravelMileage), tpms (поля TPMSInfo)
+ *               odometer (mCanTravelMileage, mEVCruisingRang_real), tpms (давление в шинах),
+ *               список полей — QuerySources.kt,
  *               fuel_level (поля FuelLevel: mCapacity, mRemain, mPercentage)
  *               значение = поле * scale + offset; round — до целого ("сколько можно заправить": -0.55 * % + 55)
  *
@@ -136,7 +137,55 @@ data class ActionConfig(@SerializedName("type") val type: String? = null,
                         // зоны
                         @SerializedName("zones") val zones: Map<String, ActionConfig>? = null,
                         @SerializedName("allowed_zones") val allowedZones: List<String>? = null,
-                        @SerializedName("requires") val requires: ActionRequires? = null)
+                        @SerializedName("requires") val requires: ActionRequires? = null) {
+
+    /** Действие для зоны: заданные поля [override] заменяют поля базового */
+    fun overriddenBy(override: ActionConfig): ActionConfig = copy(
+        type = override.type ?: type,
+        state = override.state ?: state,
+        value = override.value ?: value,
+        valueParam = override.valueParam ?: valueParam,
+        status = override.status ?: status,
+        statusSource = override.statusSource ?: statusSource,
+        target = override.target ?: target,
+        releaseIf = override.releaseIf ?: releaseIf,
+        resetValue = override.resetValue ?: resetValue,
+        delta = override.delta ?: delta,
+        min = override.min ?: min,
+        max = override.max ?: max,
+        air = override.air ?: air,
+        vehicle = override.vehicle ?: vehicle,
+        intentAction = override.intentAction ?: intentAction,
+        packageName = override.packageName ?: packageName,
+        component = override.component ?: component,
+        data = override.data ?: data,
+        extras = override.extras ?: extras,
+        eventType = override.eventType ?: eventType,
+        destination = override.destination ?: destination,
+        source = override.source ?: source,
+        param = override.param ?: param,
+        entity = override.entity ?: entity,
+        domain = override.domain ?: domain,
+        service = override.service ?: service,
+        valueMap = override.valueMap ?: valueMap,
+        field = override.field ?: field,
+        fields = override.fields ?: fields,
+        invalid = override.invalid ?: invalid,
+        scale = override.scale ?: scale,
+        offset = override.offset ?: offset,
+        round = override.round ?: round,
+        key = override.key ?: key,
+        mediaService = override.mediaService ?: mediaService,
+        command = override.command ?: command,
+        zone = override.zone ?: zone,
+        params = override.params ?: params,
+        steps = override.steps ?: steps,
+        delayMs = override.delayMs ?: delayMs,
+        optional = override.optional ?: optional,
+        allowedZones = override.allowedZones ?: allowedZones,
+        requires = override.requires ?: requires,
+        zones = null)
+}
 
 /**
  * Условия выполнения действия; если не выполнены — команда не выполняется и звучит phrase.

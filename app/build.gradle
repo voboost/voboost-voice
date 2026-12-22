@@ -53,6 +53,10 @@ android {
         ignoreAssetsPattern 'vosk-model-small-ru-0.22:tts-ru-model:asr-ru-model'
     }
 
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
     lint {
         checkReleaseBuilds false
         abortOnError false

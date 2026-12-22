@@ -7,7 +7,6 @@ import ru.voboost.voice.executor.handlers.CommandResult
 import ru.voboost.voice.nlu.NluResult
 import ru.voboost.voice.nlu.slots.SlotLexicon
 import ru.voboost.voice.services.canbus.CanBusServiceManager
-import ru.voboost.voice.services.qgbus.QGBusServiceManager
 import ru.voboost.voice.executor.handlers.ICommandHandler
 import ru.voboost.voice.executor.handlers.aidl.airconditioner.AirConditionerCloseHandler
 import ru.voboost.voice.executor.handlers.aidl.airconditioner.AirConditionerOpenHandler
@@ -37,7 +36,8 @@ import ru.voboost.voice.executor.handlers.intent.phone.PhoneCallNumberIntentHand
 class VehicleCommandExecutor(private val context: Context,
                              private val canBusManager: CanBusServiceManager,
                              private val configManager: ConfigManager,
-                             private val qgbusManager: QGBusServiceManager? = null)
+                             // Обработчик "action" из config.json; на вход — запуск другой команды по id: id, зона, параметры
+                             createActionHandler: ((String, String, Map<String, String>) -> Boolean) -> ConfigActionHandler)
     : IVehicleCommandExecutor {
 
     private val undoManager = UndoManager(SlotLexicon(configManager.readResource("lexicon.json")).dialog,
@@ -46,11 +46,7 @@ class VehicleCommandExecutor(private val context: Context,
 
     private val smokingModeHandler = SmokingModeHandler(canBusManager)
 
-    private val configActionHandler = ConfigActionHandler(context, canBusManager, ::runNested,
-                                                          qgbusPublisher = { event ->
-        val bus = qgbusManager
-        if (bus == null || !bus.isConnected()) false else { bus.publish(event); true }
-    })
+    private val configActionHandler = createActionHandler(::runNested)
 
     // Глубина вложенных команд (сценарий -> команда -> ...): защита от зацикливания в конфиге
     private val nestingDepth = ThreadLocal.withInitial { 0 }

@@ -41,6 +41,11 @@ import ru.voboost.voice.audio.PhoneCallPoller
 import ru.voboost.voice.services.qgbus.QGBusServiceManager
 import ru.voboost.voice.services.recognition.IRecognitionService
 import ru.voboost.voice.executor.VehicleCommandExecutor
+import ru.voboost.voice.executor.handlers.config.ActionRestrictions
+import ru.voboost.voice.executor.handlers.config.ConfigActionHandler
+import ru.voboost.voice.executor.handlers.config.MediaPlayback
+import ru.voboost.voice.executor.handlers.config.createActionHandlers
+import ru.voboost.voice.services.homeassistant.HomeAssistantClient
 import ru.voboost.voice.nlu.INLUEngine
 import ru.voboost.voice.nlu.NLUEngineFactory
 import ru.voboost.voice.services.recognition.RecognitionServiceFactory
@@ -222,7 +227,13 @@ class VoboostVoiceService : Service() {
         // Подключаемся к AudioPolicyService после инициализации CanBus
         audioPolicyManager = AudioPolicyServiceManager(this)
         // Создаём VehicleCommandExecutor через фабрику
-        val vehicleCommandExecutor = VehicleCommandExecutor(this, canBusManager, configManager, qgbusServiceManager)
+        val homeAssistant = HomeAssistantClient()
+        val mediaPlayback = MediaPlayback(this)
+        val vehicleCommandExecutor = VehicleCommandExecutor(this, canBusManager, configManager) { commandRunner ->
+            ConfigActionHandler(createActionHandlers(this, canBusManager, qgbusServiceManager, homeAssistant,
+                                                     mediaPlayback, commandRunner),
+                                ActionRestrictions(canBusManager, homeAssistant))
+        }
         Log.i(TAG, "CommandHandler initialized")
         // SpeechRecognizer - распознавание речи (утилита без состояний)
         // Зона определяется автоматически через MultiChannelAudioSource или TDOA
